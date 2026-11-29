@@ -868,6 +868,16 @@ const dict = {
   },
   quoteValidDays: { es: "Días que bloquea un presupuesto", fr: "Jours de blocage d'un devis", en: "Days a quote holds the dates" },
   quietDay: { es: "Día tranquilo: ni llegadas, ni salidas, ni limpiezas.", fr: "Journée calme : ni arrivées, ni départs, ni ménage.", en: "A quiet day: no arrivals, departures or cleaning." },
+  // Calendar
+  listView: { es: "Lista", fr: "Liste", en: "List" },
+  goToDate: { es: "Ir a una fecha", fr: "Aller à une date", en: "Go to a date" },
+  legendDirect: { es: "Directa / teléfono / email", fr: "Directe / téléphone / e-mail", en: "Direct / phone / email" },
+  roomsLower: { es: "habitaciones", fr: "chambres", en: "rooms" },
+  unitsLower: { es: "unidades", fr: "unités", en: "units" },
+  nightsBookedShort: { es: "noches reservadas", fr: "nuits réservées", en: "nights booked" },
+  nightsFree: { es: "libres", fr: "libres", en: "free" },
+  nightsBlocked: { es: "bloqueadas", fr: "bloquées", en: "blocked" },
+  freeNights: { es: "Libre · {n} noches", fr: "Libre · {n} nuits", en: "Free · {n} nights" },
 } satisfies Record<string, Record<Lang, string>>;
 
 export type Key = keyof typeof dict;

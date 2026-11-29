@@ -43,6 +43,8 @@ const slugify = (s: string) =>
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-|-$/g, "") || "property";
+// Calendar colours for new properties: the first one no property uses yet.
+const palette = ["#4a7bb7", "#6b7a3a", "#b5562d", "#7a4fa3", "#2a8a83", "#b8862b", "#a3405f", "#5b6770"];
 const today = () => new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Madrid" }).format(new Date());
 
 type Open = { type: "property"; row: PropertyRow | null } | { type: "unit"; row: UnitRow | null; property: PropertyRow } | null;
@@ -148,7 +150,15 @@ export function PropertiesSettings({ lang, profile, villas }: { lang: Lang; prof
       })}
 
       {open?.type === "property" && (
-        <PropertyDialog key={open.row?.id ?? "new"} lang={lang} row={open.row} count={properties.length} onClose={() => setOpen(null)} onSaved={changed} />
+        <PropertyDialog
+          key={open.row?.id ?? "new"}
+          lang={lang}
+          row={open.row}
+          count={properties.length}
+          freeColor={palette.find((c) => !properties.some((p) => p.color.toLowerCase() === c)) ?? palette[0]}
+          onClose={() => setOpen(null)}
+          onSaved={changed}
+        />
       )}
       {open?.type === "unit" && (
         <UnitDialog
@@ -165,7 +175,7 @@ export function PropertiesSettings({ lang, profile, villas }: { lang: Lang; prof
   );
 }
 
-function PropertyDialog({ lang, row, count, onClose, onSaved }: { lang: Lang; row: PropertyRow | null; count: number; onClose: () => void; onSaved: () => void }) {
+function PropertyDialog({ lang, row, count, freeColor, onClose, onSaved }: { lang: Lang; row: PropertyRow | null; count: number; freeColor: string; onClose: () => void; onSaved: () => void }) {
   const ref = useRef<HTMLDialogElement>(null);
   const [f, setF] = useState({
     name: row?.name ?? "",
@@ -173,7 +183,7 @@ function PropertyDialog({ lang, row, count, onClose, onSaved }: { lang: Lang; ro
     locality: row?.locality ?? "",
     check_in_time: hm(row?.check_in_time ?? "16:00"),
     check_out_time: hm(row?.check_out_time ?? "11:00"),
-    color: row?.color ?? "#6b7a3a",
+    color: row?.color ?? freeColor,
   });
   const [error, setError] = useState<string | null>(null);
   const [confirming, setConfirming] = useState(false);

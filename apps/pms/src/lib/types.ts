@@ -21,6 +21,7 @@ export interface Property {
   id: string;
   name: string;
   slug: string;
+  kind?: "villa" | "hotel";
   locality: string;
   color: string;
   sort: number;
