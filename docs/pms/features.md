@@ -240,6 +240,8 @@ Not built now, but the data model leaves room for it:
   Settings → Restaurant menu (categories, dishes and drinks with VAT and allergens), ready for the hotel.
 - Room types vs physical rooms, rate plans, room assignment.
 - Front-desk screen, guest folio (charges during the stay), group bookings.
+- **Restaurant** (tablet ordering, kitchen screens, bills, cash-up, table bookings, stock, APPCC):
+  its own draft in [restaurant.md](restaurant.md).
 - More channels (Booking.com…) through a certified channel manager, only if the family decides to sell there
   later. For now it's direct and Airbnb only.
 

@@ -299,7 +299,8 @@ details[open] summary::before { transform: rotate(45deg); }
 .selection { position: absolute; top: var(--space-8); bottom: var(--space-8); background: color-mix(in srgb, var(--accent) 12%, transparent); border: 1.5px dashed var(--accent); border-radius: var(--radius-control); pointer-events: none; }
 
 .bar {
-  --bar: var(--villa, var(--villa-default));
+  /* Colour = source (direct blue, Airbnb pink); style = status. The villa's colour is on its row. */
+  --bar: var(--accent);
   position: absolute; top: var(--space-8); bottom: var(--space-8); border-radius: var(--radius-control); padding: var(--space-4) var(--space-16) var(--space-4) var(--space-8);
   overflow: hidden; white-space: nowrap; cursor: grab; display: grid; align-content: center; gap: 1px; touch-action: none;
   background: color-mix(in srgb, var(--bar) 22%, var(--content-bg)); color: var(--label);
@@ -307,7 +308,7 @@ details[open] summary::before { transform: rotate(45deg); }
 }
 .bar .label { font: var(--text-headline); overflow: hidden; text-overflow: ellipsis; }
 .bar .meta { font: var(--text-subheadline); color: var(--label-secondary); }
-.bar.source-airbnb { --bar: var(--airbnb); }
+.bar.src-airbnb { --bar: var(--airbnb); }
 .bar.status-option { background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--bar) 18%, var(--content-bg)) 0 8px, color-mix(in srgb, var(--bar) 8%, var(--content-bg)) 8px 16px); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--bar) 55%, transparent); outline: 1px dashed var(--bar); outline-offset: -1px; }
 .bar.status-checked_in { background: var(--bar); color: var(--on-accent); }
 .bar.status-checked_in .meta { color: var(--on-accent); opacity: .85; }
@@ -810,3 +811,77 @@ table.data tr.is-today { background: var(--today-tint); }
 }
 /* Today's lists side by side only when there's room for a comfortable row each */
 .today .columns { grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); }
+
+/* Calendar: month view, grouping by property, list view, occupancy, hover card */
+.calendar .toolbar { position: relative; }
+.picker-btn { background: none; box-shadow: none; padding: 0 var(--space-8); display: inline-flex; align-items: center; gap: var(--space-6); font: var(--text-headline); color: var(--label); text-transform: capitalize; }
+.picker-btn .icon { color: var(--label-secondary); }
+.hidden-picker { position: absolute; left: 140px; top: 100%; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.cell.month-start, .day.month-start { box-shadow: inset 1.5px 0 0 var(--separator); }
+.bar.tight { padding: 0 var(--space-6); }
+.bar.tight .label { font: var(--text-footnote); font-weight: 600; }
+.bar.status-checked_out { opacity: .45; }
+.sw.done { background: color-mix(in srgb, var(--accent) 22%, var(--content-bg)); opacity: .45; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 55%, transparent); }
+.sw.inhouse { background: var(--accent); }
+
+/* Month: the whole month on screen */
+.mode-month .corner, .mode-month .unit { width: 150px; }
+.mode-month .day { padding: var(--space-8) 0 var(--space-6); font: var(--text-caption-2); }
+.mode-month .day strong { width: 20px; height: 20px; font: var(--text-footnote); font-weight: 600; }
+.mode-month .cells { height: 52px; }
+.mode-month .bar { top: var(--space-6); bottom: var(--space-6); }
+
+/* A property with several units (the hotel): a heading row, collapsible, rooms indented */
+.group-row .group-head { display: flex; align-items: center; gap: var(--space-6); width: 200px; text-align: left; border-radius: 0; box-shadow: none; background: var(--fill-secondary); min-height: 40px; padding: 0 var(--space-12); font-weight: 400; color: var(--label); border-right: 0.5px solid var(--separator); }
+.mode-month .group-row .group-head { width: 150px; }
+.group-row .group-head::before { display: none; }
+.group-row .group-head strong { font: var(--text-headline); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.group-row .group-head span { color: var(--label-secondary); font: var(--text-footnote); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.group-row .group-head .icon { flex: none; color: var(--label-secondary); }
+.group-row .group-head strong::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--villa, var(--villa-default)); margin-right: var(--space-6); vertical-align: 1px; }
+.group-fill { height: 40px; background: var(--fill-secondary); }
+.unit.in-group { padding-left: var(--space-24); }
+.unit.in-group::before { display: none; }
+.group + .row, .row + .group, .group + .group { border-top: 0.5px solid var(--separator); }
+
+/* Occupancy of the period */
+.occupancy { margin-top: var(--space-16); }
+.occupancy h2 { font: var(--text-headline); }
+.occupancy .item { flex-wrap: nowrap; }
+.occ-name { flex: 1 1 auto; min-width: 0; }
+.occ-name strong::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--villa, var(--villa-default)); margin-right: var(--space-8); vertical-align: 1px; }
+.occ-bar { flex: 0 1 220px; height: 8px; border-radius: 4px; background: var(--fill); overflow: hidden; }
+.occ-bar i { display: block; height: 100%; background: var(--accent); border-radius: 4px; }
+.occ-pct { width: 52px; text-align: right; font-variant-numeric: tabular-nums; }
+
+/* Hover card on a booking */
+.hover-card { position: fixed; z-index: 30; display: grid; gap: 2px; max-width: 270px; padding: var(--space-8) var(--space-12); border-radius: var(--radius-menu); background: var(--window-bg); box-shadow: var(--shadow-menu); font: var(--text-footnote); color: var(--label-secondary); pointer-events: none; }
+.hover-card strong { font: var(--text-headline); color: var(--label); }
+
+/* List view */
+.cal-list { display: grid; gap: var(--space-12); grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); align-items: start; }
+.cal-list-head { display: flex; align-items: center; gap: var(--space-8); }
+.cal-list-head .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--villa, var(--villa-default)); }
+.stay-mark { width: 6px; align-self: stretch; min-height: 34px; border-radius: 3px; flex: none; --bar: var(--accent); background: var(--bar); }
+.stay-mark.src-airbnb { --bar: var(--airbnb); }
+.stay-mark.status-option { background: repeating-linear-gradient(180deg, var(--bar) 0 4px, transparent 4px 7px); }
+.stay-mark.status-checked_out { opacity: .45; }
+.stay-mark.block { background: var(--system-gray); }
+.stay-mark.free { background: none; box-shadow: inset 0 0 0 1px var(--separator); border: 1px dashed var(--label-tertiary); }
+.cal-list .gap strong { font-weight: 500; color: var(--label-secondary); }
+.cal-list .item-main:disabled { opacity: 1; cursor: default; }
+
+@media (max-width: 600px) {
+  .corner, .unit, .group-row .group-head, .mode-month .corner, .mode-month .unit, .mode-month .group-row .group-head { width: 96px; }
+  .unit span, .group-row .group-head span { display: none; }
+  .unit strong { font: var(--text-footnote); font-weight: 600; white-space: normal; }
+  .unit.in-group { padding-left: var(--space-12); }
+  .calendar .btn-label { display: none; }
+  .occ-bar { flex-basis: 80px; }
+}
+.group-row .group-head strong { flex: 1 1 auto; min-width: 0; }
+.mode-month .group-row .group-head span { display: none; }
+@media (max-width: 600px) {
+  .group-row .group-head strong { white-space: normal; font: var(--text-footnote); font-weight: 700; }
+  .group-row .group-head strong::before { display: none; }
+}

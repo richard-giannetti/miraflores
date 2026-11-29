@@ -7,8 +7,14 @@ The back-office for both villas: [features](../../docs/pms/features.md),
 ## Wave 1 so far
 
 - Sign-in with email and password; accounts are created by an owner in Supabase (no public sign-up).
-- Calendar: a timeline per villa. Drag across days to create a reservation, drag a reservation to move it
-  (also to the other villa), drag its right edge to change departure, click to edit.
+- Calendar: a timeline per bookable unit, grouped by property (a hotel's rooms under a collapsible heading).
+  Views: **2 weeks**, **Month** (the whole month on screen) and **List** (each unit's stays and the free nights
+  between them; the phone's default; tap a gap to book it). Bars are coloured by source (Airbnb pink, direct blue) and
+  styled by status (option striped, checked in solid, checked out faded, block grey); the villa colour is the row's
+  dot. Hovering a booking shows a summary; the period's occupancy per unit is shown underneath. The period's name
+  opens a date picker; `#calendar/2028-03` or `#calendar/2028-03-10` open a month or a week. Drag across days to
+  create a reservation, drag a reservation to move it (also to another unit), drag its right edge to change
+  departure, click to edit. Cancelled bookings aren't shown.
 - Bookings and blocks; the guest's main details; source and status colours.
 - Double bookings are refused by the database (`reservations_no_overlap`).
 - Live updates between devices; the last loaded data stays readable offline.

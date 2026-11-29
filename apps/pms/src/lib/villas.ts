@@ -13,7 +13,7 @@ export function useVillas() {
 
   useEffect(() => {
     Promise.all([
-      supabase.from("properties").select("id, name, slug, locality, color, sort").is("deleted_at", null).order("sort"),
+      supabase.from("properties").select("id, name, slug, kind, locality, color, sort").is("deleted_at", null).order("sort"),
       supabase.from("units").select("id, property_id, name, capacity, bedrooms, sort").is("deleted_at", null).eq("active", true).order("sort"),
       supabase.from("profiles").select("id, full_name, role, language").order("full_name"),
     ]).then(([p, u, t]) => {

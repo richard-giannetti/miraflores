@@ -27,3 +27,12 @@ export const startOfWeek = (d: Day) => addDays(d, -((weekday(d) + 6) % 7)); // M
 
 export const format = (d: Day, locale: string, opts: Intl.DateTimeFormatOptions) =>
   new Intl.DateTimeFormat(locale, { ...opts, timeZone: "UTC" }).format(toDate(d));
+
+export const startOfMonth = (d: Day) => `${d.slice(0, 7)}-01`;
+// The first day of the month `n` months after d's month.
+export const addMonths = (d: Day, n: number): Day => {
+  const x = toDate(startOfMonth(d));
+  x.setUTCMonth(x.getUTCMonth() + n);
+  return fromDate(x);
+};
+export const daysInMonth = (d: Day) => daysBetween(startOfMonth(d), addMonths(d, 1));
