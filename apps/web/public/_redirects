@@ -51,6 +51,25 @@
 /blog/unveiling-the-secret-charms-of-la-rijana-beach-your-ultimate-hideaway-on-the-costa-tropical  /blog/unveiling-the-secret-charms-of-la-rijana-beach-your-ultimate-hideaway-on-the-costa-tropical/  301
 /blog/tag/*                                   /blog/                                301
 
+# Older WordPress URLs Google still remembers (reported as 404s, Dec 2026).
+# The single-villa pages predate the two-villa split, so they go to the homepage.
+/gallery                                      /                                     301
+/gallery/                                     /                                     301
+/rooms-list                                   /                                     301
+/rooms-list/                                  /                                     301
+/amenities                                    /                                     301
+/amenities/                                   /                                     301
+/index.php/amenities                          /                                     301
+/index.php/amenities/                         /                                     301
+/index.php/contact-us                         /contact/                             301
+/index.php/contact-us/                        /contact/                             301
+/calahonda                                    /villa-la-playa-calahonda/            301
+/calahonda/                                   /villa-la-playa-calahonda/            301
+/comments/feed                                /blog/                                301
+/blog/author/*                                /blog/                                301
+/blog/2024/*                                  /blog/                                301
+/blog/2025/*                                  /blog/                                301
+
 # Old Yoast / WordPress sitemaps Google already knows about
 /sitemap_index.xml                            /sitemap-index.xml                    301
 /sitemap.xml                                  /sitemap-index.xml                    301
