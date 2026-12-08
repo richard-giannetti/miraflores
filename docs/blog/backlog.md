@@ -1,0 +1,53 @@
+# Blog backlog
+
+Ranked list of topics, kept up to date by the blog agent. **Evidence** comes from Google
+autocomplete (December 2026). Search Console and Bing volumes get added once access is set up.
+Each topic is one post in English and one in Spanish, each with its own keyword.
+
+Categories `guides`, `towns` and `stays` don't exist yet. Phase 1 adds them to `categories` in
+`apps/web/src/i18n/index.ts` (ES slugs: `guias`, `pueblos`, `alojamiento`).
+
+Status: `todo` → `writing` → `published (PR link)` · `skipped (reason)`
+
+## Next up (first 6 months)
+
+| # | Publish | EN target keyword | ES target keyword | Category | Links to | Evidence / angle | Status |
+|---|---|---|---|---|---|---|---|
+| 1 | Jan 2027 | costa tropical weather by month | tiempo en la costa tropical por meses | guides | both villas | Autocomplete has weather for 9 separate months. Winter-sun searchers. Honest sea temperatures and rain days. | todo |
+| 2 | Jan 2027 | ski and beach same day sierra nevada | esquiar en sierra nevada y playa el mismo día | day-trips | Los Olivos | "sierra nevada ski and beach", "can you ski in sierra nevada". Timing plan, 1 h 30 from the villas. | todo |
+| 3 | Feb 2027 | alpujarra villages | pueblos de la alpujarra que ver | day-trips | Los Olivos | "alpujarra villages / map / white villages". Pampaneira, Bubión, Capileira; 1 h from the villas. | todo |
+| 4 | Feb 2027 | things to do in motril | qué hacer en motril y alrededores (con niños) | towns | Los Olivos | Many autocomplete variants in both languages; families in Spanish. | todo |
+| 5 | Mar 2027 | large group villa andalucia with private pool | casa grande para grupos en granada con piscina | stays | Los Olivos | "large group villa spain", "casa para 15 personas con piscina". Closest to a booking; publish before Semana Santa and summer planning. | todo |
+| 6 | Mar 2027 | how to get to the costa tropical (granada / malaga airport) | cómo llegar a la costa tropical | guides | both villas | "granada to motril train" (there is no train: bus and car). "salobreña to malaga airport". | todo |
+| 7 | Apr 2027 | best beaches costa tropical | playas de granada de arena fina (sin piedras) | beach | La Playa | "playas de granada sin piedras / arena fina / snorkel". Honest about shingle beaches. | todo |
+| 8 | Apr 2027 | salobreña things to do | qué ver en salobreña | towns | Los Olivos | "salobreña castle / beach / que ver en un día". 15 min from Los Olivos. | todo |
+| 9 | May 2027 | almuñécar things to do | qué ver en almuñécar con niños | towns | both villas | "almunecar old town / castle / market", "que ver con niños". | todo |
+| 10 | May 2027 | calahonda granada guide | calahonda granada qué ver y dónde comer | towns | La Playa | "calahonda granada playa / restaurantes / donde comer". Always "Granada", never Mijas. | todo |
+| 11 | Jun 2027 | best coves and snorkelling costa tropical | mejores calas de la costa tropical | beach | La Playa | "calas costa tropical", "playas para hacer snorkel". Links to the La Rijana post. | todo |
+| 12 | Jun 2027 | villa with private jacuzzi granada coast | casa con jacuzzi privado en granada | stays | La Playa | "casa con jacuzzi privado granada" (several variants). Rooftop jacuzzi angle. | todo |
+
+## Later
+
+- what to do in Motril from a cruise ship / Motril cruise port day (traffic, few bookings)
+- winter sun in mainland Spain: why the Costa Tropical (Sept, before the winter-sun season)
+- Castell de Ferro beach and village
+- La Herradura and Cerro Gordo (diving, coves)
+- Frigiliana + Nerja combined (check against the existing Nerja post first)
+- Costa Tropical with kids / qué hacer en la Costa Tropical con niños
+- Celebrations at a villa: birthdays, anniversaries, reunions (ES: celebraciones en casa grande)
+- Tropical fruit of the Costa Tropical: mangoes, avocados, chirimoyas (seasonal, unique local angle)
+- Semana Santa and summer ferias on the coast (event dates must be checked every year)
+- Golf at Los Moriscos
+
+## Refresh queue
+
+| Post | Action | Status |
+|---|---|---|
+| discover-the-charm-of-nerja… (EN + ES) | Fix "less than 30 minutes" → about 45 minutes; refresh opening times | todo |
+| a-day-in-granada… (EN + ES) | Drive time about 1 hour; check Alhambra ticket info | todo |
+| unveiling-the-secret-charms-of-la-rijana-beach… | Title is 90+ characters: shorten to ≤ 60 | todo |
+| all four | Add FAQ and links to the new posts once published | todo |
+
+## Results
+
+(Monthly Search Console summary, added by the refresh run.)
