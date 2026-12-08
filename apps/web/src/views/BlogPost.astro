@@ -2,10 +2,11 @@
 import { Image, getImage } from "astro:assets";
 import { render, type CollectionEntry } from "astro:content";
 import Base from "../layouts/Base.astro";
+import PostList from "../components/PostList.astro";
 import { getVillas } from "../data/villas";
 import { site } from "../data/site";
 import { pick, paths, categories, categoryPath, dateLocale, villaPath, postPath, type Lang } from "../i18n";
-import { postAlternates, postSlug } from "../i18n/blog";
+import { postAlternates, postSlug, relatedPosts } from "../i18n/blog";
 
 interface Props { lang: Lang; post: CollectionEntry<"blog"> }
 const { lang, post } = Astro.props;
@@ -17,7 +18,11 @@ const c = pick({
   back: { en: "← Blog", es: "← Blog" },
   stayTitle: { en: "Stay with us on the Costa Tropical", es: "Alójate con nosotros en la Costa Tropical" },
   stayLead: { en: "Explore it all from one of our family's villas.", es: "Descúbrelo todo desde una de las villas de nuestra familia." },
+  faq: { en: "Frequently asked questions", es: "Preguntas frecuentes" },
+  related: { en: "You might also like", es: "También te puede interesar" },
 }, lang);
+const { faq } = post.data;
+const related = await relatedPosts(post);
 
 const article = {
   "@context": "https://schema.org",
@@ -32,6 +37,12 @@ const article = {
   author: { "@type": "Organization", name: site.name, url: site.url },
   publisher: { "@type": "Organization", name: site.name, url: site.url },
 };
+const faqPage = faq.length > 0 && {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  inLanguage: lang,
+  mainEntity: faq.map(({ q, a }) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
+};
 ---
 <Base
   lang={lang}
@@ -39,7 +50,7 @@ const article = {
   description={post.data.description}
   image={post.data.cover}
   type="article"
-  jsonLd={[article]}
+  jsonLd={faqPage ? [article, faqPage] : [article]}
   alternates={await postAlternates(post)}
   breadcrumbs={[{ name: "Blog", href: paths.blog[lang] }, { name: post.data.title, href: postPath(lang, postSlug(post)) }]}
 >
@@ -51,10 +62,35 @@ const article = {
         <time datetime={post.data.pubDate.toISOString()}>{fmt.format(post.data.pubDate)}</time>
         {post.data.categories.map((k) => categories[k] && <> · <a href={categoryPath(lang, k)}>{categories[k].name[lang]}</a></>)}
       </p>
-      {post.data.cover && <Image class="cover" src={post.data.cover} alt="" widths={[700, 1200]} sizes="(max-width: 800px) 100vw, 760px" loading="eager" />}
+      {post.data.cover && (
+        <figure>
+          <Image class="cover" src={post.data.cover} alt="" widths={[700, 1200]} sizes="(max-width: 800px) 100vw, 760px" loading="eager" />
+          {post.data.coverCredit && <figcaption>{post.data.coverCredit}</figcaption>}
+        </figure>
+      )}
       <div class="prose"><Content /></div>
+      {faq.length > 0 && (
+        <section class="faq">
+          <h2>{c.faq}</h2>
+          {faq.map(({ q, a }) => (
+            <details>
+              <summary>{q}</summary>
+              <p>{a}</p>
+            </details>
+          ))}
+        </section>
+      )}
     </div>
   </article>
+
+  {related.length > 0 && (
+    <section class="section">
+      <div class="container">
+        <h2>{c.related}</h2>
+        <PostList posts={related} lang={lang} />
+      </div>
+    </section>
+  )}
 
   <section class="section alt">
     <div class="narrow center">
@@ -68,5 +104,12 @@ const article = {
 <style>
   h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); margin-top: 18px; }
   .meta { color: var(--muted); }
-  .cover { border-radius: var(--radius); margin: 28px 0 36px; width: 100%; }
+  figure { margin: 28px 0 36px; }
+  .cover { border-radius: var(--radius); width: 100%; }
+  figcaption { font-size: .85rem; color: var(--muted); margin-top: 8px; }
+  .faq { margin-top: 48px; }
+  .faq details { border-top: 1px solid var(--line); padding: 14px 0; }
+  .faq details:last-child { border-bottom: 1px solid var(--line); }
+  .faq summary { cursor: pointer; font-weight: 600; }
+  .faq details p { margin: 10px 0 0; }
 </style>

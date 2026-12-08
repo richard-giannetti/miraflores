@@ -1,14 +1,21 @@
 ---
 title: "Descubre el encanto de Nerja: la excursión perfecta desde Villa Los Olivos"
-description: "La Cueva de Nerja, el Balcón de Europa, la playa de Burriana y las mejores tapas: cómo pasar un día perfecto en Nerja, a menos de 30 minutos de Villa Los Olivos."
+description: "La Cueva de Nerja, el Balcón de Europa, la playa de Burriana y las mejores tapas: cómo pasar un día perfecto en Nerja, a unos 45 minutos de Villa Los Olivos."
 pubDate: "2024-05-27"
-updatedDate: "2025-02-18"
+updatedDate: "2026-12-08"
 categories: ["day-trips"]
 cover: "../../discover-the-charm-of-nerja-a-perfect-day-trip-from-villa-los-olivos/Screenshot-2024-05-27-at-13.35.14.png"
 translationOf: "discover-the-charm-of-nerja-a-perfect-day-trip-from-villa-los-olivos"
+faq:
+  - q: "¿A qué distancia está Nerja de Villa Los Olivos?"
+    a: "A unos 45 minutos en coche por la carretera de la costa, y más o menos lo mismo desde Villa La Playa en Calahonda."
+  - q: "¿Nerja está en la Costa Tropical?"
+    a: "No. Nerja está en la provincia de Málaga, en el extremo oriental de la Costa del Sol, justo al oeste de donde empieza la Costa Tropical, en La Herradura."
+  - q: "¿Se pueden visitar Nerja y Frigiliana el mismo día?"
+    a: "Sí. Frigiliana es un pueblo blanco a unos 10 minutos en coche hacia el interior desde Nerja, así que es fácil pasar la mañana en uno y la tarde en el otro."
 ---
 
-En la Costa del Sol, a menos de 30 minutos en coche de Villa Los Olivos, se encuentra el encantador pueblo de Nerja. Famoso por sus aguas cristalinas, sus miradores y su riqueza cultural, Nerja combina a la perfección descanso y aventura. Tanto si buscas una escapada tranquila como un día lleno de actividad, Nerja tiene algo para cada viajero. Te contamos por qué esta joya de la costa es una visita obligada durante tu estancia en Villa Los Olivos.
+En la Costa del Sol, a unos 45 minutos en coche de Villa Los Olivos, se encuentra el encantador pueblo de Nerja. Famoso por sus aguas cristalinas, sus miradores y su riqueza cultural, Nerja combina a la perfección descanso y aventura. Tanto si buscas una escapada tranquila como un día lleno de actividad, Nerja tiene algo para cada viajero. Te contamos por qué esta joya de la costa es una visita obligada durante tu estancia en Villa Los Olivos.
 
 ### Por la mañana: maravillas naturales
 
@@ -52,7 +59,7 @@ Si quieres alargar la noche, Nerja tiene una vida nocturna animada: música en d
 
 ### Consejos para un día perfecto
 
--   **Transporte:** Nerja está a unos 30 minutos en coche de Villa Los Olivos.
+-   **Transporte:** Nerja está a unos 45 minutos en coche de Villa Los Olivos.
 -   **Horario:** para aprovechar el día, sal temprano. La Cueva de Nerja abre a las 10:00 y por la mañana suele haber menos gente.
 -   **Comodidad:** lleva calzado cómodo para caminar y no olvides las cosas de playa si quieres disfrutar del mar.
 -   **Reservas:** los restaurantes populares como Ayo se llenan, sobre todo en temporada alta, así que conviene reservar.

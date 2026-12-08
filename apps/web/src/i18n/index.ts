@@ -59,6 +59,9 @@ export const categories: Record<string, { slug: L; name: L }> = {
   beach: { slug: { en: "beach", es: "playas" }, name: { en: "Beaches", es: "Playas" } },
   canyoning: { slug: { en: "canyoning", es: "barranquismo" }, name: { en: "Canyoning", es: "Barranquismo" } },
   "day-trips": { slug: { en: "day-trips", es: "excursiones" }, name: { en: "Day trips", es: "Excursiones" } },
+  guides: { slug: { en: "guides", es: "guias" }, name: { en: "Travel guides", es: "Guías de viaje" } },
+  towns: { slug: { en: "towns", es: "pueblos" }, name: { en: "Towns and villages", es: "Pueblos" } },
+  stays: { slug: { en: "where-to-stay", es: "alojamiento" }, name: { en: "Where to stay", es: "Dónde alojarse" } },
 };
 export const categoryPath = (lang: Lang, key: string) =>
   lang === "en" ? `/blog/category/${categories[key].slug.en}/` : `/es/blog/categoria/${categories[key].slug.es}/`;

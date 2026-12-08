@@ -14,7 +14,11 @@ const blog = defineCollection({
       updatedDate: z.coerce.date().optional(),
       categories: z.array(z.string()).default([]),
       cover: image().optional(),
+      // Credit line for a cover photo that isn't ours, e.g. "Photo: Jane Doe, CC BY-SA 4.0, Wikimedia Commons".
+      coverCredit: z.string().optional(),
       translationOf: z.string().optional(),
+      // Shown at the end of the post and sent to search engines as FAQPage structured data.
+      faq: z.array(z.object({ q: z.string(), a: z.string() })).default([]),
     }),
 });
 

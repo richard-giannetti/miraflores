@@ -57,8 +57,16 @@ pubDate: "YYYY-MM-DD"
 updatedDate: "YYYY-MM-DD"   # only when refreshed
 categories: ["day-trips"]   # keys from apps/web/src/i18n/index.ts `categories`
 cover: "./cover.jpg"
+coverCredit: "Photo: Name, CC BY-SA 4.0, Wikimedia Commons"   # only if the photo isn't ours
 translationOf: "english-slug"   # Spanish posts only
+faq:                            # 3–5 items; rendered at the end and sent as FAQPage data
+  - q: "Question as people search it?"
+    a: "Plain-text answer, 1–3 sentences."
 ```
+
+Put the FAQ in front matter, not in the body. The template renders it and adds the structured
+data. Credit body images in the alt text's caption line, e.g. `*Photo: Name, CC BY 4.0*`
+directly under the image. Categories with no posts are hidden automatically.
 
 English path: `apps/web/src/content/blog/<slug>/index.md`. Spanish path:
 `apps/web/src/content/blog/es/<slug-es>/index.md`. Slugs: lower case, 3–6 words, keyword first,

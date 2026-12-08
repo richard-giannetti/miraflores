@@ -2,11 +2,12 @@
 import Base from "../layouts/Base.astro";
 import PostList from "../components/PostList.astro";
 import { pick, paths, categories, categoryPath, type Lang } from "../i18n";
-import { getPosts } from "../i18n/blog";
+import { getPosts, usedCategories } from "../i18n/blog";
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const posts = await getPosts(lang);
+const cats = await usedCategories(lang);
 const c = pick({
   title: { en: "Costa Tropical Travel Blog — Insider Tips & Day Trips", es: "Blog de viajes de la Costa Tropical — Consejos y excursiones" },
   description: {
@@ -28,7 +29,7 @@ const c = pick({
       <h1>{c.h1}</h1>
       <p class="lead">{c.lead}</p>
       <nav class="cats" aria-label={c.categories}>
-        {Object.entries(categories).map(([key, cat]) => <a href={categoryPath(lang, key)}>{cat.name[lang]}</a>)}
+        {cats.map((key) => <a href={categoryPath(lang, key)}>{categories[key].name[lang]}</a>)}
       </nav>
       <PostList posts={posts} lang={lang} />
     </div>

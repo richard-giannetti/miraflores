@@ -2,7 +2,7 @@
 title: "A Day in Granada: Where History Meets Culinary Delights"
 description: "Find out the key things to plan your perfect Day in Granada from Villa Los Olivos: Where History Meets Culinary Delights."
 pubDate: "2024-05-15"
-updatedDate: "2025-02-18"
+updatedDate: "2026-12-08"
 categories: ["day-trips"]
 cover: "./Screenshot-2024-05-15-at-13.48.02.png"
 ---
@@ -11,7 +11,7 @@ Hi everyone,
 
 Today, we’re embarking on a bespoke adventure through the enchanting city of Granada, where every moment promises to be filled with magic and wonder. So, slip on your walking shoes and let’s dive into a day of exploration, starting right here at your home away from home.
 
-Less than an hours drive away from Villa Los Olivos.
+About an hour's drive from Villa Los Olivos.
 
 As the morning sun casts its golden rays over the terracotta rooftops of Villa Los Olivos, we begin our day with a leisurely breakfast with a traditional pan con tomate. Surrounded by fragrant citrus trees and vibrant bougainvillea, this tranquil oasis sets the perfect stage for the adventures that lie ahead. Sip on freshly squeezed orange juice and savor the flavors of Andalusian pastries as we map out our journey through Granada.
 
