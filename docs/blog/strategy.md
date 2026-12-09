@@ -91,7 +91,7 @@ to the topic that's in season next (publish 6–10 weeks before the season).
 ## Publishing
 
 The agent opens a PR from a `blog/<slug>` branch, with the keyword, sources and checks in the
-description. The PR auto-merges once CI passes. Cloudflare deploys `main` automatically.
+description. The agent merges it once CI passes. Cloudflare deploys `main` automatically.
 Removing a post means reverting its PR.
 
 ## Refresh run (monthly)

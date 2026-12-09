@@ -68,7 +68,10 @@ If `GSC_CREDENTIALS` or `BING_API_KEY` isn't set, carry on without that source a
     - the check results
     - the reviewer's verdict
 
-    Turn on auto-merge so the PR merges once CI passes. Never merge with failing checks.
+    Then wait for CI (`gh pr checks <number> --watch`). When every check passes, merge it with
+    `gh pr merge <number> --squash --delete-branch`; Cloudflare deploys `main`. If a check fails,
+    fix it on the branch and wait again. Never merge with failing checks. If `gh` isn't available
+    or you can't merge, leave the PR open and say why at the top of its description.
 
 ## Refresh run
 
@@ -89,7 +92,7 @@ If `GSC_CREDENTIALS` or `BING_API_KEY` isn't set, carry on without that source a
 4. Posts with no impressions after 6 months: improve them once. If they're still at zero at the
    next check, merge each into a related post and add a 301.
 5. Build, check, review (same as publish steps 7–8), then open a PR titled
-   `Blog: monthly refresh <Month YYYY>` with auto-merge on.
+   `Blog: monthly refresh <Month YYYY>`, then wait for CI and merge it the same way.
 
 ## Hard rules
 
@@ -101,4 +104,4 @@ If `GSC_CREDENTIALS` or `BING_API_KEY` isn't set, carry on without that source a
 - Touch only `apps/web/src/content/blog/`, `apps/web/public/_redirects` and `docs/blog/`. Template
   or code changes need a person, so describe them in the PR instead.
 - If something looks wrong (a build fails for reasons outside the posts, or the data looks broken),
-  open the PR **without** auto-merge, explain what happened, and stop.
+  open the PR but **don't merge it**, explain what happened, and stop.
