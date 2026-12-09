@@ -1,6 +1,6 @@
 ---
 title: "Tiempo en la Costa Tropical por meses: temperatura y mar"
-description: "Qué tiempo hace en la Costa Tropical cada mes: máximas, mínimas, días de lluvia y temperatura del mar en Motril, para elegir cuándo viajar a la costa granadina."
+description: "Qué tiempo hace en la Costa Tropical cada mes: máximas, mínimas, días de lluvia y temperatura del mar en Motril, para elegir cuándo viajar."
 pubDate: "2026-12-09"
 categories: ["guides"]
 cover: "../../costa-tropical-weather-by-month/cover.jpg"
@@ -11,14 +11,14 @@ faq:
   - q: "¿Cuál es el mejor mes para ir a la Costa Tropical?"
     a: "Depende de lo que busques. Para bañarte, de julio a septiembre (mar a unos 23–25 °C). Para playa y excursiones sin tanto calor, mayo, junio y octubre."
   - q: "¿Se puede uno bañar en noviembre en la Costa Tropical?"
-    a: "El mar está de media a unos 17,5 °C en noviembre: solo apetece si estás acostumbrado al agua fría. Casi todos nuestros huéspedes prefieren la piscina y los paseos por la costa."
+    a: "El mar está de media a unos 17,5 °C en noviembre: solo apetece si estás acostumbrado al agua fría. Muchos visitantes prefieren los paseos por la costa y las comidas largas."
   - q: "¿Cuántos días llueve en la Costa Tropical?"
     a: "Unos 39 días al año con 1 mm o más, sobre todo de octubre a abril. Junio, julio y agosto son casi secos."
 ---
 
 En la Costa Tropical los inviernos son suaves y los veranos, calurosos y secos. En Motril la máxima media ronda los 17 °C en enero y los 30 °C en agosto, y llueve menos de 40 días al año. Aquí tienes el tiempo mes a mes, con la temperatura del mar y para qué sirve cada época.
 
-Los datos son medias de Motril de 1991 a 2020 de [meteosat.com](https://meteosat.com/clima/granada/clima-motril.html); las temperaturas del mar, medias de diez años de [seatemperature.info](https://www.seatemperature.info/motril-water-temperature.html). Una media no es una previsión: hay semanas frías y ventosas en enero y tardes de 25 °C.
+Los datos son medias de Motril de 1991 a 2020 de [meteosat.com](https://meteosat.com/clima/granada/clima-motril.html); las temperaturas del mar, medias de diez años de [seatemperature.info](https://www.seatemperature.info/motril-water-temperature.html). Una media no es una previsión: una semana concreta puede salirse de la media.
 
 ## Temperaturas y lluvia por meses
 
@@ -37,7 +37,7 @@ Los datos son medias de Motril de 1991 a 2020 de [meteosat.com](https://meteosat
 | Noviembre | 19,7 °C | 12,6 °C | 4,9 | 66 | 17,5 °C |
 | Diciembre | 17,5 °C | 10,3 °C | 5,1 | 71 | 16,1 °C |
 
-La media anual es de 18,8 °C y caen unos 413 mm. La lluvia llega en chubascos cortos y fuertes, sobre todo en otoño e invierno.
+La media anual es de 18,8 °C y caen unos 413 mm. La mayor parte de la lluvia cae entre octubre y abril.
 
 ![El Mediterráneo desde la terraza de la azotea de Villa La Playa, en Calahonda, en un día despejado](../../costa-tropical-weather-by-month/cover.jpg)
 
@@ -45,19 +45,19 @@ La media anual es de 18,8 °C y caen unos 413 mm. La lluvia llega en chubascos c
 
 Con 17 °C de máxima se puede comer fuera en manga corta cuando sale el sol y caminar por la costa sin abrigo gordo. Por la noche bajan a 9–10 °C, así que lleva una chaqueta.
 
-Diciembre es de media el mes más lluvioso (71 mm), de modo que no esperes sol todos los días. El mar, a 15–16 °C, es solo para valientes. Nuestro consejo: ven a pasear, a hacer excursiones y a comer largo, no a bañarte.
+Diciembre es de media el mes más lluvioso (71 mm), de modo que no esperes sol todos los días. El mar, a unos 15 °C, es solo para valientes. Nuestro consejo: ven a pasear, a hacer excursiones y a comer largo, no a bañarte.
 
 Detrás de la costa se levanta Sierra Nevada, y su estación de esquí queda a 1 h 30 de las dos villas.
 
 ## Primavera: de marzo a mayo
 
-Marzo sigue siendo cambiante, con unos cinco días de lluvia. Abril es agradable, con 20 °C, y en mayo se llega a 23 °C con solo dos días de lluvia de media. El mar aún está fresco en mayo (18 °C), así que mejor la piscina o la terraza. Es buena época para excursiones: [Granada y la Alhambra](/es/blog/un-dia-en-granada-historia-y-gastronomia/) están a una hora y todavía no aprieta el calor.
+Marzo sigue siendo cambiante, con unos cinco días de lluvia. Abril es agradable, con 20 °C, y en mayo se llega a 23 °C con solo dos días de lluvia de media. El mar aún está fresco en mayo (18 °C), así que mejor un paseo por la costa o la terraza. Es buena época para excursiones: [Granada y la Alhambra](/es/blog/un-dia-en-granada-historia-y-gastronomia/) están a una hora y todavía no aprieta el calor.
 
 ## Verano: de junio a agosto
 
-Entre junio y agosto cae en total solo unos 5 mm, con máximas de 27 a 30 °C. Las noches se quedan en 19–22 °C, por eso importa el aire acondicionado (las dos villas lo tienen). Son medias: algunos días hace más calor y en la costa puede haber humedad.
+Entre junio y agosto cae en total solo unos 5 mm, con máximas de 27 a 30 °C. Las noches se quedan en 19–22 °C, por eso importa el aire acondicionado (las dos villas lo tienen). Son medias, así que algunos días hará más calor.
 
-El mar sube a 23 °C en julio y casi 25 °C en agosto: agradable, no templado como una bañera. En verano la costa está más concurrida, así que conviene madrugar para ir a la playa: una cala como [La Rijana](/es/blog/playa-de-la-rijana-escondite-en-la-costa-tropical/) merece un buen madrugón.
+El mar sube a 23 °C en julio y casi 25 °C en agosto: agradable, no tan cálido como una bañera. En verano las playas pueden llenarse más, así que conviene madrugar: una cala como [La Rijana](/es/blog/playa-de-la-rijana-escondite-en-la-costa-tropical/) merece un buen madrugón.
 
 ![Una cala rocosa de aguas claras en la costa de Granada](../../costa-tropical-weather-by-month/cove.jpg)
 
@@ -76,7 +76,7 @@ Septiembre es para mucha gente el mejor mes para bañarse: el mar sigue a unos 2
 
 - **Invierno:** una chaqueta o un forro fino para las noches, calzado cómodo para caminar y un paraguas plegable, sobre todo en diciembre y enero.
 - **Primavera y otoño:** capas ligeras, bañador por si acaso y algo de abrigo para las noches. Octubre y noviembre pueden traer chubascos fuertes, así que conviene tener un plan B de interior.
-- **Verano:** ropa ligera, gorra, protector solar y calzado de agua para las playas de piedra, que en esta costa son lo habitual.
+- **Verano:** ropa ligera, gorra, protector solar y calzado de agua, porque las playas de esta costa suelen ser de piedra o grava.
 
 ## Cómo usar estas medias para planificar
 
