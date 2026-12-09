@@ -10,6 +10,7 @@
     "wp:export:media": "node migration/wp-export.mjs --media"
   },
   "devDependencies": {
-    "turndown": "7.2.5"
+    "turndown": "7.2.5",
+    "yaml": "2.9.1"
   }
 }
