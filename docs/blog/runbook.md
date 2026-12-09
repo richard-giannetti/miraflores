@@ -73,7 +73,10 @@ and use autocomplete to choose the exact phrasing.
     - the check results
     - the reviewer's verdict
 
-    Then wait for CI (`gh pr checks <number> --watch`). When every check passes, merge it with
+    Then wait for CI. Checks take up to a minute to appear, and `gh pr checks --watch` exits at once
+    with "no checks reported" before that, so first wait until `gh pr checks <number>` lists
+    `build-web` (retry every 20 seconds, up to 5 minutes), then run `gh pr checks <number> --watch`.
+    Never merge while no checks are listed. When every check passes, merge it with
     `gh pr merge <number> --squash --delete-branch`; Cloudflare deploys `main`. If a check fails,
     fix it on the branch and wait again. Never merge with failing checks. If `gh` isn't available
     or you can't merge, leave the PR open and say why at the top of its description.
