@@ -2,7 +2,7 @@
 title: "Un día en Granada: donde la historia se une a la gastronomía"
 description: "Todo lo que necesitas para planificar tu día perfecto en Granada desde Villa Los Olivos: la Alhambra, el Albaicín, tapas y platos típicos granadinos."
 pubDate: "2024-05-15"
-updatedDate: "2026-12-08"
+updatedDate: "2026-12-09"
 categories: ["day-trips"]
 cover: "../../a-day-in-granada-where-history-meets-culinary-delights/Screenshot-2024-05-15-at-13.48.02.png"
 translationOf: "a-day-in-granada-where-history-meets-culinary-delights"
@@ -51,3 +51,5 @@ Algunos enlaces útiles si estás planificando una excursión a Granada:
 -   Reserva tus entradas con mucha antelación (si puedes, con unos meses) en la web oficial: [https://alhambra-entradas.org/](https://alhambra-entradas.org/)
 -   Visitas guiadas a pie por Granada: [https://www.viator.com/es-ES/Granada/d554](https://www.viator.com/es-ES/Granada/d554)
 -   Qué hacer en Granada: [https://www.tripadvisor.es/Tourism-g187441-Granada_Province_of_Granada_Andalucia-Vacations.html](https://www.tripadvisor.es/Tourism-g187441-Granada_Province_of_Granada_Andalucia-Vacations.html)
+
+Si dudas sobre cuándo ir, consulta el [tiempo en la Costa Tropical por meses](/es/blog/tiempo-en-la-costa-tropical-por-meses/).

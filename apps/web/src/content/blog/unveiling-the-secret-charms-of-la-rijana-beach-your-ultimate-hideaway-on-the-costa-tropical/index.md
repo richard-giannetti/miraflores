@@ -2,7 +2,7 @@
 title: "Unveiling the Secret Charms of La Rijana Beach: Your Ultimate Hideaway on the Costa Tropical!"
 description: "Cliffs, crystal-clear water and few crowds: discover La Rijana, one of our favourite hidden beaches on the Costa Tropical, 20 minutes from Villa Los Olivos."
 pubDate: "2024-05-10"
-updatedDate: "2025-02-18"
+updatedDate: "2026-12-09"
 categories: ["beach","day-trips"]
 cover: "./PlayaJijana.jpg.webp"
 ---
@@ -31,3 +31,5 @@ And checkout other websites also speaking about La Rijana:
 
 -   [https://www.tripadvisor.com/Attraction\_Review-g1567913-d10406610-Reviews-Playa\_Rijana-Castell\_de\_Ferro\_Province\_of\_Granada\_Andalucia.html](https://www.tripadvisor.com/Attraction_Review-g1567913-d10406610-Reviews-Playa_Rijana-Castell_de_Ferro_Province_of_Granada_Andalucia.html)
 -   [https://curioustravelbug.com/spain-costa-tropical-la-rijana-beach/](https://curioustravelbug.com/spain-costa-tropical-la-rijana-beach/)
+
+Wondering when the sea is warm enough? See the [Costa Tropical weather by month](/blog/costa-tropical-weather-by-month/), with average sea temperatures.

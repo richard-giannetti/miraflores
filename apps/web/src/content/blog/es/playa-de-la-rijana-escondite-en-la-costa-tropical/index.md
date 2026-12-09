@@ -2,7 +2,7 @@
 title: "Los encantos secretos de la playa de La Rijana: tu escondite en la Costa Tropical"
 description: "Acantilados, aguas cristalinas y poca gente: descubre la playa de La Rijana, una de nuestras calas favoritas de la Costa Tropical, a 20 minutos de Villa Los Olivos."
 pubDate: "2024-05-10"
-updatedDate: "2025-02-18"
+updatedDate: "2026-12-09"
 categories: ["beach","day-trips"]
 cover: "../../unveiling-the-secret-charms-of-la-rijana-beach-your-ultimate-hideaway-on-the-costa-tropical/PlayaJijana.jpg.webp"
 translationOf: "unveiling-the-secret-charms-of-la-rijana-beach-your-ultimate-hideaway-on-the-costa-tropical"
@@ -31,3 +31,5 @@ Aquí tienes el enlace de Google Maps para llegar desde Villa Los Olivos a la pl
 Y otros sitios que también hablan de La Rijana:
 
 -   [https://www.tripadvisor.es/Attraction_Review-g1567913-d10406610-Reviews-Playa_Rijana-Castell_de_Ferro_Province_of_Granada_Andalucia.html](https://www.tripadvisor.es/Attraction_Review-g1567913-d10406610-Reviews-Playa_Rijana-Castell_de_Ferro_Province_of_Granada_Andalucia.html)
+
+Si te preguntas cuándo está el mar para bañarse, mira el [tiempo en la Costa Tropical por meses](/es/blog/tiempo-en-la-costa-tropical-por-meses/), con la temperatura media del mar.
