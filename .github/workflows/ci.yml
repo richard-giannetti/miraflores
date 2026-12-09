@@ -19,6 +19,14 @@ jobs:
       - run: pnpm --filter @miraflores/web build
       - name: Check blog posts
         run: node tools/blog/check-posts.mjs --dist apps/web/dist
+      # Scores speed, SEO, accessibility and best practices on key pages.
+      # SEO below 90 fails the build; the other scores only warn.
+      - name: Lighthouse
+        uses: treosh/lighthouse-ci-action@v12
+        with:
+          configPath: ./lighthouserc.json
+          uploadArtifacts: true
+          temporaryPublicStorage: true
 
   build-pms:
     runs-on: ubuntu-latest
