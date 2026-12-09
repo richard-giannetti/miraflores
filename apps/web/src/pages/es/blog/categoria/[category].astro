@@ -1,8 +1,9 @@
 ---
 import BlogCategory from "../../../../views/BlogCategory.astro";
 import { categories } from "../../../../i18n";
+import { usedCategories } from "../../../../i18n/blog";
 
-export const getStaticPaths = () =>
-  Object.entries(categories).map(([key, c]) => ({ params: { category: c.slug.es }, props: { key } }));
+export const getStaticPaths = async () =>
+  (await usedCategories("es")).map((key) => ({ params: { category: categories[key].slug.es }, props: { key } }));
 ---
 <BlogCategory lang="es" category={Astro.props.key} />

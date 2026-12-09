@@ -2,7 +2,7 @@
 title: "Un día en Granada: donde la historia se une a la gastronomía"
 description: "Todo lo que necesitas para planificar tu día perfecto en Granada desde Villa Los Olivos: la Alhambra, el Albaicín, tapas y platos típicos granadinos."
 pubDate: "2024-05-15"
-updatedDate: "2025-02-18"
+updatedDate: "2026-12-08"
 categories: ["day-trips"]
 cover: "../../a-day-in-granada-where-history-meets-culinary-delights/Screenshot-2024-05-15-at-13.48.02.png"
 translationOf: "a-day-in-granada-where-history-meets-culinary-delights"
@@ -12,7 +12,7 @@ translationOf: "a-day-in-granada-where-history-meets-culinary-delights"
 
 Hoy nos embarcamos en una aventura a medida por la encantadora ciudad de Granada, donde cada momento promete estar lleno de magia. Así que ponte un calzado cómodo y vamos a pasar un día descubriendo la ciudad, empezando aquí mismo, en tu casa lejos de casa.
 
-A menos de una hora en coche de Villa Los Olivos.
+A una hora en coche de Villa Los Olivos.
 
 Mientras el sol de la mañana ilumina los tejados de terracota de Villa Los Olivos, empezamos el día con un desayuno tranquilo y un tradicional pan con tomate. Rodeados de cítricos y buganvillas, este oasis de calma es el escenario perfecto para las aventuras que nos esperan. Disfruta de un zumo de naranja recién exprimido y de la repostería andaluza mientras planeamos la ruta por Granada.
 

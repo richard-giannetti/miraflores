@@ -14,8 +14,8 @@ export const site = {
 };
 
 const airportsData: { name: L; distance: string }[] = [
-  { name: { en: "Granada Airport", es: "Aeropuerto de Granada" }, distance: "50 km" },
-  { name: { en: "Málaga Airport", es: "Aeropuerto de Málaga" }, distance: "70 km" },
-  { name: { en: "Almería Airport", es: "Aeropuerto de Almería" }, distance: "120 km" },
+  { name: { en: "Granada Airport", es: "Aeropuerto de Granada" }, distance: "75 km" },
+  { name: { en: "Málaga Airport", es: "Aeropuerto de Málaga" }, distance: "115 km" },
+  { name: { en: "Almería Airport", es: "Aeropuerto de Almería" }, distance: "125 km" },
 ];
 export const getAirports = (lang: Lang) => pick(airportsData, lang);

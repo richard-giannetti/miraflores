@@ -38,7 +38,7 @@ const nearby: { group: L; items: Item[] }[] = [
     items: [
       {
         title: { en: "Granada and the Alhambra", es: "Granada y la Alhambra" },
-        text: { en: "Granada is about 45 minutes away. Explore the Alhambra and the Albaicín, with a private guide if you like. We are happy to arrange your day.", es: "Granada está a unos 45 minutos. Descubre la Alhambra y el Albaicín, con guía privado si lo prefieres. Estaremos encantados de organizarte el día." },
+        text: { en: "Granada is about an hour away. Explore the Alhambra and the Albaicín, with a private guide if you like. We are happy to arrange your day.", es: "Granada está a una hora. Descubre la Alhambra y el Albaicín, con guía privado si lo prefieres. Estaremos encantados de organizarte el día." },
         image: { src: img("granada"), alt: { en: "The Alhambra in Granada", es: "La Alhambra de Granada" } },
         link: { href: "https://alhambra-entradas.org/en", label: { en: "Alhambra tickets", es: "Entradas a la Alhambra" } },
       },

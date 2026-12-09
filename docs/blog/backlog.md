@@ -4,9 +4,6 @@ Ranked list of topics, kept up to date by the blog agent. **Evidence** comes fro
 autocomplete (December 2026). Search Console and Bing volumes get added once access is set up.
 Each topic is one post in English and one in Spanish, each with its own keyword.
 
-Categories `guides`, `towns` and `stays` don't exist yet. Phase 1 adds them to `categories` in
-`apps/web/src/i18n/index.ts` (ES slugs: `guias`, `pueblos`, `alojamiento`).
-
 Status: `todo` → `writing` → `published (PR link)` · `skipped (reason)`
 
 ## Next up (first 6 months)
@@ -43,8 +40,8 @@ Status: `todo` → `writing` → `published (PR link)` · `skipped (reason)`
 
 | Post | Action | Status |
 |---|---|---|
-| discover-the-charm-of-nerja… (EN + ES) | Fix "less than 30 minutes" → about 45 minutes; refresh opening times | todo |
-| a-day-in-granada… (EN + ES) | Drive time about 1 hour; check Alhambra ticket info | todo |
+| discover-the-charm-of-nerja… (EN + ES) | Fix "less than 30 minutes" → about 45 minutes; refresh opening times | distance fixed, FAQ added (Phase 1); opening times todo |
+| a-day-in-granada… (EN + ES) | Drive time about 1 hour; check Alhambra ticket info | distance fixed (Phase 1); tickets todo |
 | unveiling-the-secret-charms-of-la-rijana-beach… | Title is 90+ characters: shorten to ≤ 60 | todo |
 | all four | Add FAQ and links to the new posts once published | todo |
 
