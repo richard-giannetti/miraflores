@@ -1,6 +1,6 @@
 ---
 title: "Tiempo en la Costa Tropical por meses: temperatura y mar"
-description: "Qué tiempo hace en la Costa Tropical cada mes: máximas, mínimas, días de lluvia y temperatura del mar en Motril, para elegir cuándo viajar."
+description: "Qué tiempo hace en la Costa Tropical cada mes: máximas, mínimas, días de lluvia y temperatura del mar en Motril, para elegir cuándo viajar a Granada."
 pubDate: "2026-12-09"
 categories: ["guides"]
 cover: "../../costa-tropical-weather-by-month/cover.jpg"
