@@ -27,3 +27,28 @@ The owner doesn't want to accept, merge, pull or publish anything. Every change 
 
 If CI can't be made green, or something looks wrong outside the change, leave the PR open, say
 why at the top of its description, and tell the owner.
+
+## Supabase: stay on the free plan
+
+The owner must never have to pay Supabase. Every Supabase change (tables, functions, cron jobs,
+Edge Functions, Storage, Realtime, and PMS code that queries it) has to fit the free plan with lots
+of room to spare. Free-plan limits: 500 MB database, 1 GB file storage, 5 GB egress a month,
+500k Edge Function calls a month, 200 Realtime connections at once, 2M Realtime messages a month.
+The project is also paused after 7 days without use.
+
+Before merging a Supabase change:
+
+- **No unbounded growth.** Every log, history, queue or audit table gets a retention rule
+  (a delete in an existing nightly job, or a new one). Keep only what's needed, for as long as
+  the law or the feature needs it.
+- **Cheap schedules.** Cron jobs run no more often than they need to, and do the cheap check in SQL
+  before calling an Edge Function or the network. No polling from the browser; use Realtime or load on demand.
+- **Small queries.** Select only the columns needed, filter and paginate on the server, index the
+  columns used in filters and joins, and avoid N+1 query loops in the PMS.
+- **Realtime:** one channel per screen, filtered to the rows that screen shows; unsubscribe on unmount.
+- **Storage:** compress and resize images before uploading (photos ≤ ~1600 px, WebP/JPEG), delete
+  files when their record is deleted, no large files in the database.
+- **Clean up:** drop tables, columns, functions, buckets and cron jobs that are no longer used.
+- After applying it, run the Supabase performance and security advisors and fix new warnings.
+- Check usage now and then: `pg_database_size`, Storage size, and growth of the biggest tables.
+  If anything passes ~50% of a free limit, tell the owner and propose a fix before going further.
