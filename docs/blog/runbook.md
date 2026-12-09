@@ -17,6 +17,11 @@ Tools (Node 24, run from the repo root; see the header of each file for details)
 
 If `GSC_CREDENTIALS` or `BING_API_KEY` isn't set, carry on without that source and say so in the PR.
 
+Bing only reports volume above a threshold, so long specific phrases usually come back as 0. A 0
+means "too small for Bing to report", not "nobody searches this". Compare topics using the
+`monthlyBroad` figure for their main place or subject (e.g. "salobreña", "alpujarra", "nerja"),
+and use autocomplete to choose the exact phrasing.
+
 ## Publish run
 
 1. **Pick the topic.**
