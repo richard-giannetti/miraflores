@@ -17,6 +17,8 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm --filter @miraflores/web build
+      - name: Check blog posts
+        run: node tools/blog/check-posts.mjs --dist apps/web/dist
 
   build-pms:
     runs-on: ubuntu-latest

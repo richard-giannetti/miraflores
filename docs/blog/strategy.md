@@ -12,6 +12,9 @@ work needed from the owners. Everything uses free tools only. Files the agent wo
 | [backlog.md](backlog.md) | Ranked list of topics to write next, and their status |
 | [villa-facts.md](villa-facts.md) | The only facts the agent may state about the villas and distances |
 | [voice.md](voice.md) | Tone, structure, links, images, front matter |
+| [runbook.md](runbook.md) | Step-by-step instructions for each publish and refresh run |
+| [setup.md](setup.md) | One-time Search Console and Bing setup (owner) |
+| `tools/blog/` | Keyword data, image search and the post checker |
 
 ## Who we write for
 
