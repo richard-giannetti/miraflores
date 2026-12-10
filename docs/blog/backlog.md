@@ -18,7 +18,7 @@ Status: `todo` → `writing` → `published (PR link)` · `skipped (reason)`
 | 6 | Mar 2027 | how to get to the costa tropical (granada / malaga airport) | cómo llegar a la costa tropical | guides | both villas | "granada to motril train" (there is no train: bus and car). "salobreña to malaga airport". | todo |
 | 7 | Apr 2027 | best beaches costa tropical | playas de granada de arena fina (sin piedras) | beach | La Playa | "playas de granada sin piedras / arena fina / snorkel". Honest about shingle beaches. | todo |
 | 8 | Apr 2027 | salobreña things to do | qué ver en salobreña | towns | Los Olivos | "salobreña castle / beach / que ver en un día". 15 min from Los Olivos. | todo |
-| 9 | May 2027 | almuñécar things to do | qué ver en almuñécar con niños | towns | both villas | "almunecar old town / castle / market", "que ver con niños". | todo |
+| 9 | May 2027 | almuñécar things to do | qué ver en almuñécar con niños | towns | both villas | "almunecar old town / castle / market", "que ver con niños". EN: link ExpatAndalucia's [Living in Almuñécar](https://expatandalucia.com/en/living-in-almunecar/) guide (local partner) where it fits. | todo |
 | 10 | May 2027 | calahonda granada guide | calahonda granada qué ver y dónde comer | towns | La Playa | "calahonda granada playa / restaurantes / donde comer". Always "Granada", never Mijas. | todo |
 | 11 | Jun 2027 | best coves and snorkelling costa tropical | mejores calas de la costa tropical | beach | La Playa | "calas costa tropical", "playas para hacer snorkel". Links to the La Rijana post. | todo |
 | 12 | Jun 2027 | villa with private jacuzzi granada coast | casa con jacuzzi privado en granada | stays | La Playa | "casa con jacuzzi privado granada" (several variants). Rooftop jacuzzi angle. | todo |
@@ -26,7 +26,7 @@ Status: `todo` → `writing` → `published (PR link)` · `skipped (reason)`
 ## Later
 
 - what to do in Motril from a cruise ship / Motril cruise port day (traffic, few bookings)
-- winter sun in mainland Spain: why the Costa Tropical (Sept, before the winter-sun season)
+- winter sun in mainland Spain: why the Costa Tropical (Sept, before the winter-sun season); link ExpatAndalucia (local partner) for readers thinking of a long stay or a move
 - Castell de Ferro beach and village
 - La Herradura and Cerro Gordo (diving, coves)
 - Frigiliana + Nerja combined (check against the existing Nerja post first)
