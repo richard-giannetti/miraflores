@@ -240,6 +240,24 @@ Phase A is the minimum to run a service.
 | **C** | **Control the costs** | R4 recipes and food cost, R9 stock and purchasing, R10 APPCC records |
 | **D** | **Grow and analyse** | R12 reports and menu engineering, R13 QR menu and online table booking |
 
+### Built so far (December 2026)
+
+The Restaurant tab appears once an outlet exists (Settings → Restaurant and bar). Nothing is set up yet, so the
+family doesn't see it.
+
+- **Set-up** (#54): outlets, stations, zones and a drag-and-drop floor plan; menu categories routed by outlet, course
+  and station.
+- **Service** (#55): live floor, bar tabs, tablet order pad with seats, allergies, hold/fire and an offline outbox;
+  kitchen screen with timers, all-day counts and sold-out switches.
+- **Bill and till** (#56): VAT by rate, manager discounts, split by seat or equally, cash/card/Bizum/room/house
+  payments with tips; per-outlet till with float, cash movements and a locked Z report.
+- **Bookings** (R8): booking book per service with covers per slot, table suggestion, booked tables on the floor,
+  walk-in waiting list, no-show history by phone.
+
+Still to do in Phase A: ticket printers (if the hotel chooses printers over screens), R11 permissions (waiter PIN
+on a shared tablet), R12 live view. Waiting on the owner: booking confirmation emails to guests, and the
+certified invoice and VeriFactu provider for restaurant tickets.
+
 ## Build vs buy — honest note
 
 Restaurant POS is a crowded market in Spain (Revo, Last.app, Ágora, CoverManager for bookings), around

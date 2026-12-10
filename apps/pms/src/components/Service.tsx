@@ -13,6 +13,8 @@ import { FloorCanvas } from "./RestaurantSetup";
 import { Kitchen } from "./Kitchen";
 import { Bill } from "./Bill";
 import { Till } from "./Till";
+import { Bookings } from "./Bookings";
+import { hhmm, nowMin, todayISO, toMin, useBookings, type Booking } from "../lib/bookings";
 import { Icon } from "./Icon";
 
 interface MenuCat {
@@ -47,6 +49,7 @@ export function Restaurant({ lang, profile, villas, me, view }: { lang: Lang; pr
   const kitchenOnly = !isManager && me?.department === "kitchen";
   const kitchen = kitchenOnly || view === "kitchen";
   const till = !kitchenOnly && view === "till";
+  const bookings = !kitchenOnly && view === "bookings";
   // The hotel manager (owner/manager login, or the management department) gives discounts and closes the till.
   const boss = isManager || me?.department === "management";
 
@@ -79,8 +82,11 @@ export function Restaurant({ lang, profile, villas, me, view }: { lang: Lang; pr
           )}
           {!kitchenOnly && (
             <div className="segmented">
-              <a className={`seg-link${kitchen || till ? "" : " on"}`} href="#restaurant">
+              <a className={`seg-link${kitchen || till || bookings ? "" : " on"}`} href="#restaurant">
                 {t(lang, "floor")}
+              </a>
+              <a className={`seg-link${bookings ? " on" : ""}`} href="#restaurant/bookings">
+                {t(lang, "bookingsTab")}
               </a>
               <a className={`seg-link${kitchen ? " on" : ""}`} href="#restaurant/kitchen">
                 {t(lang, "kitchenScreen")}
@@ -94,6 +100,8 @@ export function Restaurant({ lang, profile, villas, me, view }: { lang: Lang; pr
       </div>
       {kitchen ? (
         <Kitchen key={outlet.id} lang={lang} villas={villas} r={r} outlet={outlet} />
+      ) : bookings ? (
+        <Bookings key={outlet.id} lang={lang} villas={villas} r={r} outlet={outlet} boss={boss} />
       ) : till ? (
         <Till key={outlet.id} lang={lang} villas={villas} outlet={outlet} canClose={boss} />
       ) : (
@@ -150,6 +158,12 @@ function Floor({ lang, villas, r, outlet, boss }: { lang: Lang; villas: Villas; 
   const zone = zones.find((z) => z.id === zoneId) ?? zones[0] ?? null;
   const [openId, setOpenId] = useState<string | null>(null);
   const [seating, setSeating] = useState<DiningTable | "tab" | null>(null);
+  // Today's bookings, loaded when the floor opens (the bookings screen is the live one).
+  const bk = useBookings(outlet.id, todayISO(), false);
+  const bookingFor = (tableId: string) => {
+    const m = nowMin();
+    return bk.list.find((b) => b.status === "booked" && b.table_id === tableId && b.at && toMin(b.at) - m <= 90 && toMin(b.at) - m >= -45) ?? null;
+  };
 
   // Server rows plus anything still waiting in this tablet's outbox.
   const checks = useMemo(() => [...s.checks, ...box.pendingChecks.filter((p) => p.outlet_id === outlet.id && !s.checks.some((c) => c.id === p.id))], [s.checks, box.pendingChecks, outlet.id]);
@@ -160,8 +174,8 @@ function Floor({ lang, villas, r, outlet, boss }: { lang: Lang; villas: Villas; 
   const tables = zone ? r.tables.filter((x) => x.zone_id === zone.id).sort(byLabel) : [];
   const tabs = checks.filter((c) => !c.table_id && c.status === "open");
 
-  async function seat(table: DiningTable | null, covers: number, name: string) {
-    const row = { id: uid(), outlet_id: outlet.id, table_id: table?.id ?? null, covers, name, status: "open" as const, opened_at: new Date().toISOString(), allergies: {} };
+  async function seat(table: DiningTable | null, covers: number, name: string, booking?: Booking) {
+    const row = { id: uid(), outlet_id: outlet.id, table_id: table?.id ?? null, covers, name, status: "open" as const, opened_at: new Date().toISOString(), allergies: {}, note: booking?.notes ?? "" };
     setSeating(null);
     s.setChecks((l) => [...l, row as Check]);
     const err = await run({ kind: "check", row });
@@ -169,6 +183,7 @@ function Floor({ lang, villas, r, outlet, boss }: { lang: Lang; villas: Villas; 
       s.refresh();
       return alert(err);
     }
+    if (booking) await supabase.from("dining_bookings").update({ status: "seated", check_id: row.id }).eq("id", booking.id);
     setOpenId(row.id);
   }
 
@@ -220,7 +235,7 @@ function Floor({ lang, villas, r, outlet, boss }: { lang: Lang; villas: Villas; 
               <strong>{zone.name}</strong>
             )}
             <span className="legend">
-              {(["free", "seated", "ordered", "ready", "served"] as const).map((k) => (
+              {(["free", "booked", "seated", "ordered", "ready", "served"] as const).map((k) => (
                 <span key={k} className="legend-item">
                   <span className={`dot-st st-${k}`} /> {t(lang, `st_${k}` as Key)}
                 </span>
@@ -237,7 +252,10 @@ function Floor({ lang, villas, r, outlet, boss }: { lang: Lang; villas: Villas; 
             }}
             render={(tb) => {
               const c = checkOn(tb.id);
-              if (!c) return { className: "st-free" };
+              if (!c) {
+                const b = bookingFor(tb.id);
+                return b ? { className: "st-free st-booked", extra: <small>{hhmm(b.at)} · {b.covers}p</small> } : { className: "st-free" };
+              }
               const mins = minutesSince(c.opened_at, now);
               return {
                 className: `st-${tableState(itemsOf(c.id))}`,
@@ -285,8 +303,9 @@ function Floor({ lang, villas, r, outlet, boss }: { lang: Lang; villas: Villas; 
         <SeatDialog
           lang={lang}
           table={seating === "tab" ? null : seating}
+          booking={seating === "tab" ? null : bookingFor(seating.id)}
           onClose={() => setSeating(null)}
-          onSeat={(covers, name) => seat(seating === "tab" ? null : seating, covers, name)}
+          onSeat={(covers, name, booking) => seat(seating === "tab" ? null : seating, covers, name, booking)}
         />
       )}
     </>
@@ -294,7 +313,19 @@ function Floor({ lang, villas, r, outlet, boss }: { lang: Lang; villas: Villas; 
 }
 
 // How many people sit down (or the bar tab's name).
-function SeatDialog({ lang, table, onClose, onSeat }: { lang: Lang; table: DiningTable | null; onClose: () => void; onSeat: (covers: number, name: string) => void }) {
+function SeatDialog({
+  lang,
+  table,
+  booking,
+  onClose,
+  onSeat,
+}: {
+  lang: Lang;
+  table: DiningTable | null;
+  booking: Booking | null;
+  onClose: () => void;
+  onSeat: (covers: number, name: string, booking?: Booking) => void;
+}) {
   const ref = useRef<HTMLDialogElement>(null);
   const [name, setName] = useState("");
   const [custom, setCustom] = useState("");
@@ -321,6 +352,18 @@ function SeatDialog({ lang, table, onClose, onSeat }: { lang: Lang; table: Dinin
             {t(lang, "tabName")}
             <input value={name} onChange={(e) => setName(e.target.value)} placeholder={t(lang, "tabNamePlaceholder")} autoFocus />
           </label>
+        )}
+        {booking && (
+          <button
+            type="button"
+            className="primary big wide"
+            onClick={() => {
+              onSeat(booking.covers, booking.name, booking);
+              ref.current?.close();
+            }}
+          >
+            {t(lang, "seatBooking")}: {booking.name} · {booking.covers}p · {hhmm(booking.at)}
+          </button>
         )}
         <p className="field-label">{t(lang, "coversQuestion")}</p>
         <div className="pad-grid">

@@ -18,7 +18,26 @@ export interface Outlet {
   name: string;
   kind: OutletKind;
   sort: number;
+  // Table bookings (R8).
+  lunch_from: string;
+  lunch_to: string;
+  dinner_from: string;
+  dinner_to: string;
+  slot_minutes: number;
+  max_covers_per_slot: number;
+  hold_minutes: number;
+  hold_minutes_large: number;
 }
+export const BOOKING_DEFAULTS = {
+  lunch_from: "13:00",
+  lunch_to: "15:30",
+  dinner_from: "20:00",
+  dinner_to: "22:30",
+  slot_minutes: 15,
+  max_covers_per_slot: 24,
+  hold_minutes: 90,
+  hold_minutes_large: 120,
+};
 export interface Station {
   id: string;
   outlet_id: string;
@@ -45,14 +64,15 @@ export const TABLE_FIELDS = "id, zone_id, label, seats, shape, x, y";
 
 // All of it in one go: a few dozen rows, cached so the floor plan opens without a connection.
 export function useRestaurant() {
-  const [outlets, setOutlets] = useState<Outlet[]>(() => load("outlets") ?? []);
+  // Older caches predate the booking rules; fill in the database defaults.
+  const [outlets, setOutlets] = useState<Outlet[]>(() => (load<Outlet[]>("outlets") ?? []).map((o) => ({ ...BOOKING_DEFAULTS, ...o })));
   const [stations, setStations] = useState<Station[]>(() => load("stations") ?? []);
   const [zones, setZones] = useState<Zone[]>(() => load("zones") ?? []);
   const [tables, setTables] = useState<DiningTable[]>(() => load("tables") ?? []);
 
   const reload = useCallback(async () => {
     const [o, s, z, t] = await Promise.all([
-      supabase.from("outlets").select("id, property_id, name, kind, sort").is("deleted_at", null).order("sort"),
+      supabase.from("outlets").select("id, property_id, name, kind, sort, lunch_from, lunch_to, dinner_from, dinner_to, slot_minutes, max_covers_per_slot, hold_minutes, hold_minutes_large").is("deleted_at", null).order("sort"),
       supabase.from("stations").select("id, outlet_id, name, sort").is("deleted_at", null).order("sort"),
       supabase.from("dining_zones").select("id, outlet_id, name, sort").is("deleted_at", null).order("sort"),
       supabase.from("dining_tables").select(TABLE_FIELDS).is("deleted_at", null).order("label"),
