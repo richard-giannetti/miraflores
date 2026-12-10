@@ -1031,3 +1031,30 @@ table.data tr.is-today { background: var(--today-tint); }
   body, .content { background: #fff; color: #000; }
 }
 .z-report p.warn { color: var(--danger-text); font-weight: 600; }
+
+/* Table bookings. */
+.st-booked { --st: var(--system-purple); }
+.table.st-booked { box-shadow: inset 0 0 0 1.5px var(--st), var(--shadow-control); outline: 1.5px dashed var(--st); outline-offset: 3px; }
+.day-nav { display: flex; align-items: center; gap: var(--space-6); }
+.day-nav input[type="date"] { width: auto; }
+.slots { display: grid; gap: 0; }
+.slot { padding: var(--space-6) 0; border-bottom: 0.5px solid var(--separator); display: grid; gap: var(--space-6); }
+.slot.empty { opacity: 0.6; }
+.slot-head { display: grid; grid-template-columns: 56px 1fr 56px; align-items: center; gap: var(--space-8); font-variant-numeric: tabular-nums; }
+.slot-head small { text-align: right; }
+.load { height: 6px; border-radius: 3px; background: var(--fill); overflow: hidden; }
+.load > span { display: block; height: 100%; background: var(--system-green); border-radius: 3px; }
+.load > span.full { background: var(--system-orange); }
+.load > span.over { background: var(--system-red); }
+.booking { display: flex; align-items: center; gap: var(--space-8); padding-left: 64px; }
+.booking .item-main { flex: 1; min-width: 0; }
+.booking.b-cancelled, .booking.b-no_show { opacity: 0.55; }
+.booking.b-cancelled strong { text-decoration: line-through; }
+.pill.bs-seated { --tone: var(--system-blue); }
+.pill.bs-no_show { --tone: var(--system-red); }
+.pill.bs-cancelled { --tone: var(--system-gray); }
+.warn-text { color: var(--danger-text); font: var(--text-footnote); font-weight: 600; }
+.wide { width: 100%; }
+.big.dim { opacity: 0.5; }
+fieldset.plain { border: 0; padding: 0; margin: 0; min-width: 0; display: grid; gap: var(--space-12); }
+@media (max-width: 700px) { .booking { padding-left: 0; flex-wrap: wrap; } }
