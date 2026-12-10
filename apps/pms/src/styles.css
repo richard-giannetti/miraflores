@@ -980,3 +980,29 @@ table.data tr.is-today { background: var(--today-tint); }
 .line .pill.st-ready { --tone: var(--system-green); }
 .line .pill.st-served { --tone: var(--system-gray); }
 .line .pill.st-void { --tone: var(--system-red); }
+
+/* Bill and till. */
+.ticket-btns { display: grid; grid-template-columns: 2fr 1fr; gap: var(--space-8); }
+.bill-line { min-height: 32px; justify-content: space-between; flex-wrap: nowrap; }
+.bill-row { display: flex; justify-content: space-between; color: var(--label-secondary); }
+.vat-table { width: 100%; border-collapse: collapse; font: var(--text-callout); font-variant-numeric: tabular-nums; }
+.vat-table th { text-align: left; font: var(--text-subheadline); color: var(--label-secondary); font-weight: 500; }
+.vat-table th, .vat-table td { padding: var(--space-4) 0; border-bottom: 0.5px solid var(--separator); }
+.vat-table tr.strong td { font-weight: 700; }
+.vat-table tr.warn td { color: var(--danger-text); font-weight: 600; }
+.pay-methods { display: flex; flex-wrap: wrap; gap: var(--space-6); }
+.pay-methods button { min-height: 40px; }
+.split-box { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-8); }
+.z-report { display: grid; gap: var(--space-12); }
+.z-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0; }
+.z-stats .stat { display: grid; grid-template-columns: 1fr; gap: 2px; }
+.print-only { display: none; }
+@media (max-width: 700px) { .z-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media print {
+  .sidebar, .top, .nav-bottom, .no-print, .page-head, .ticket.no-print { display: none !important; }
+  .print-only { display: block; }
+  .pad-body { display: block; }
+  .ticket, .panel { box-shadow: none; position: static; }
+  body, .content { background: #fff; color: #000; }
+}
+.z-report p.warn { color: var(--danger-text); font-weight: 600; }
