@@ -10,6 +10,7 @@ import { RestaurantSettings } from "./RestaurantSetup";
 import { EmailSettingsPanel } from "./Emails";
 import { TemplatesEditor } from "./Messages";
 import { AirbnbSync } from "./AirbnbSync";
+import { CompanySettings } from "./Invoices";
 import type { Profile } from "../lib/types";
 
 type Kind = "wifi" | "directions" | "rules" | "info";
@@ -24,9 +25,26 @@ interface Item {
 const textLangs = ["en", "es", "fr"] as const;
 const kinds: Kind[] = ["wifi", "directions", "info", "rules"];
 
-const sections = ["properties", "restaurant", "menu", "team", "guide", "messages", "emails", "airbnb"] as const;
+const sections = ["properties", "restaurant", "menu", "guide", "messages", "emails", "airbnb", "company", "team"] as const;
 type Section = (typeof sections)[number];
-const sectionIcon: Record<Section, IconName> = { properties: "bed", restaurant: "utensils", menu: "tag", team: "team", guide: "message", messages: "phone", emails: "mail", airbnb: "repeat" };
+const sectionIcon: Record<Section, IconName> = {
+  properties: "bed",
+  restaurant: "utensils",
+  menu: "tag",
+  guide: "message",
+  messages: "phone",
+  emails: "mail",
+  airbnb: "repeat",
+  company: "invoices",
+  team: "team",
+};
+// The sections under headings, in the order they're shown.
+const sectionGroups: { id: "properties" | "guests" | "connections" | "company"; sections: Section[] }[] = [
+  { id: "properties", sections: ["properties", "restaurant", "menu"] },
+  { id: "guests", sections: ["guide", "messages", "emails"] },
+  { id: "connections", sections: ["airbnb"] },
+  { id: "company", sections: ["company", "team"] },
+];
 
 // The admin's settings: one menu of sections (System Settings style). Desktop shows the list and the open
 // section side by side; phones show the list, then the section with a way back.
@@ -38,23 +56,28 @@ export function Settings({ lang, villas, profile, section }: { lang: Lang; villa
       <div className={`settings-layout${asked ? " has-section" : ""}`}>
         <nav className="settings-nav" aria-label={t(lang, "settings")}>
           <h1 className="title">{t(lang, "settings")}</h1>
-          <ul className="list panel more-list">
-            {sections.map((x) => (
-              <li key={x} className={`item${x === current ? " on" : ""}`}>
-                {/* The team already has its own screen; the menu just leads there. */}
-                <a className="item-main" href={x === "team" ? "#staff" : `#settings/${x}`} aria-current={x === current ? "page" : undefined}>
-                  <span className="h-icon">
-                    <Icon name={sectionIcon[x]} />
-                  </span>
-                  <span>
-                    <strong>{t(lang, `set_${x}`)}</strong>
-                    <small>{t(lang, `set_${x}_sub`)}</small>
-                  </span>
-                </a>
-                <Icon name="right" size={16} />
-              </li>
-            ))}
-          </ul>
+          {sectionGroups.map((g) => (
+            <div key={g.id} className="settings-group">
+              <h2 className="more-heading">{t(lang, `setgrp_${g.id}`)}</h2>
+              <ul className="list panel more-list">
+                {g.sections.map((x) => (
+                  <li key={x} className={`item${x === current ? " on" : ""}`}>
+                    {/* The team already has its own screen; the menu just leads there. */}
+                    <a className="item-main" href={x === "team" ? "#staff" : `#settings/${x}`} aria-current={x === current ? "page" : undefined}>
+                      <span className="h-icon">
+                        <Icon name={sectionIcon[x]} />
+                      </span>
+                      <span>
+                        <strong>{t(lang, `set_${x}`)}</strong>
+                        <small>{t(lang, `set_${x}_sub`)}</small>
+                      </span>
+                    </a>
+                    <Icon name="right" size={16} />
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </nav>
         <div className="settings-body">
           <a className="back-link" href="#settings">
@@ -67,6 +90,7 @@ export function Settings({ lang, villas, profile, section }: { lang: Lang; villa
           {current === "messages" && <TemplatesEditor lang={lang} />}
           {current === "emails" && <EmailSettingsPanel lang={lang} />}
           {current === "airbnb" && <AirbnbSync lang={lang} profile={profile} />}
+          {current === "company" && <CompanySettings lang={lang} profile={profile} />}
         </div>
       </div>
     </main>

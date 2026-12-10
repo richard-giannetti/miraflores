@@ -26,10 +26,18 @@ import { ThemeButton } from "./components/ThemeButton";
 type Tab = "today" | "restaurant" | "calendar" | "cleaning" | "maintenance" | "guests" | "invoices" | "money" | "rates" | "staff" | "me" | "settings" | "more";
 const tabs: Tab[] = ["today", "restaurant", "calendar", "cleaning", "maintenance", "guests", "invoices", "money", "rates", "staff", "me", "settings", "more"];
 const managerTabs: Tab[] = ["guests", "invoices", "money", "rates", "staff", "settings"];
-// Reached from the gear in the header (settings) or the phone tab bar (more), not the main navigation.
+// Not in the groups: Settings sits at the bottom of the sidebar, "More" is the phone's full menu.
 const hiddenTabs: Tab[] = ["settings", "more"];
-// Phones show this many tabs, then "More" for the rest.
-const BOTTOM_TABS = 4;
+// The menu's hierarchy: Today on top, then these groups, then Settings.
+type Group = "bookings" | "operations" | "finance" | "people";
+const groups: { id: Group; icon: IconName; tabs: Tab[] }[] = [
+  { id: "bookings", icon: "calendar", tabs: ["calendar", "guests", "rates"] },
+  { id: "operations", icon: "cleaning", tabs: ["cleaning", "maintenance", "restaurant"] },
+  { id: "finance", icon: "money", tabs: ["money", "invoices"] },
+  { id: "people", icon: "team", tabs: ["staff", "me"] },
+];
+// The phone's bottom bar has room for this many buttons.
+const BOTTOM_SLOTS = 5;
 // "#invoices/<id>" opens one invoice; "#staff/schedule" a part of the team screen.
 // No hash: each login's home screen (see Workspace).
 const route = (): { tab: Tab | null; id: string | null } => {
@@ -145,27 +153,68 @@ function Workspace({ lang, profile, me, langPicker }: { lang: Lang; profile: Pro
     return () => window.removeEventListener("hashchange", onHash);
   }, []);
 
+  // Close a sheet when the screen changes.
+  const [sheet, setSheet] = useState<Group | "account" | null>(null);
+  useEffect(() => setSheet(null), [tab, id]);
+
   const link = (x: Tab, on = x === tab) => (
     <a key={x} href={`#${x}`} className={on ? "on" : ""} aria-current={on ? "page" : undefined} title={t(lang, `tab_${x}`)}>
       <Icon name={tabIcon[x]} />
-      <span>{t(lang, `tab_${x}`)}</span>
+      <span>{t(lang, x === "settings" ? "settings" : `tab_${x}`)}</span>
     </a>
   );
-  const links = visible.map((x) => link(x));
-  // Phones: the first tabs, then "More" (highlighted while on one of the others).
-  const overflow = visible.length > BOTTOM_TABS + 1 ? visible.slice(BOTTOM_TABS) : [];
-  const bottomLinks = overflow.length ? [...visible.slice(0, BOTTOM_TABS).map((x) => link(x)), link("more", tab === "more" || overflow.includes(tab))] : links;
+  // The groups with what this login may see in them, in order (empty groups are left out).
+  const shown = groups.map((g) => ({ ...g, tabs: g.tabs.filter((x) => visible.includes(x)) })).filter((g) => g.tabs.length);
 
-  const settingsLink = isManager && (
-    <a className={`icon-btn${tab === "settings" ? " on-icon" : ""}`} href="#settings" aria-label={t(lang, "settings")} title={t(lang, "settings")}>
-      <Icon name="settings" />
-    </a>
+  // Desktop sidebar: Today, then each group under its heading, then Settings at the bottom.
+  const sideNav = (
+    <>
+      {visible.includes("today") && link("today")}
+      {shown.map((g) => (
+        <div key={g.id} className="nav-group" role="group" aria-labelledby={`grp-${g.id}`}>
+          <p className="nav-heading" id={`grp-${g.id}`}>{t(lang, `grp_${g.id}`)}</p>
+          {g.tabs.map((x) => link(x))}
+        </div>
+      ))}
+    </>
   );
+
+  // Phone bottom bar: everything when it fits; otherwise Today, Calendar, then the groups (each opens a sheet)
+  // and "More" with the whole menu.
+  const direct = visible.length <= BOTTOM_SLOTS;
+  const firstTabs = (["today", "calendar"] as Tab[]).filter((x) => visible.includes(x));
+  // Which groups get a button first: day-to-day work and money; the rest is under "More".
+  const slotOrder: Group[] = ["operations", "finance", "bookings", "people"];
+  const groupSlots = direct
+    ? []
+    : shown
+        .filter((g) => !g.tabs.every((x) => firstTabs.includes(x)))
+        .sort((a, b) => slotOrder.indexOf(a.id) - slotOrder.indexOf(b.id))
+        .slice(0, BOTTOM_SLOTS - 1 - firstTabs.length);
+  const groupButton = (g: (typeof shown)[number]) => {
+    const rest = g.tabs.filter((x) => !firstTabs.includes(x));
+    const on = rest.includes(tab);
+    // A group with a single screen is just a link to it.
+    if (rest.length === 1) return link(rest[0]);
+    return (
+      <button key={g.id} className={`nav-btn${on || sheet === g.id ? " on" : ""}`} onClick={() => setSheet(sheet === g.id ? null : g.id)} aria-expanded={sheet === g.id} aria-haspopup="menu">
+        <Icon name={g.icon} />
+        <span>{t(lang, `grp_${g.id}`)}</span>
+      </button>
+    );
+  };
+  const inSlots = [...firstTabs, ...groupSlots.flatMap((g) => g.tabs)];
+  const bottomLinks = direct
+    ? visible.map((x) => link(x))
+    : [...firstTabs.map((x) => link(x)), ...groupSlots.map(groupButton), link("more", tab === "more" || tab === "settings" || !inSlots.includes(tab))];
+  const sheetGroup = shown.find((g) => g.id === sheet);
+
   const signOutBtn = (
     <button className="icon-btn" onClick={signOut} aria-label={t(lang, "signOut")} title={t(lang, "signOut")}>
       <Icon name="logout" />
     </button>
   );
+  const title = tab === "settings" ? t(lang, "settings") : t(lang, `tab_${tab}`);
 
   return (
     <div className="shell">
@@ -174,29 +223,27 @@ function Workspace({ lang, profile, me, langPicker }: { lang: Lang; profile: Pro
         <a className="brand" href="#today" aria-label="Miraflores">
           <img src="/logo.png" alt="" />
         </a>
-        <nav className="nav-side">{links}</nav>
+        <nav className="nav-side">{sideNav}</nav>
+        {isManager && <nav className="nav-side nav-settings">{link("settings")}</nav>}
         <div className="sidebar-foot">
           {langPicker}
           <div className="sidebar-me">
             <Avatar name={profile.full_name || "?"} />
             <span className="sidebar-name">{profile.full_name}</span>
             <ThemeButton lang={lang} />
-            {settingsLink}
             {signOutBtn}
           </div>
         </div>
       </aside>
-      {/* Phones and tablets: a compact top bar and tabs at the bottom. */}
+      {/* Phones and tablets: logo, the screen's name, and the account button; the menu is at the bottom. */}
       <header className="top">
         <a className="brand" href="#today" aria-label="Miraflores">
           <img src="/logo.png" alt="" />
         </a>
-        <div className="top-right">
-          {langPicker}
-          <ThemeButton lang={lang} />
-          {settingsLink}
-          {signOutBtn}
-        </div>
+        <strong className="top-title">{title}</strong>
+        <button className="avatar-btn" onClick={() => setSheet(sheet === "account" ? null : "account")} aria-label={t(lang, "account")} aria-expanded={sheet === "account"}>
+          <Avatar name={profile.full_name || "?"} />
+        </button>
       </header>
       <div className="content">
         {tab === "today" && <Today lang={lang} profile={profile} villas={villas} me={me} view={id} />}
@@ -212,23 +259,92 @@ function Workspace({ lang, profile, me, langPicker }: { lang: Lang; profile: Pro
         {tab === "me" && <MyTime lang={lang} me={me} villas={villas} />}
         {tab === "settings" && isManager && <Settings lang={lang} villas={villas} profile={profile} section={id} />}
         {tab === "more" && (
-          <main className="page narrow">
+          <main className="page narrow more-page">
             <h1 className="title">{t(lang, "tab_more")}</h1>
-            <ul className="list panel more-list">
-              {[...(overflow.length ? overflow : visible), ...(isManager ? (["settings"] as Tab[]) : [])].map((x) => (
-                <li key={x} className="item">
-                  <a className="item-main" href={`#${x}`}>
-                    <span className="h-icon"><Icon name={tabIcon[x]} /></span>
-                    <span><strong>{t(lang, x === "settings" ? "settings" : `tab_${x}`)}</strong></span>
+            {[{ id: "home" as const, tabs: visible.includes("today") ? (["today"] as Tab[]) : [] }, ...shown].map(
+              (g) =>
+                g.tabs.length > 0 && (
+                  <section key={g.id}>
+                    {g.id !== "home" && <h2 className="more-heading">{t(lang, `grp_${g.id}`)}</h2>}
+                    <ul className="list panel more-list">
+                      {g.tabs.map((x) => (
+                        <li key={x} className="item">
+                          <a className="item-main" href={`#${x}`}>
+                            <span className="h-icon"><Icon name={tabIcon[x]} /></span>
+                            <span><strong>{t(lang, `tab_${x}`)}</strong></span>
+                          </a>
+                          <Icon name="right" size={16} />
+                        </li>
+                      ))}
+                    </ul>
+                  </section>
+                ),
+            )}
+            {isManager && (
+              <ul className="list panel more-list">
+                <li className="item">
+                  <a className="item-main" href="#settings">
+                    <span className="h-icon"><Icon name="settings" /></span>
+                    <span><strong>{t(lang, "settings")}</strong></span>
                   </a>
                   <Icon name="right" size={16} />
                 </li>
-              ))}
-            </ul>
+              </ul>
+            )}
           </main>
         )}
       </div>
       <nav className="nav-bottom">{bottomLinks}</nav>
+
+      {/* Phone sheets: a group's screens, or the account (language, appearance, settings, sign out). */}
+      {sheet && <div className="sheet-backdrop" onClick={() => setSheet(null)} />}
+      {sheetGroup && (
+        <div className="sheet" role="menu" aria-label={t(lang, `grp_${sheetGroup.id}`)}>
+          <p className="sheet-title">{t(lang, `grp_${sheetGroup.id}`)}</p>
+          <ul className="list">
+            {sheetGroup.tabs.map((x) => (
+              <li key={x} className={`item${x === tab ? " on" : ""}`}>
+                <a className="item-main" href={`#${x}`} role="menuitem">
+                  <span className="h-icon"><Icon name={tabIcon[x]} /></span>
+                  <span><strong>{t(lang, `tab_${x}`)}</strong></span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+      {sheet === "account" && (
+        <div className="sheet" role="dialog" aria-label={t(lang, "account")}>
+          <div className="sheet-me">
+            <Avatar name={profile.full_name || "?"} />
+            <strong>{profile.full_name}</strong>
+          </div>
+          <div className="sheet-row">
+            <span>{t(lang, "language")}</span>
+            {langPicker}
+          </div>
+          <div className="sheet-row">
+            <span>{t(lang, "appearance")}</span>
+            <ThemeButton lang={lang} />
+          </div>
+          <ul className="list">
+            {isManager && (
+              <li className="item">
+                <a className="item-main" href="#settings">
+                  <span className="h-icon"><Icon name="settings" /></span>
+                  <span><strong>{t(lang, "settings")}</strong></span>
+                </a>
+              </li>
+            )}
+            <li className="item">
+              <button className="item-main" onClick={signOut}>
+                <span className="h-icon danger-icon"><Icon name="logout" /></span>
+                <span><strong>{t(lang, "signOut")}</strong></span>
+              </button>
+            </li>
+          </ul>
+        </div>
+      )}
     </div>
   );
 }
