@@ -39,6 +39,8 @@ Length: 900–1,600 words. Match the length to the topic; don't pad.
 
 - 2–4 links to other posts or pages on the site (things-to-do page, villa pages, related posts).
 - 1–3 links to official sources (town hall, attraction websites, tickets). No affiliate links.
+- A local partner from `apps/web/src/data/partners.ts` may get a link when the post is genuinely about
+  what they do and the reader would want it. At most one partner link per post; never force one in.
 - When a new post fits an older one, add a link from the older post back to the new one too.
 
 ## Images

@@ -46,6 +46,8 @@ Winter is when many UK and northern European visitors come to the coast. Daytime
 
 December is the wettest month on average (71 mm), so do not expect uninterrupted sun. The sea, at about 15 °C, is for the brave. Our advice: come for walking, day trips and long lunches, not for swimming.
 
+Some winter guests end up wondering what it would be like to stay longer. If that is you, ExpatAndalucia's guide to [living in Almuñécar](https://expatandalucia.com/en/living-in-almunecar/), the next town along the coast, covers the practical side.
+
 The Sierra Nevada rises behind the coast, and its ski station is about 1 h 30 from both villas.
 
 ## Spring: March to May
