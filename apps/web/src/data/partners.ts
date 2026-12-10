@@ -9,11 +9,15 @@ import { pick, type L, type Lang } from "../i18n";
 //   { name: "Kayak La Herradura", url: "https://kayaklaherradura.com/", town: "La Herradura", category: "sea",
 //     note: { en: "Guided kayak and snorkel trips along the cliffs.", es: "Rutas guiadas en kayak y snorkel junto a los acantilados." } },
 
-type Category = "sea" | "outdoors" | "culture" | "food" | "events" | "getting-around";
+type Category = "sea" | "outdoors" | "culture" | "food" | "events" | "getting-around" | "living";
 
 interface Partner { name: string; url: string; town: string; category: Category; note: L }
 
-export const partners: Partner[] = [];
+export const partners: Partner[] = [
+  { name: "ExpatAndalucia", url: "https://expatandalucia.com/en/", town: "Andalusia", category: "living",
+    note: { en: "Practical guides to moving to, living in and travelling around Andalusia, in English and German.",
+            es: "Guías prácticas para mudarse, vivir y viajar por Andalucía, en inglés y alemán." } },
+];
 
 const categories: { id: Category; label: L }[] = [
   { id: "sea", label: { en: "On the water", es: "En el mar" } },
@@ -22,6 +26,7 @@ const categories: { id: Category; label: L }[] = [
   { id: "food", label: { en: "Food and wine", es: "Gastronomía y vino" } },
   { id: "events", label: { en: "Celebrations and events", es: "Celebraciones y eventos" } },
   { id: "getting-around", label: { en: "Getting around", es: "Transporte" } },
+  { id: "living", label: { en: "Living in Andalusia", es: "Vivir en Andalucía" } },
 ];
 
 export const getPartnerGroups = (lang: Lang) =>
