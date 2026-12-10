@@ -53,7 +53,13 @@ The back-office for both villas: [features](../../docs/pms/features.md),
   Settings. Today lists the ones due; a tap opens WhatsApp or email with the text ready, or copies it, and
   records the send. Airbnb guests are skipped unless a template says otherwise. A template can also be sent
   automatically by email (see Automatic emails below).
-- On phones, the tab bar shows four tabs and "More" for the rest.
+- **Menu:** Today on top, then four groups under small headings (Bookings: calendar, guests, rates · Operations:
+  cleaning, maintenance, restaurant · Finance: money, invoices · Staff: team, my time), Settings at the bottom.
+  A login only sees its own screens. On phones: a bottom bar with Today, Calendar, Operations, Finance and More
+  (Operations and Finance open a sheet with their screens; More lists the whole menu); a login with five screens or
+  fewer gets them all directly. The phone's top bar shows the screen's name and an account button (language,
+  appearance, settings, sign out). Settings is grouped too (Properties, Guests, Connections, Company and team) and
+  holds the company details (moved from Invoices).
 
 ## Wave 3: connecting to the outside
 

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
+import { useEffect, useMemo, useState, type FormEvent } from "react";
 import { supabase } from "../lib/supabase";
 import { format, today } from "../lib/dates";
 import { locale, t, type Lang } from "../lib/i18n";
@@ -14,10 +14,9 @@ interface Props {
   openId: string | null;
 }
 
-export function Invoices({ lang, profile, openId }: Props) {
+export function Invoices({ lang, openId }: Props) {
   const [invoices, setInvoices] = useState<Invoice[]>([]);
   const [company, setCompany] = useState<Company | null>(null);
-  const [editCompany, setEditCompany] = useState(false);
   const [year, setYear] = useState(today().slice(0, 4));
   const loc = locale[lang];
 
@@ -42,7 +41,7 @@ export function Invoices({ lang, profile, openId }: Props) {
   const banners = (
     <>
       {companyMissing && (
-        <p className="banner error" onClick={() => setEditCompany(true)}>
+        <p className="banner error" onClick={() => (location.hash = "#settings/company")}>
           {t(lang, "companyMissing")}
         </p>
       )}
@@ -64,11 +63,10 @@ export function Invoices({ lang, profile, openId }: Props) {
           <div className="page-head">
             <h1 className="title">{t(lang, "tab_invoices")}</h1>
             <div className="nav">
-              {profile.role === "owner" && (
-                <button onClick={() => setEditCompany(true)}>
-                  <Icon name="settings" size={18} /> {t(lang, "company")}
-                </button>
-              )}
+              {/* Company details live in Settings now; this shortcut leads there. */}
+              <button onClick={() => (location.hash = "#settings/company")}>
+                <Icon name="settings" size={18} /> {t(lang, "company")}
+              </button>
               <button className="primary" onClick={() => newInvoice()}>
                 <Icon name="plus" size={18} /> {t(lang, "newInvoice")}
               </button>
@@ -114,17 +112,6 @@ export function Invoices({ lang, profile, openId }: Props) {
             </ul>
           )}
         </>
-      )}
-      {editCompany && company && (
-        <CompanyDialog
-          lang={lang}
-          company={company}
-          onClose={() => setEditCompany(false)}
-          onSaved={() => {
-            setEditCompany(false);
-            refresh();
-          }}
-        />
       )}
     </main>
   );
@@ -497,29 +484,48 @@ function InvoicePrint({ invoice, company, locale: loc }: { invoice: Invoice; com
   );
 }
 
-function CompanyDialog({ lang, company, onClose, onSaved }: { lang: Lang; company: Company; onClose: () => void; onSaved: () => void }) {
-  const ref = useRef<HTMLDialogElement>(null);
-  const [f, setF] = useState(company);
+// Settings → Company details: the issuer on every invoice, the bank details shown after a quote is accepted, and how
+// long a quote holds the dates. Owners edit; managers see them.
+export function CompanySettings({ lang, profile }: { lang: Lang; profile: Profile }) {
+  const [f, setF] = useState<Company | null>(null);
+  const [saved, setSaved] = useState<Company | null>(null);
   const [error, setError] = useState<string | null>(null);
-  useEffect(() => ref.current?.showModal(), []);
+  const [done, setDone] = useState(false);
+  const canEdit = profile.role === "owner";
+  useEffect(() => {
+    supabase.from("company_settings").select("*").single().then(({ data }) => {
+      setF(data as Company);
+      setSaved(data as Company);
+    });
+  }, []);
+  if (!f || !saved) return null;
   const field = (k: keyof Company, label: Parameters<typeof t>[1], type = "text") => (
     <label>
       {t(lang, label)}
-      <input type={type} value={String(f[k] ?? "")} onChange={(e) => setF((x) => ({ ...x, [k]: type === "number" ? Number(e.target.value) : e.target.value }))} />
+      <input type={type} disabled={!canEdit} value={String(f[k] ?? "")} onChange={(e) => setF({ ...f, [k]: type === "number" ? Number(e.target.value) : e.target.value })} />
     </label>
   );
 
   async function submit(e: FormEvent) {
     e.preventDefault();
+    if (!f) return;
+    setDone(false);
     const { error } = await supabase.from("company_settings").update(f).eq("id", true);
     if (error) return setError(`${t(lang, "saveFailed")} ${error.message}`);
-    onSaved();
+    setError(null);
+    setSaved(f);
+    setDone(true);
   }
 
   return (
-    <dialog ref={ref} className="dialog" onClose={onClose} onCancel={onClose}>
-      <form onSubmit={submit}>
-        <h2>{t(lang, "company")}</h2>
+    <section className="settings-grid">
+      <div className="page-head">
+        <div>
+          <h2 className="title">{t(lang, "set_company")}</h2>
+          {!canEdit && <p className="muted">{t(lang, "companyOwnerOnly")}</p>}
+        </div>
+      </div>
+      <form className="guide-edit" onSubmit={submit}>
         <div className="two">
           {field("legal_name", "legalName")}
           {field("tax_id", "companyTaxId")}
@@ -540,23 +546,22 @@ function CompanyDialog({ lang, company, onClose, onSaved }: { lang: Lang; compan
         {field("default_vat_rate", "defaultVat", "number")}
         <label>
           {t(lang, "footer")}
-          <textarea rows={2} value={f.invoice_footer} onChange={(e) => setF((x) => ({ ...x, invoice_footer: e.target.value }))} />
+          <textarea rows={2} disabled={!canEdit} value={f.invoice_footer} onChange={(e) => setF({ ...f, invoice_footer: e.target.value })} />
         </label>
         <label>
           {t(lang, "bankDetails")}
-          <textarea rows={3} value={f.bank_details} onChange={(e) => setF((x) => ({ ...x, bank_details: e.target.value }))} />
+          <textarea rows={3} disabled={!canEdit} value={f.bank_details} onChange={(e) => setF({ ...f, bank_details: e.target.value })} />
           <small className="muted">{t(lang, "bankDetailsHint")}</small>
         </label>
         {field("quote_valid_days", "quoteValidDays", "number")}
-        {error && <p className="error">{error}</p>}
-        <div className="actions">
-          <span className="spacer" />
-          <button type="button" onClick={() => ref.current?.close()}>
-            {t(lang, "cancel")}
-          </button>
-          <button className="primary">{t(lang, "save")}</button>
-        </div>
+        {error && <p className="error small">{error}</p>}
+        {canEdit && (
+          <div className="form-end">
+            {done && JSON.stringify(f) === JSON.stringify(saved) && <span className="ok-text">{t(lang, "saved")}</span>}
+            <button className="primary" disabled={JSON.stringify(f) === JSON.stringify(saved)}>{t(lang, "save")}</button>
+          </div>
+        )}
       </form>
-    </dialog>
+    </section>
   );
 }
