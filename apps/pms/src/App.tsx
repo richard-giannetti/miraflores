@@ -18,21 +18,23 @@ import { ChangePassword } from "./components/ChangePassword";
 import { Maintenance } from "./components/Maintenance";
 import { Money } from "./components/Money";
 import { Rates } from "./components/Rates";
+import { Restaurant } from "./components/Service";
 import { Avatar, Icon, type IconName } from "./components/Icon";
 import { useVillas } from "./lib/villas";
 import { ThemeButton } from "./components/ThemeButton";
 
-type Tab = "today" | "calendar" | "cleaning" | "maintenance" | "guests" | "invoices" | "money" | "rates" | "staff" | "me" | "settings" | "more";
-const tabs: Tab[] = ["today", "calendar", "cleaning", "maintenance", "guests", "invoices", "money", "rates", "staff", "me", "settings", "more"];
+type Tab = "today" | "restaurant" | "calendar" | "cleaning" | "maintenance" | "guests" | "invoices" | "money" | "rates" | "staff" | "me" | "settings" | "more";
+const tabs: Tab[] = ["today", "restaurant", "calendar", "cleaning", "maintenance", "guests", "invoices", "money", "rates", "staff", "me", "settings", "more"];
 const managerTabs: Tab[] = ["guests", "invoices", "money", "rates", "staff", "settings"];
 // Reached from the gear in the header (settings) or the phone tab bar (more), not the main navigation.
 const hiddenTabs: Tab[] = ["settings", "more"];
 // Phones show this many tabs, then "More" for the rest.
 const BOTTOM_TABS = 4;
 // "#invoices/<id>" opens one invoice; "#staff/schedule" a part of the team screen.
-const route = (): { tab: Tab; id: string | null } => {
+// No hash: each login's home screen (see Workspace).
+const route = (): { tab: Tab | null; id: string | null } => {
   const [h, id] = location.hash.slice(1).split("/") as [Tab, string | undefined];
-  return { tab: tabs.includes(h) ? h : "today", id: id ?? null };
+  return { tab: tabs.includes(h) ? h : null, id: id ?? null };
 };
 
 export function App() {
@@ -100,6 +102,7 @@ export function App() {
 
 const tabIcon: Record<Tab, IconName> = {
   today: "today",
+  restaurant: "utensils",
   calendar: "calendar",
   cleaning: "cleaning",
   maintenance: "wrench",
@@ -115,11 +118,24 @@ const tabIcon: Record<Tab, IconName> = {
 
 function Workspace({ lang, profile, me, langPicker }: { lang: Lang; profile: Profile; me: StaffMember | null; langPicker: ReactNode }) {
   const villas = useVillas();
-  const [{ tab: asked, id }, setRoute] = useState(route);
+  const [{ tab: askedTab, id }, setRoute] = useState(route);
   const isManager = profile.role === "owner" || profile.role === "manager";
+  // The restaurant tab appears once the hotel has an outlet (Settings → Restaurant and bar).
+  const [hasOutlets, setHasOutlets] = useState<boolean>(() => !!load<unknown[]>("outlets")?.length);
+  useEffect(() => {
+    supabase
+      .from("outlets")
+      .select("id")
+      .is("deleted_at", null)
+      .limit(1)
+      .then(({ data }) => data && setHasOutlets(data.length > 0));
+  }, []);
+  // Waiters and cooks start on the restaurant screen; everyone else on Today.
+  const home: Tab = me && ["restaurant", "kitchen"].includes(me.department) && hasOutlets ? "restaurant" : "today";
+  const asked = askedTab ?? home;
   // Owners and managers see everything; a staff login sees its department's screens (cleaning without a team record).
   const allowed = (x: Tab) =>
-    x === "me" ? !!me : x === "more" || isManager ? true : !managerTabs.includes(x) && (me ? departmentTabs[me.department] : ["today", "cleaning", "maintenance"]).includes(x);
+    x === "restaurant" && !hasOutlets ? false : x === "me" ? !!me : x === "more" || isManager ? true : !managerTabs.includes(x) && (me ? departmentTabs[me.department] : ["today", "cleaning", "maintenance"]).includes(x);
   const visible = tabs.filter((x) => allowed(x) && !hiddenTabs.includes(x));
   const tab: Tab = allowed(asked) ? asked : "today";
 
@@ -184,6 +200,7 @@ function Workspace({ lang, profile, me, langPicker }: { lang: Lang; profile: Pro
       </header>
       <div className="content">
         {tab === "today" && <Today lang={lang} profile={profile} villas={villas} me={me} view={id} />}
+        {tab === "restaurant" && <Restaurant lang={lang} profile={profile} villas={villas} me={me} view={id} />}
         {tab === "calendar" && <Calendar lang={lang} role={profile.role} villas={villas} view={id} />}
         {tab === "cleaning" && <Tasks lang={lang} profile={profile} villas={villas} />}
         {tab === "maintenance" && <Maintenance lang={lang} profile={profile} villas={villas} view={id} />}
