@@ -1,15 +1,15 @@
 import type { Department, Shift, TimeEntry } from "./types";
 
 // Screens a staff login sees, by department. Owners and managers always see everything.
-// Departments whose own modules come later (kitchen, restaurant, pool, spa) start with Today and their time.
+// The restaurant's floor staff and kitchen get the restaurant screen; pool and spa start with Today and their time.
 // Everyone can report a maintenance issue.
 export const departmentTabs: Record<Department, string[]> = {
-  management: ["today", "calendar", "cleaning", "maintenance"],
+  management: ["today", "restaurant", "calendar", "cleaning", "maintenance"],
   reception: ["today", "calendar", "cleaning", "maintenance"],
   housekeeping: ["today", "cleaning", "maintenance"],
   maintenance: ["today", "maintenance", "cleaning"],
-  kitchen: ["today", "maintenance"],
-  restaurant: ["today", "maintenance"],
+  kitchen: ["restaurant", "today", "maintenance"],
+  restaurant: ["restaurant", "today", "maintenance"],
   pool: ["today", "maintenance"],
   spa: ["today", "maintenance"],
 };
