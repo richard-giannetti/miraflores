@@ -11,6 +11,8 @@ import { lineTotal, minutesSince, run, useOutbox, useService, useTick, type Chec
 import { allergens as allAllergens } from "./Menu";
 import { FloorCanvas } from "./RestaurantSetup";
 import { Kitchen } from "./Kitchen";
+import { Bill } from "./Bill";
+import { Till } from "./Till";
 import { Icon } from "./Icon";
 
 interface MenuCat {
@@ -44,6 +46,9 @@ export function Restaurant({ lang, profile, villas, me, view }: { lang: Lang; pr
   // Kitchen staff only see the kitchen screen; floor staff and managers switch between the two.
   const kitchenOnly = !isManager && me?.department === "kitchen";
   const kitchen = kitchenOnly || view === "kitchen";
+  const till = !kitchenOnly && view === "till";
+  // The hotel manager (owner/manager login, or the management department) gives discounts and closes the till.
+  const boss = isManager || me?.department === "management";
 
   const pickOutlet = (id: string) => {
     setOutletId(id);
@@ -74,17 +79,26 @@ export function Restaurant({ lang, profile, villas, me, view }: { lang: Lang; pr
           )}
           {!kitchenOnly && (
             <div className="segmented">
-              <a className={`seg-link${kitchen ? "" : " on"}`} href="#restaurant">
+              <a className={`seg-link${kitchen || till ? "" : " on"}`} href="#restaurant">
                 {t(lang, "floor")}
               </a>
               <a className={`seg-link${kitchen ? " on" : ""}`} href="#restaurant/kitchen">
                 {t(lang, "kitchenScreen")}
               </a>
+              <a className={`seg-link${till ? " on" : ""}`} href="#restaurant/till">
+                {t(lang, "till")}
+              </a>
             </div>
           )}
         </div>
       </div>
-      {kitchen ? <Kitchen key={outlet.id} lang={lang} villas={villas} r={r} outlet={outlet} /> : <Floor key={outlet.id} lang={lang} villas={villas} r={r} outlet={outlet} />}
+      {kitchen ? (
+        <Kitchen key={outlet.id} lang={lang} villas={villas} r={r} outlet={outlet} />
+      ) : till ? (
+        <Till key={outlet.id} lang={lang} villas={villas} outlet={outlet} canClose={boss} />
+      ) : (
+        <Floor key={outlet.id} lang={lang} villas={villas} r={r} outlet={outlet} boss={boss} />
+      )}
     </main>
   );
 }
@@ -127,7 +141,7 @@ function tableState(items: CheckItem[]) {
   return "seated";
 }
 
-function Floor({ lang, villas, r, outlet }: { lang: Lang; villas: Villas; r: ReturnType<typeof useRestaurant>; outlet: Outlet }) {
+function Floor({ lang, villas, r, outlet, boss }: { lang: Lang; villas: Villas; r: ReturnType<typeof useRestaurant>; outlet: Outlet; boss: boolean }) {
   const s = useService(outlet.id);
   const box = useOutbox();
   const now = useTick();
@@ -148,6 +162,7 @@ function Floor({ lang, villas, r, outlet }: { lang: Lang; villas: Villas; r: Ret
 
   async function seat(table: DiningTable | null, covers: number, name: string) {
     const row = { id: uid(), outlet_id: outlet.id, table_id: table?.id ?? null, covers, name, status: "open" as const, opened_at: new Date().toISOString(), allergies: {} };
+    setSeating(null);
     s.setChecks((l) => [...l, row as Check]);
     const err = await run({ kind: "check", row });
     if (err) {
@@ -165,6 +180,7 @@ function Floor({ lang, villas, r, outlet }: { lang: Lang; villas: Villas; r: Ret
         r={r}
         outlet={outlet}
         check={open}
+        boss={boss}
         items={itemsOf(open.id)}
         freeTables={r.tables.filter((x) => zones.some((z) => z.id === x.zone_id) && !checkOn(x.id)).sort(byLabel)}
         onLocal={(f) => s.setItems(f)}
@@ -334,6 +350,7 @@ function OrderPad({
   r,
   outlet,
   check,
+  boss,
   items,
   freeTables,
   onLocal,
@@ -346,6 +363,7 @@ function OrderPad({
   r: ReturnType<typeof useRestaurant>;
   outlet: Outlet;
   check: Check;
+  boss: boolean;
   items: CheckItem[];
   freeTables: DiningTable[];
   onLocal: (f: (l: CheckItem[]) => CheckItem[]) => void;
@@ -361,6 +379,7 @@ function OrderPad({
   const [warn, setWarn] = useState<{ id: string; list: string[] } | null>(null);
   const [line, setLine] = useState<CheckItem | null>(null);
   const [dialog, setDialog] = useState<"allergies" | "move" | null>(null);
+  const [billing, setBilling] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const table = r.tables.find((x) => x.id === check.table_id);
   const cat = menu.cats.find((c) => c.id === catId) ?? null;
@@ -431,6 +450,27 @@ function OrderPad({
   const toSend = items.filter((i) => i.status === "new");
   const total = items.reduce((n, i) => n + lineTotal(i), 0);
   const waiter = villas.team.find((p) => p.id === check.opened_by)?.full_name;
+
+  if (billing)
+    return (
+      <Bill
+        lang={lang}
+        villas={villas}
+        r={r}
+        outlet={outlet}
+        check={check}
+        items={items}
+        canDiscount={boss}
+        onBack={() => {
+          setBilling(false);
+          refresh();
+        }}
+        onClosed={() => {
+          onCheck({ status: "paid" });
+          onBack();
+        }}
+      />
+    );
 
   return (
     <section className="pad">
@@ -563,10 +603,15 @@ function OrderPad({
             <span>{t(lang, "total")}</span>
             <strong>{eur(total, loc)}</strong>
           </div>
-          <button className="primary big" disabled={!toSend.length} onClick={() => setStatus(toSend.map((i) => i.id), "sent")}>
-            {t(lang, "sendOrder")}
-            {toSend.length > 0 && ` (${toSend.reduce((n, i) => n + i.qty, 0)})`}
-          </button>
+          <div className="ticket-btns">
+            <button className="primary big" disabled={!toSend.length} onClick={() => setStatus(toSend.map((i) => i.id), "sent")}>
+              {t(lang, "sendOrder")}
+              {toSend.length > 0 && ` (${toSend.reduce((n, i) => n + i.qty, 0)})`}
+            </button>
+            <button className="big" disabled={!items.some((i) => i.status !== "void") || items.some((i) => i.pending)} onClick={() => setBilling(true)}>
+              {t(lang, "bill")}
+            </button>
+          </div>
         </aside>
       </div>
 

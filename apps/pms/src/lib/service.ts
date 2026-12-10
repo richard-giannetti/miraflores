@@ -20,6 +20,8 @@ export interface Check {
   opened_by: string | null;
   opened_at: string;
   note: string;
+  discount: number;
+  discount_reason: string | null;
 }
 
 export interface CheckItem {
@@ -46,7 +48,7 @@ export interface CheckItem {
   pending?: boolean;
 }
 
-export const CHECK_FIELDS = "id, outlet_id, table_id, name, covers, allergies, status, opened_by, opened_at, note";
+export const CHECK_FIELDS = "id, outlet_id, table_id, name, covers, allergies, status, opened_by, opened_at, note, discount, discount_reason";
 export const ITEM_FIELDS =
   "id, check_id, outlet_id, station_id, menu_item_id, name, unit_price, vat_rate, qty, seat, course, note, alert, status, created_by, created_at, sent_at, ready_at, void_reason";
 
