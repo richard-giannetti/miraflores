@@ -251,6 +251,8 @@ export function FloorCanvas({
 }) {
   const plan = useRef<HTMLDivElement>(null);
   const [drag, setDrag] = useState<{ id: string; x: number; y: number; moved: boolean; sx: number; sy: number } | null>(null);
+  // The click that ends a drag must not open the table.
+  const dragged = useRef(false);
 
   const pos = (e: ReactPointerEvent) => {
     const box = plan.current!.getBoundingClientRect();
@@ -281,13 +283,14 @@ export function FloorCanvas({
               setDrag({ ...drag, ...(moved ? pos(e) : {}), moved });
             }}
             onPointerUp={() => {
-              if (drag?.id === tb.id && drag.moved) onMove?.(tb, drag.x, drag.y);
+              dragged.current = drag?.id === tb.id && drag.moved;
+              if (dragged.current) onMove?.(tb, drag!.x, drag!.y);
               setDrag(null);
             }}
             onPointerCancel={() => setDrag(null)}
             onClick={() => {
-              // A drag ends with a click event too; only a tap opens the table.
-              if (!drag?.moved) onTap(tb);
+              if (dragged.current) dragged.current = false;
+              else onTap(tb);
             }}
           >
             <strong>{tb.label}</strong>
@@ -490,7 +493,7 @@ function NameDialog({
         <div className="actions">
           {onDelete && (
             <button type="button" className={confirming ? "danger confirm" : "danger"} onClick={remove}>
-              {confirming ? t(lang, "confirmDelete") : t(lang, "delete")}
+              {confirming ? t(lang, "confirmDeleteIt") : t(lang, "delete")}
             </button>
           )}
           <span className="spacer" />

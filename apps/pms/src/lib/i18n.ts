@@ -710,6 +710,7 @@ const dict = {
   shape_square: { es: "Cuadrada", fr: "Carrée", en: "Square" },
   shape_round: { es: "Redonda", fr: "Ronde", en: "Round" },
   shape_rect: { es: "Alargada", fr: "Rectangulaire", en: "Long" },
+  confirmDeleteIt: { es: "¿Seguro? Borrar", fr: "Sûr ? Supprimer", en: "Sure? Delete" },
   confirmDeleteTable: { es: "¿Borrar la mesa?", fr: "Supprimer la table ?", en: "Delete this table?" },
   course: { es: "Tiempo", fr: "Service", en: "Course" },
   course_drink: { es: "Bebidas", fr: "Boissons", en: "Drinks" },
