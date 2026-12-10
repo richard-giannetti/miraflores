@@ -5,12 +5,16 @@ import { pickLang, type Multi } from "../lib/checkin";
 import { eur } from "../lib/money";
 import type { Villas } from "../lib/villas";
 import { Icon } from "./Icon";
+import { courses, useRestaurant, type Course, type Restaurant } from "../lib/restaurant";
 
 interface Category {
   id: string;
   property_id: string | null;
   name: Multi;
   sort: number;
+  outlet_id: string | null;
+  course: Course;
+  station_id: string | null;
 }
 interface Item {
   id: string;
@@ -22,6 +26,7 @@ interface Item {
   allergens: string[];
   available: boolean;
   sort: number;
+  station_id: string | null;
 }
 
 // The 14 allergens EU law requires on menus (same list as the database check).
@@ -37,11 +42,12 @@ export function MenuSettings({ lang, villas }: { lang: Lang; villas: Villas }) {
   const [items, setItems] = useState<Item[]>([]);
   const [open, setOpen] = useState<{ type: "category"; row: Category | null } | { type: "item"; row: Item | null; categoryId: string } | null>(null);
   const loc = locale[lang];
+  const r = useRestaurant();
 
   const load = useCallback(async () => {
     const [c, i] = await Promise.all([
-      supabase.from("menu_categories").select("id, property_id, name, sort").is("deleted_at", null).order("sort"),
-      supabase.from("menu_items").select("id, category_id, name, description, price, vat_rate, allergens, available, sort").is("deleted_at", null).order("sort"),
+      supabase.from("menu_categories").select("id, property_id, name, sort, outlet_id, course, station_id").is("deleted_at", null).order("sort"),
+      supabase.from("menu_items").select("id, category_id, name, description, price, vat_rate, allergens, available, sort, station_id").is("deleted_at", null).order("sort"),
     ]);
     setCats((c.data ?? []) as Category[]);
     setItems((i.data ?? []) as Item[]);
@@ -77,6 +83,8 @@ export function MenuSettings({ lang, villas }: { lang: Lang; villas: Villas }) {
             <h2>
               {pickLang(c.name, lang) || "—"}
               <span className="pill">{where(c)}</span>
+              {c.outlet_id && <span className="pill">{r.outlets.find((o) => o.id === c.outlet_id)?.name}</span>}
+              <span className="pill">{t(lang, `course_${c.course}` as Key)}</span>
               <button className="small-btn push" onClick={() => setOpen({ type: "category", row: c })}>
                 {t(lang, "edit")}
               </button>
@@ -120,6 +128,7 @@ export function MenuSettings({ lang, villas }: { lang: Lang; villas: Villas }) {
           key={open.row?.id ?? "new"}
           lang={lang}
           villas={villas}
+          r={r}
           row={open.row}
           count={cats.length}
           itemCount={open.row ? items.filter((i) => i.category_id === open.row!.id).length : 0}
@@ -132,6 +141,7 @@ export function MenuSettings({ lang, villas }: { lang: Lang; villas: Villas }) {
           key={open.row?.id ?? "new"}
           lang={lang}
           cats={cats}
+          r={r}
           row={open.row}
           categoryId={open.categoryId}
           count={items.filter((i) => i.category_id === open.categoryId).length}
@@ -163,6 +173,7 @@ const clean = (m: Multi): Multi => Object.fromEntries(Object.entries(m).map(([k,
 function CategoryDialog({
   lang,
   villas,
+  r,
   row,
   count,
   itemCount,
@@ -171,6 +182,7 @@ function CategoryDialog({
 }: {
   lang: Lang;
   villas: Villas;
+  r: Restaurant;
   row: Category | null;
   count: number;
   itemCount: number;
@@ -180,6 +192,9 @@ function CategoryDialog({
   const ref = useRef<HTMLDialogElement>(null);
   const [name, setName] = useState<Multi>(row?.name ?? {});
   const [property, setProperty] = useState(row?.property_id ?? "");
+  const [outlet, setOutlet] = useState(row?.outlet_id ?? "");
+  const [course, setCourse] = useState<Course>(row?.course ?? "main");
+  const [station, setStation] = useState(row?.station_id ?? "");
   const [textLang, setTextLang] = useState<TextLang>(firstLang(lang));
   const [error, setError] = useState<string | null>(null);
   const [confirming, setConfirming] = useState(false);
@@ -192,7 +207,9 @@ function CategoryDialog({
   async function submit(e: FormEvent) {
     e.preventDefault();
     if (!pickLang(name, lang)) return setError(t(lang, "nameRequired"));
-    const values = { name: clean(name), property_id: property || null };
+    const o = r.outlets.find((x) => x.id === outlet);
+    // An outlet belongs to one property: choosing it sets the property too.
+    const values = { name: clean(name), property_id: o ? o.property_id : property || null, outlet_id: outlet || null, course, station_id: station || null };
     const { error } = row
       ? await supabase.from("menu_categories").update(values).eq("id", row.id)
       : await supabase.from("menu_categories").insert({ ...values, sort: count + 1 });
@@ -230,6 +247,35 @@ function CategoryDialog({
             ))}
           </select>
         </label>
+        {r.outlets.length > 0 && (
+          <div className="two">
+            <label>
+              {t(lang, "outlet")}
+              <select value={outlet} onChange={(e) => setOutlet(e.target.value)}>
+                <option value="">{t(lang, "allOutlets")}</option>
+                {r.outlets.map((o) => (
+                  <option key={o.id} value={o.id}>
+                    {o.name}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label>
+              {t(lang, "station")}
+              <StationSelect r={r} value={station} onChange={setStation} none={t(lang, "noStation")} />
+            </label>
+          </div>
+        )}
+        <fieldset>
+          <legend className="field-label">{t(lang, "course")}</legend>
+          <div className="segmented">
+            {courses.map((c) => (
+              <button type="button" key={c} className={c === course ? "on" : ""} onClick={() => setCourse(c)}>
+                {t(lang, `course_${c}` as Key)}
+              </button>
+            ))}
+          </div>
+        </fieldset>
         {error && <p className="error small">{error}</p>}
         <div className="actions">
           {row && (
@@ -249,6 +295,7 @@ function CategoryDialog({
 function ItemDialog({
   lang,
   cats,
+  r,
   row,
   categoryId,
   count,
@@ -257,6 +304,7 @@ function ItemDialog({
 }: {
   lang: Lang;
   cats: Category[];
+  r: Restaurant;
   row: Item | null;
   categoryId: string;
   count: number;
@@ -272,6 +320,7 @@ function ItemDialog({
     vat_rate: row?.vat_rate ?? 10,
     allergens: row?.allergens ?? [],
     available: row?.available ?? true,
+    station_id: row?.station_id ?? "",
   });
   const [textLang, setTextLang] = useState<TextLang>(firstLang(lang));
   const [error, setError] = useState<string | null>(null);
@@ -289,7 +338,7 @@ function ItemDialog({
     if (!pickLang(f.name, lang)) return setError(t(lang, "nameRequired"));
     const price = Number(f.price.replace(",", "."));
     if (f.price.trim() === "" || !(price >= 0)) return setError(t(lang, "amountRequired"));
-    const values = { ...f, name: clean(f.name), description: clean(f.description), price: Math.round(price * 100) / 100 };
+    const values = { ...f, name: clean(f.name), description: clean(f.description), price: Math.round(price * 100) / 100, station_id: f.station_id || null };
     const { error } = row
       ? await supabase.from("menu_items").update(values).eq("id", row.id)
       : await supabase.from("menu_items").insert({ ...values, sort: count + 1 });
@@ -345,6 +394,12 @@ function ItemDialog({
             ))}
           </select>
         </label>
+        {r.stations.length > 0 && (
+          <label>
+            {t(lang, "station")}
+            <StationSelect r={r} value={f.station_id} onChange={(v) => set("station_id", v)} none={t(lang, "stationOfCategory")} />
+          </label>
+        )}
         <fieldset>
           <legend className="field-label">{t(lang, "allergens")}</legend>
           <div className="allergen-grid">
@@ -371,5 +426,26 @@ function ItemDialog({
         </div>
       </form>
     </dialog>
+  );
+}
+
+// Stations grouped by outlet ("Restaurant · Hot kitchen").
+function StationSelect({ r, value, onChange, none }: { r: Restaurant; value: string; onChange: (v: string) => void; none: string }) {
+  return (
+    <select value={value} onChange={(e) => onChange(e.target.value)}>
+      <option value="">{none}</option>
+      {r.outlets.map((o) => {
+        const list = r.stations.filter((s) => s.outlet_id === o.id);
+        return list.length ? (
+          <optgroup key={o.id} label={o.name}>
+            {list.map((s) => (
+              <option key={s.id} value={s.id}>
+                {s.name}
+              </option>
+            ))}
+          </optgroup>
+        ) : null;
+      })}
+    </select>
   );
 }

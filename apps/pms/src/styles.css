@@ -885,3 +885,34 @@ table.data tr.is-today { background: var(--today-tint); }
   .group-row .group-head strong { white-space: normal; font: var(--text-footnote); font-weight: 700; }
   .group-row .group-head strong::before { display: none; }
 }
+
+/* Restaurant set-up: stations and the floor plan. */
+.station-list { display: flex; flex-wrap: wrap; gap: var(--space-6); }
+.station-chip { min-height: var(--control-small); padding: 0 var(--space-12); border-radius: var(--radius-capsule); font: var(--text-callout); font-weight: 500; }
+.station-chip.add { background: transparent; box-shadow: inset 0 0 0 1px var(--separator); color: var(--label-secondary); gap: var(--space-4); }
+.floor {
+  position: relative; aspect-ratio: 16 / 10; min-height: 280px; border-radius: var(--radius-panel); overflow: hidden; touch-action: none;
+  background-color: var(--content-bg-alt);
+  background-image: radial-gradient(circle, var(--label-quaternary) 1px, transparent 1.2px); background-size: 24px 24px;
+  box-shadow: inset 0 0 0 0.5px var(--separator);
+}
+.floor-empty { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; padding: var(--space-24); }
+.table {
+  position: absolute; transform: translate(-50%, -50%); display: grid; place-content: center; gap: 0; padding: 0; min-height: 0;
+  width: var(--tw, 64px); height: var(--th, 64px); border-radius: var(--radius-control);
+  background: var(--control); color: var(--label); box-shadow: var(--shadow-control); cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none;
+  font: var(--text-callout); line-height: 1.1;
+}
+.table strong { font: var(--text-headline); }
+.table small { color: var(--label-secondary); font: var(--text-subheadline); }
+.table.size-1 { --tw: 52px; --th: 52px; }
+.table.size-3 { --tw: 76px; --th: 76px; }
+.table.size-4 { --tw: 92px; --th: 92px; }
+.table.shape-round { border-radius: 50%; }
+.table.shape-rect { --th: 56px; width: calc(var(--tw, 64px) * 1.6); }
+.table.dragging { cursor: grabbing; z-index: 3; box-shadow: var(--shadow-menu); transform: translate(-50%, -50%) scale(1.06); }
+@media (max-width: 700px) {
+  .table { --tw: 48px; --th: 48px; }
+  .table.size-3, .table.size-4 { --tw: 58px; --th: 58px; }
+  .table.shape-rect { --th: 44px; }
+}
