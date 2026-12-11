@@ -14,6 +14,9 @@ type Category = "sea" | "outdoors" | "culture" | "food" | "events" | "getting-ar
 interface Partner { name: string; url: string; town: string; category: Category; note: L }
 
 export const partners: Partner[] = [
+  { name: "AWA Watersports", url: "https://awa-watersports.com/granada/", town: "Playa Granada, Motril", category: "sea",
+    note: { en: "Surf, paddleboard, kayak, wingfoil and snorkel on Playa Granada, with a beach restaurant.",
+            es: "Surf, paddle surf, kayak, wingfoil y snorkel en Playa Granada, con restaurante a pie de playa." } },
   { name: "ExpatAndalucia", url: "https://expatandalucia.com/en/", town: "Andalusia", category: "living",
     note: { en: "Practical guides to moving to, living in and travelling around Andalusia, in English and German.",
             es: "Guías prácticas para mudarse, vivir y viajar por Andalucía, en inglés y alemán." } },
