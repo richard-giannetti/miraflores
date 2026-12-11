@@ -5,6 +5,7 @@ import { pickLang, type Multi } from "../lib/checkin";
 import { load, save } from "../lib/cache";
 import type { Villas } from "../lib/villas";
 import { courses, type Outlet, type Restaurant } from "../lib/restaurant";
+import { waiterName } from "../lib/waiter";
 import { minutesSince, run, useService, useTick, type CheckItem } from "../lib/service";
 
 // Ticket colour by waiting time.
@@ -56,7 +57,7 @@ export function Kitchen({ lang, villas, r, outlet }: { lang: Lang; villas: Villa
   const where = (checkId: string) => {
     const c = s.checks.find((x) => x.id === checkId);
     const tb = r.tables.find((x) => x.id === c?.table_id);
-    return { label: tb ? `${t(lang, "table")} ${tb.label}` : (c?.name ?? "—"), waiter: villas.team.find((p) => p.id === c?.opened_by)?.full_name ?? "", covers: c?.covers ?? 0 };
+    return { label: tb ? `${t(lang, "table")} ${tb.label}` : (c?.name ?? "—"), waiter: waiterName(c?.waiter_id) ?? villas.team.find((p) => p.id === c?.opened_by)?.full_name ?? "", covers: c?.covers ?? 0 };
   };
 
   const setStatus = async (ids: string[], status: "ready" | "sent") => {

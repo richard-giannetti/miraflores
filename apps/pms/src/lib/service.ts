@@ -22,6 +22,7 @@ export interface Check {
   note: string;
   discount: number;
   discount_reason: string | null;
+  waiter_id?: string | null;
 }
 
 export interface CheckItem {
@@ -44,13 +45,15 @@ export interface CheckItem {
   sent_at: string | null;
   ready_at: string | null;
   void_reason: string | null;
+  waiter_id?: string | null;
+  void_waiter_id?: string | null;
   // Only on this device: still waiting in the outbox.
   pending?: boolean;
 }
 
-export const CHECK_FIELDS = "id, outlet_id, table_id, name, covers, allergies, status, opened_by, opened_at, note, discount, discount_reason";
+export const CHECK_FIELDS = "id, outlet_id, table_id, name, covers, allergies, status, opened_by, opened_at, note, discount, discount_reason, waiter_id";
 export const ITEM_FIELDS =
-  "id, check_id, outlet_id, station_id, menu_item_id, name, unit_price, vat_rate, qty, seat, course, note, alert, status, created_by, created_at, sent_at, ready_at, void_reason";
+  "id, check_id, outlet_id, station_id, menu_item_id, name, unit_price, vat_rate, qty, seat, course, note, alert, status, created_by, created_at, sent_at, ready_at, void_reason, waiter_id, void_waiter_id";
 
 export const num = (v: unknown) => Number(v ?? 0);
 export const lineTotal = (i: Pick<CheckItem, "unit_price" | "qty" | "status">) => (i.status === "void" ? 0 : num(i.unit_price) * i.qty);

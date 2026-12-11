@@ -7,6 +7,7 @@ import type { Outlet, Restaurant } from "../lib/restaurant";
 import type { Check, CheckItem } from "../lib/service";
 import { billTotal, bySeat, parseAmount, PAYMENT_FIELDS, payMethods, round2, vatBreakdown, type PayMethod, type Payment } from "../lib/till";
 import { Icon } from "./Icon";
+import { waiterId } from "../lib/waiter";
 
 interface Guest {
   id: string;
@@ -105,7 +106,7 @@ export function Bill({
     setBusy(true);
     const { data, error } = await supabase
       .from("dining_payments")
-      .insert({ check_id: check.id, method, amount: round2(a), tip: round2(tp), reservation_id: method === "room" ? guestId : null })
+      .insert({ check_id: check.id, method, amount: round2(a), tip: round2(tp), reservation_id: method === "room" ? guestId : null, waiter_id: waiterId() })
       .select(PAYMENT_FIELDS)
       .single();
     setBusy(false);

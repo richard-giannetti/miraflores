@@ -7,6 +7,7 @@ import type { Outlet } from "../lib/restaurant";
 import { CHECK_FIELDS, ITEM_FIELDS, type Check, type CheckItem } from "../lib/service";
 import { MOVEMENT_FIELDS, parseAmount, PAYMENT_FIELDS, payMethods, round2, SESSION_FIELDS, vatBreakdown, type Movement, type Payment, type TillSession } from "../lib/till";
 import { Icon } from "./Icon";
+import { waiterId } from "../lib/waiter";
 
 // The outlet's till (R6): open it with a float, record cash in and out, and close it with a cash-up that becomes
 // the day's Z report. Closing is for the hotel manager; a closed session is locked.
@@ -165,7 +166,7 @@ function SessionReport({
     const a = parseAmount(move.amount);
     if (!(a > 0)) return setError(t(lang, "amountRequired"));
     if (!move.reason.trim()) return setError(t(lang, "reasonRequired"));
-    const { error } = await supabase.from("till_movements").insert({ session_id: session.id, amount: move.out ? -round2(a) : round2(a), reason: move.reason.trim() });
+    const { error } = await supabase.from("till_movements").insert({ session_id: session.id, amount: move.out ? -round2(a) : round2(a), reason: move.reason.trim(), waiter_id: waiterId() });
     if (error) return setError(`${t(lang, "saveFailed")} ${error.message}`);
     setMove({ amount: "", reason: "", out: true });
     setError(null);
