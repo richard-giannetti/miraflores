@@ -11,9 +11,18 @@ import { pick, type L, type Lang } from "../i18n";
 
 type Category = "sea" | "outdoors" | "culture" | "food" | "events" | "getting-around" | "living";
 
-interface Partner { name: string; url: string; town: string; category: Category; note: L }
+// `url` can be one link, or { en, es } when the business has its own page in each language.
+interface Partner { name: string; url: string | L; town: string; category: Category; note: L }
 
 export const partners: Partner[] = [
+  { name: "Cueva Flamenca La Comino", url: { en: "https://cuevaflamencalacomino.com/en/", es: "https://cuevaflamencalacomino.com/es/" },
+    town: "Albaicín, Granada", category: "culture",
+    note: { en: "Flamenco shows in a cave in the Albaicín, below the Alhambra.",
+            es: "Espectáculos de flamenco en una cueva del Albaicín, a los pies de la Alhambra." } },
+  { name: "Scubasur", url: { en: "https://www.scubasur.com/en/", es: "https://www.scubasur.com/" },
+    town: "La Herradura, Almuñécar", category: "sea",
+    note: { en: "PADI dive centre: try-dives for beginners, courses and boat dives.",
+            es: "Centro de buceo PADI: bautismos para principiantes, cursos e inmersiones en barco." } },
   { name: "AWA Watersports", url: "https://awa-watersports.com/granada/", town: "Playa Granada, Motril", category: "sea",
     note: { en: "Surf, paddleboard, kayak, wingfoil and snorkel on Playa Granada, with a beach restaurant.",
             es: "Surf, paddle surf, kayak, wingfoil y snorkel en Playa Granada, con restaurante a pie de playa." } },
