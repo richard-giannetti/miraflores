@@ -15,6 +15,7 @@ import { MessagesToSend } from "./Messages";
 import { SyncWarning } from "./AirbnbSync";
 import { BookingRequests } from "./BookingRequests";
 import { QuoteDialog, QuotesPanel } from "./Quotes";
+import { BreakfastTomorrow } from "./Breakfast";
 import type { Issue } from "../lib/types";
 
 interface Props {
@@ -29,6 +30,7 @@ interface Props {
 // The parents' home screen: who arrives, who leaves, who's in, and what needs cleaning.
 export function Today({ lang, profile, villas, me, view }: Props) {
   const isManager = profile.role === "owner" || profile.role === "manager";
+  const hotel = villas.properties.find((p) => p.kind === "hotel");
   const [day, setDay] = useState<Day>(() => (view && /^\d{4}-\d{2}-\d{2}$/.test(view) ? view : today()));
   const [quoting, setQuoting] = useState(false);
   const [reservations, setReservations] = useState<Reservation[]>(() => load("today") ?? []);
@@ -262,6 +264,7 @@ export function Today({ lang, profile, villas, me, view }: Props) {
           </section>
         )}
         {isManager && isToday && <OnDuty lang={lang} villas={villas} />}
+        {isToday && hotel && (isManager || ["restaurant", "kitchen", "management", "reception"].includes(me?.department ?? "")) && <BreakfastTomorrow lang={lang} propertyId={hotel.id} />}
       </div>
 
       <section className="panel ahead">

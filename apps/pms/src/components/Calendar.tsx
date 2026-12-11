@@ -591,6 +591,7 @@ export function toDraft(r: Reservation): Draft {
     children: r.children,
     total_amount: r.total_amount,
     payment_method: r.payment_method,
+    board: r.board ?? "room_only",
     title: r.title,
     notes: r.notes,
     first_name: r.guest?.first_name ?? "",

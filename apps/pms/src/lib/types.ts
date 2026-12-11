@@ -76,6 +76,9 @@ export interface ChecklistItem {
 
 // SES.Hospedajes's payment codes: cash, card, payment platform (Airbnb…), bank transfer, mobile, gift card,
 // paid at the property, other.
+export type Board = "room_only" | "breakfast" | "half" | "full";
+export const boards: Board[] = ["room_only", "breakfast", "half", "full"];
+
 export const paymentMethods = ["TRANS", "TARJT", "PLATF", "EFECT", "MOVIL", "DESTI", "TREG", "OTRO"] as const;
 export type PaymentMethod = (typeof paymentMethods)[number];
 
@@ -93,6 +96,8 @@ export interface Reservation {
   total_amount: number | null;
   // How the stay was paid, in SES.Hospedajes's codes; null = work it out (Airbnb → PLATF).
   payment_method: PaymentMethod | null;
+  // Hotel stays: which meals the rate includes.
+  board?: Board;
   title: string;
   notes: string;
   updated_at: string;

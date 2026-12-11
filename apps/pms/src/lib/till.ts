@@ -2,8 +2,9 @@ import type { CheckItem } from "./service";
 
 // Bills and tills (docs/pms/restaurant.md, R5–R6).
 
-export type PayMethod = "cash" | "card" | "bizum" | "room" | "house";
-export const payMethods: PayMethod[] = ["cash", "card", "bizum", "room", "house"];
+// "board": a meal included in the stay's board plan (half or full board, breakfast).
+export type PayMethod = "cash" | "card" | "bizum" | "room" | "board" | "house";
+export const payMethods: PayMethod[] = ["cash", "card", "bizum", "room", "board", "house"];
 
 export interface Payment {
   id: string;
