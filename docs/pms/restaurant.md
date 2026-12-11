@@ -251,12 +251,15 @@ family doesn't see it.
   kitchen screen with timers, all-day counts and sold-out switches.
 - **Bill and till** (#56): VAT by rate, manager discounts, split by seat or equally, cash/card/Bizum/room/house
   payments with tips; per-outlet till with float, cash movements and a locked Z report.
-- **Bookings** (R8): booking book per service with covers per slot, table suggestion, booked tables on the floor,
+- **Bookings** (#58): booking book per service with covers per slot, table suggestion, booked tables on the floor,
   walk-in waiting list, no-show history by phone.
+- **Waiter PINs** (#60): shared-tablet mode with a lock screen, PINs set in Team, 2-minute idle lock; the waiter is
+  stamped on tables, dishes, voids, payments and cash movements.
+- **Live view** (R12, managers): sales today, covers, average per cover, open tables, kitchen times and the tables
+  waiting longest, bookings still to come, sales by waiter and method, sold-out dishes.
 
-Still to do in Phase A: ticket printers (if the hotel chooses printers over screens), R11 permissions (waiter PIN
-on a shared tablet), R12 live view. Waiting on the owner: booking confirmation emails to guests, and the
-certified invoice and VeriFactu provider for restaurant tickets.
+Still to do in Phase A: ticket printers (if the hotel chooses printers over screens). Waiting on the owner: booking
+confirmation emails to guests, and the certified invoice and VeriFactu provider for restaurant tickets.
 
 ## Build vs buy — honest note
 

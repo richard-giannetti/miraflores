@@ -14,6 +14,7 @@ import { Kitchen } from "./Kitchen";
 import { Bill } from "./Bill";
 import { Till } from "./Till";
 import { Bookings } from "./Bookings";
+import { Live } from "./Live";
 import { hhmm, nowMin, todayISO, toMin, useBookings, type Booking } from "../lib/bookings";
 import { Icon } from "./Icon";
 import { WaiterLock } from "./WaiterLock";
@@ -54,6 +55,7 @@ export function Restaurant({ lang, profile, villas, me, view }: { lang: Lang; pr
   const bookings = !kitchenOnly && view === "bookings";
   // The hotel manager (owner/manager login, or the management department) gives discounts and closes the till.
   const boss = isManager || me?.department === "management";
+  const live = boss && view === "live";
   // Shared tablet: each waiter unlocks it with their PIN (the kitchen screen needs no one).
   const shared = useSharedTablet();
   const active = useActiveWaiter();
@@ -92,7 +94,7 @@ export function Restaurant({ lang, profile, villas, me, view }: { lang: Lang; pr
           )}
           {!kitchenOnly && (
             <div className="segmented">
-              <a className={`seg-link${kitchen || till || bookings ? "" : " on"}`} href="#restaurant">
+              <a className={`seg-link${kitchen || till || bookings || live ? "" : " on"}`} href="#restaurant">
                 {t(lang, "floor")}
               </a>
               <a className={`seg-link${bookings ? " on" : ""}`} href="#restaurant/bookings">
@@ -104,6 +106,11 @@ export function Restaurant({ lang, profile, villas, me, view }: { lang: Lang; pr
               <a className={`seg-link${till ? " on" : ""}`} href="#restaurant/till">
                 {t(lang, "till")}
               </a>
+              {boss && (
+                <a className={`seg-link${live ? " on" : ""}`} href="#restaurant/live">
+                  {t(lang, "liveView")}
+                </a>
+              )}
             </div>
           )}
           {!kitchenOnly && shared && active && (
@@ -123,6 +130,8 @@ export function Restaurant({ lang, profile, villas, me, view }: { lang: Lang; pr
         <WaiterLock lang={lang} waiters={waiters.list} />
       ) : kitchen ? (
         <Kitchen key={outlet.id} lang={lang} villas={villas} r={r} outlet={outlet} />
+      ) : live ? (
+        <Live key={outlet.id} lang={lang} villas={villas} r={r} outlet={outlet} />
       ) : bookings ? (
         <Bookings key={outlet.id} lang={lang} villas={villas} r={r} outlet={outlet} boss={boss} />
       ) : till ? (

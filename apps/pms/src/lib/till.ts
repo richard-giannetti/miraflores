@@ -15,6 +15,7 @@ export interface Payment {
   reservation_id: string | null;
   created_by: string | null;
   created_at: string;
+  waiter_id: string | null;
 }
 export interface TillSession {
   id: string;
@@ -37,7 +38,7 @@ export interface Movement {
   created_at: string;
 }
 
-export const PAYMENT_FIELDS = "id, check_id, session_id, method, amount, tip, reservation_id, created_by, created_at";
+export const PAYMENT_FIELDS = "id, check_id, session_id, method, amount, tip, reservation_id, created_by, created_at, waiter_id";
 export const SESSION_FIELDS = "id, outlet_id, opened_by, opened_at, opening_float, closed_by, closed_at, counted_cash, counted_card, close_note";
 export const MOVEMENT_FIELDS = "id, session_id, amount, reason, created_by, created_at";
 

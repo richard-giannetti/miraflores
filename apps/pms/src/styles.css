@@ -1071,3 +1071,14 @@ fieldset.plain { border: 0; padding: 0; margin: 0; min-width: 0; display: grid; 
 .pin-pad button { min-height: 64px; font-size: 24px; }
 .center { text-align: center; }
 .waiter-chip { gap: var(--space-4); }
+
+/* Restaurant live view. */
+.live-stats .stat { display: grid; grid-template-columns: 1fr; gap: 2px; }
+.live-stats .stat strong { font: var(--text-title2, 600 22px/1.2 system-ui); font-variant-numeric: tabular-nums; }
+.live-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-12); }
+.kv { display: grid; grid-template-columns: 1fr auto; gap: var(--space-6) var(--space-12); font-variant-numeric: tabular-nums; }
+.kv .contents { display: contents; }
+.pill.slow { --tone: var(--system-orange); }
+.pill.late { --tone: var(--system-red); }
+.pill.st-ready { --tone: var(--system-green); }
+@media (max-width: 900px) { .live-grid { grid-template-columns: 1fr; } .live-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
