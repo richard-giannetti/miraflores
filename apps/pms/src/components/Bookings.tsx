@@ -23,6 +23,7 @@ import {
   type Service,
 } from "../lib/bookings";
 import { Icon } from "./Icon";
+import { waiterId } from "../lib/waiter";
 
 interface Guest {
   id: string;
@@ -491,7 +492,7 @@ function SeatBookingDialog({ lang, outlet, tables, list, booking, onClose, onDon
 
   async function seat(tb: DiningTable) {
     setError(null);
-    const check = { id: crypto.randomUUID(), outlet_id: outlet.id, table_id: tb.id, covers: booking.covers, name: booking.name, status: "open" as const, opened_at: new Date().toISOString(), allergies: {}, note: booking.notes };
+    const check = { id: crypto.randomUUID(), outlet_id: outlet.id, table_id: tb.id, covers: booking.covers, name: booking.name, status: "open" as const, opened_at: new Date().toISOString(), allergies: {}, note: booking.notes, waiter_id: waiterId() };
     const err = await run({ kind: "check", row: check });
     if (err) return setError(`${t(lang, "saveFailed")} ${err}`);
     const { error } = await supabase.from("dining_bookings").update({ status: "seated", table_id: tb.id, check_id: check.id, at: booking.at ?? toTime(nowMin()) }).eq("id", booking.id);

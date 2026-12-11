@@ -294,6 +294,10 @@ function StaffDialog({
           </section>
         )}
 
+        {member && member.active && (member.department === "restaurant" || member.department === "management") && (
+          <PinSection lang={lang} staffId={member.id} onError={setError} onNotice={setNotice} />
+        )}
+
         {notice && <p className="ok-text">{notice}</p>}
         {error && <p className="error">{error}</p>}
         <div className="actions">
@@ -308,5 +312,43 @@ function StaffDialog({
         </div>
       </form>
     </dialog>
+  );
+}
+
+// The waiter's PIN for unlocking a shared restaurant tablet (the hotel manager sets it).
+function PinSection({ lang, staffId, onError, onNotice }: { lang: Lang; staffId: string; onError: (e: string | null) => void; onNotice: (n: string | null) => void }) {
+  const [pin, setPin] = useState("");
+  const [hasPin, setHasPin] = useState<boolean | null>(null);
+  const [busy, setBusy] = useState(false);
+  useEffect(() => {
+    supabase.rpc("pin_waiters").then(({ data }) => setHasPin(!!(data as { id: string; has_pin: boolean }[] | null)?.find((w) => w.id === staffId)?.has_pin));
+  }, [staffId]);
+  async function save(value: string | null) {
+    if (value !== null && !/^[0-9]{4,6}$/.test(value)) return onError(t(lang, "pinFormat"));
+    setBusy(true);
+    onError(null);
+    const { error } = await supabase.rpc("set_staff_pin", { p_staff: staffId, p_pin: value });
+    setBusy(false);
+    if (error) return onError(`${t(lang, "saveFailed")} ${error.message}`);
+    setPin("");
+    setHasPin(value !== null);
+    onNotice(t(lang, "saved"));
+  }
+  return (
+    <section className="subpanel">
+      <h3>{t(lang, "restaurantPin")}</h3>
+      <p className="muted">{hasPin ? t(lang, "pinIsSet") : t(lang, "restaurantPinHint")}</p>
+      <div className="row-btns">
+        <input inputMode="numeric" autoComplete="off" maxLength={6} value={pin} onChange={(e) => setPin(e.target.value.replace(/\D/g, ""))} placeholder="••••" aria-label={t(lang, "pin")} />
+        <button type="button" disabled={busy || pin.length < 4} onClick={() => save(pin)}>
+          {hasPin ? t(lang, "changePin") : t(lang, "setPin")}
+        </button>
+        {hasPin && (
+          <button type="button" className="danger" disabled={busy} onClick={() => save(null)}>
+            {t(lang, "removePin")}
+          </button>
+        )}
+      </div>
+    </section>
   );
 }

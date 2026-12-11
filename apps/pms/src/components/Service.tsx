@@ -16,6 +16,8 @@ import { Till } from "./Till";
 import { Bookings } from "./Bookings";
 import { hhmm, nowMin, todayISO, toMin, useBookings, type Booking } from "../lib/bookings";
 import { Icon } from "./Icon";
+import { WaiterLock } from "./WaiterLock";
+import { setSelf, setSharedTablet, setWaiter, useActiveWaiter, useIdleLock, useSharedTablet, useWaiters, waiterId, waiterName } from "../lib/waiter";
 
 interface MenuCat {
   id: string;
@@ -52,6 +54,14 @@ export function Restaurant({ lang, profile, villas, me, view }: { lang: Lang; pr
   const bookings = !kitchenOnly && view === "bookings";
   // The hotel manager (owner/manager login, or the management department) gives discounts and closes the till.
   const boss = isManager || me?.department === "management";
+  // Shared tablet: each waiter unlocks it with their PIN (the kitchen screen needs no one).
+  const shared = useSharedTablet();
+  const active = useActiveWaiter();
+  const waiters = useWaiters();
+  const [tabletDialog, setTabletDialog] = useState(false);
+  const locked = shared && !active && !kitchen;
+  useEffect(() => setSelf(me), [me]);
+  useIdleLock(shared && !!active && !kitchen);
 
   const pickOutlet = (id: string) => {
     setOutletId(id);
@@ -96,9 +106,22 @@ export function Restaurant({ lang, profile, villas, me, view }: { lang: Lang; pr
               </a>
             </div>
           )}
+          {!kitchenOnly && shared && active && (
+            <button className="small-btn waiter-chip" onClick={() => setWaiter(null)} title={t(lang, "lockTablet")}>
+              <Icon name="lock" size={14} /> {active.name}
+            </button>
+          )}
+          {!kitchenOnly && !locked && (
+            <button className="icon-btn" onClick={() => setTabletDialog(true)} aria-label={t(lang, "sharedTablet")}>
+              <Icon name="team" size={18} />
+            </button>
+          )}
         </div>
       </div>
-      {kitchen ? (
+      {tabletDialog && <SharedTabletDialog lang={lang} shared={shared} onClose={() => setTabletDialog(false)} onOpenTeam={waiters.refresh} />}
+      {locked ? (
+        <WaiterLock lang={lang} waiters={waiters.list} />
+      ) : kitchen ? (
         <Kitchen key={outlet.id} lang={lang} villas={villas} r={r} outlet={outlet} />
       ) : bookings ? (
         <Bookings key={outlet.id} lang={lang} villas={villas} r={r} outlet={outlet} boss={boss} />
@@ -175,7 +198,7 @@ function Floor({ lang, villas, r, outlet, boss }: { lang: Lang; villas: Villas; 
   const tabs = checks.filter((c) => !c.table_id && c.status === "open");
 
   async function seat(table: DiningTable | null, covers: number, name: string, booking?: Booking) {
-    const row = { id: uid(), outlet_id: outlet.id, table_id: table?.id ?? null, covers, name, status: "open" as const, opened_at: new Date().toISOString(), allergies: {}, note: booking?.notes ?? "" };
+    const row = { id: uid(), outlet_id: outlet.id, table_id: table?.id ?? null, covers, name, status: "open" as const, opened_at: new Date().toISOString(), allergies: {}, note: booking?.notes ?? "", waiter_id: waiterId() };
     setSeating(null);
     s.setChecks((l) => [...l, row as Check]);
     const err = await run({ kind: "check", row });
@@ -288,7 +311,7 @@ function Floor({ lang, villas, r, outlet, boss }: { lang: Lang; villas: Villas; 
                   <span>
                     <strong>{c.name}</strong>
                     <small>
-                      {minutesSince(c.opened_at, now)}′ · {villas.team.find((p) => p.id === c.opened_by)?.full_name ?? ""}
+                      {minutesSince(c.opened_at, now)}′ · {waiterName(c.waiter_id) ?? villas.team.find((p) => p.id === c.opened_by)?.full_name ?? ""}
                     </small>
                   </span>
                 </button>
@@ -477,6 +500,7 @@ function OrderPad({
       sent_at: null,
       ready_at: null,
       void_reason: null,
+      waiter_id: waiterId(),
     };
     onLocal((l) => [...l, row]);
     // Who, when and the kitchen times are stamped by the database.
@@ -492,7 +516,7 @@ function OrderPad({
   };
   const toSend = items.filter((i) => i.status === "new");
   const total = items.reduce((n, i) => n + lineTotal(i), 0);
-  const waiter = villas.team.find((p) => p.id === check.opened_by)?.full_name;
+  const waiter = waiterName(check.waiter_id) ?? villas.team.find((p) => p.id === check.opened_by)?.full_name;
 
   if (billing)
     return (
@@ -798,7 +822,7 @@ function LineDialog({
               onClick={() => {
                 if (!voiding) return setVoiding(true);
                 if (!reason.trim()) return;
-                onChange({ status: "void", void_reason: reason.trim() });
+                onChange({ status: "void", void_reason: reason.trim(), void_waiter_id: waiterId() });
                 close();
               }}
             >
@@ -904,6 +928,40 @@ function MoveDialog({ lang, tables, zoneName, onClose, onMove }: { lang: Lang; t
         <div className="actions">
           <span className="spacer" />
           <button>{t(lang, "close")}</button>
+        </div>
+      </form>
+    </dialog>
+  );
+}
+
+// Per device: turn on PINs for a tablet that several waiters share.
+function SharedTabletDialog({ lang, shared, onClose, onOpenTeam }: { lang: Lang; shared: boolean; onClose: () => void; onOpenTeam: () => void }) {
+  const ref = useRef<HTMLDialogElement>(null);
+  useEffect(() => {
+    ref.current?.showModal();
+    onOpenTeam();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  return (
+    <dialog ref={ref} className="dialog" onClose={onClose} onCancel={onClose}>
+      <form onSubmit={(e) => e.preventDefault()}>
+        <h2>{t(lang, "sharedTablet")}</h2>
+        <p className="muted">{t(lang, "sharedTabletHint")}</p>
+        <div className="actions">
+          <span className="spacer" />
+          <button type="button" onClick={() => ref.current?.close()}>
+            {t(lang, "close")}
+          </button>
+          <button
+            type="button"
+            className={shared ? "danger" : "primary"}
+            onClick={() => {
+              setSharedTablet(!shared);
+              ref.current?.close();
+            }}
+          >
+            {shared ? t(lang, "sharedTabletOff") : t(lang, "sharedTabletOn")}
+          </button>
         </div>
       </form>
     </dialog>
