@@ -63,6 +63,9 @@ export interface Checkin {
   invoice_address: string;
   completed_at: string | null;
   ses_sent_at: string | null;
+  // Hotel stays: allergens (the 14 EU codes) and dietary needs, kept until 30 days after departure.
+  allergies?: string[];
+  diet_note?: string;
   travellers?: Traveller[];
 }
 

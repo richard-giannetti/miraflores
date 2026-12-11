@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { supabase } from "../lib/supabase";
 import { format } from "../lib/dates";
-import { locale, t, type Lang } from "../lib/i18n";
+import { locale, t, type Key, type Lang } from "../lib/i18n";
 import { checkinUrl, countryName, type Checkin, type Traveller } from "../lib/checkin";
 
 // The traveller sheet is in Spanish, like SES.Hospedajes.
@@ -20,7 +20,7 @@ interface Props {
 }
 
 const CHECKIN_FIELDS =
-  "id, reservation_id, token, status, arrival_time, signature, guest_language, invoice_name, invoice_tax_id, invoice_address, completed_at, ses_sent_at, travellers(*)";
+  "id, reservation_id, token, status, arrival_time, signature, guest_language, invoice_name, invoice_tax_id, invoice_address, completed_at, ses_sent_at, allergies, diet_note, travellers(*)";
 
 // The online check-in of one booking, inside the reservation form: create the link, send it, see the result.
 export function CheckinPanel({ lang, reservationId, guestName, guestEmail, guestPhone, villa, checkIn }: Props) {
@@ -187,6 +187,12 @@ ${checkin.signature ? `<h2>Firma</h2><img src="${checkin.signature}">` : ""}
               <tr>
                 <th>{t(lang, "arrivalTimeLabel")}</th>
                 <td>{checkin.arrival_time}</td>
+              </tr>
+            )}
+            {((checkin.allergies ?? []).length > 0 || checkin.diet_note) && (
+              <tr>
+                <th>{t(lang, "allergies")}</th>
+                <td>{[...(checkin.allergies ?? []).map((a) => t(lang, `allergen_${a}` as Key)), checkin.diet_note].filter(Boolean).join(" · ")}</td>
               </tr>
             )}
             {checkin.invoice_name && (

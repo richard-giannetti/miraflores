@@ -18,6 +18,7 @@ import { Live } from "./Live";
 import { hhmm, nowMin, todayISO, toMin, useBookings, type Booking } from "../lib/bookings";
 import { Icon } from "./Icon";
 import { WaiterLock } from "./WaiterLock";
+import { useInHouse, withGuestAllergies, type InHouse } from "../lib/stays";
 import { setSelf, setSharedTablet, setWaiter, useActiveWaiter, useIdleLock, useSharedTablet, useWaiters, waiterId, waiterName } from "../lib/waiter";
 
 interface MenuCat {
@@ -183,6 +184,7 @@ function tableState(items: CheckItem[]) {
 
 function Floor({ lang, villas, r, outlet, boss }: { lang: Lang; villas: Villas; r: ReturnType<typeof useRestaurant>; outlet: Outlet; boss: boolean }) {
   const s = useService(outlet.id);
+  const stays = useInHouse(outlet.property_id);
   const box = useOutbox();
   const now = useTick();
   const zones = r.zones.filter((z) => z.outlet_id === outlet.id);
@@ -207,7 +209,21 @@ function Floor({ lang, villas, r, outlet, boss }: { lang: Lang; villas: Villas; 
   const tabs = checks.filter((c) => !c.table_id && c.status === "open");
 
   async function seat(table: DiningTable | null, covers: number, name: string, booking?: Booking) {
-    const row = { id: uid(), outlet_id: outlet.id, table_id: table?.id ?? null, covers, name, status: "open" as const, opened_at: new Date().toISOString(), allergies: {}, note: booking?.notes ?? "", waiter_id: waiterId() };
+    // A booking made for an in-house guest brings the stay along, with the allergies they gave at check-in.
+    const guest = booking?.reservation_id ? stays.list.find((g) => g.reservation_id === booking.reservation_id) : undefined;
+    const row = {
+      id: uid(),
+      outlet_id: outlet.id,
+      table_id: table?.id ?? null,
+      covers,
+      name,
+      status: "open" as const,
+      opened_at: new Date().toISOString(),
+      allergies: guest ? withGuestAllergies({}, guest) : {},
+      note: [booking?.notes, guest?.diet_note].filter(Boolean).join(" · "),
+      waiter_id: waiterId(),
+      reservation_id: guest?.reservation_id ?? null,
+    };
     setSeating(null);
     s.setChecks((l) => [...l, row as Check]);
     const err = await run({ kind: "check", row });
@@ -230,6 +246,7 @@ function Floor({ lang, villas, r, outlet, boss }: { lang: Lang; villas: Villas; 
         boss={boss}
         items={itemsOf(open.id)}
         freeTables={r.tables.filter((x) => zones.some((z) => z.id === x.zone_id) && !checkOn(x.id)).sort(byLabel)}
+        stays={stays.list}
         onLocal={(f) => s.setItems(f)}
         onCheck={(patch) => s.setChecks((l) => l.map((c) => (c.id === open.id ? { ...c, ...patch } : c)))}
         onBack={() => setOpenId(null)}
@@ -428,6 +445,7 @@ function OrderPad({
   boss,
   items,
   freeTables,
+  stays,
   onLocal,
   onCheck,
   onBack,
@@ -441,6 +459,7 @@ function OrderPad({
   boss: boolean;
   items: CheckItem[];
   freeTables: DiningTable[];
+  stays: InHouse[];
   onLocal: (f: (l: CheckItem[]) => CheckItem[]) => void;
   onCheck: (patch: Partial<Check>) => void;
   onBack: () => void;
@@ -453,7 +472,8 @@ function OrderPad({
   const [query, setQuery] = useState("");
   const [warn, setWarn] = useState<{ id: string; list: string[] } | null>(null);
   const [line, setLine] = useState<CheckItem | null>(null);
-  const [dialog, setDialog] = useState<"allergies" | "move" | null>(null);
+  const [dialog, setDialog] = useState<"allergies" | "move" | "guest" | null>(null);
+  const stay = check.reservation_id ? stays.find((g) => g.reservation_id === check.reservation_id) : undefined;
   const [billing, setBilling] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const table = r.tables.find((x) => x.id === check.table_id);
@@ -559,12 +579,25 @@ function OrderPad({
           <p className="muted small">
             {check.covers} {t(lang, "coversWord")} · {minutesSince(check.opened_at)}′{waiter ? ` · ${waiter}` : ""}
           </p>
+          {stay && (
+            <p className="small stay-line">
+              <Icon name="bed" /> {villas.unitName(stay.unit_id)} · {stay.guest_name}
+              {stay.allergies.length > 0 && <strong className="danger-text"> · {stay.allergies.map((a) => t(lang, `allergen_${a}` as Key)).join(", ")}</strong>}
+              {stay.diet_note && <span className="muted"> · {stay.diet_note}</span>}
+            </p>
+          )}
         </div>
         <span className="spacer" />
         <button className="small-btn" onClick={() => setDialog("allergies")}>
           {t(lang, "allergies")}
           {Object.values(check.allergies ?? {}).some((a) => a.length) && <span className="dot-st st-alert" />}
         </button>
+        {stays.length > 0 && (
+          <button className="small-btn" onClick={() => setDialog("guest")}>
+            {t(lang, "hotelGuest")}
+            {stay && <span className="dot-st st-seated" />}
+          </button>
+        )}
         {table && (
           <button className="small-btn" onClick={() => setDialog("move")}>
             {t(lang, "moveTable")}
@@ -716,6 +749,22 @@ function OrderPad({
           onSave={(allergies) => {
             onCheck({ allergies });
             act({ kind: "update", table: "dining_checks", ids: [check.id], patch: { allergies } });
+          }}
+        />
+      )}
+      {dialog === "guest" && (
+        <GuestDialog
+          lang={lang}
+          villas={villas}
+          stays={stays}
+          current={check.reservation_id ?? null}
+          onClose={() => setDialog(null)}
+          onPick={(g) => {
+            const patch: Partial<Check> = g
+              ? { reservation_id: g.reservation_id, allergies: withGuestAllergies(check.allergies, g), note: [check.note, g.diet_note].filter(Boolean).filter((v, i, a) => a.indexOf(v) === i).join(" · ") }
+              : { reservation_id: null };
+            onCheck(patch);
+            act({ kind: "update", table: "dining_checks", ids: [check.id], patch });
           }}
         />
       )}
@@ -970,6 +1019,76 @@ function SharedTabletDialog({ lang, shared, onClose, onOpenTeam }: { lang: Lang;
             }}
           >
             {shared ? t(lang, "sharedTabletOff") : t(lang, "sharedTabletOn")}
+          </button>
+        </div>
+      </form>
+    </dialog>
+  );
+}
+
+// Link the table to a hotel guest checked in now: their allergies join the table's, and the bill can charge the room.
+function GuestDialog({
+  lang,
+  villas,
+  stays,
+  current,
+  onClose,
+  onPick,
+}: {
+  lang: Lang;
+  villas: Villas;
+  stays: InHouse[];
+  current: string | null;
+  onClose: () => void;
+  onPick: (g: InHouse | null) => void;
+}) {
+  const ref = useRef<HTMLDialogElement>(null);
+  const [q, setQ] = useState("");
+  useEffect(() => {
+    ref.current?.showModal();
+  }, []);
+  const needle = q.trim().toLowerCase();
+  const shown = stays.filter((g) => !needle || `${villas.unitName(g.unit_id)} ${g.guest_name}`.toLowerCase().includes(needle));
+  const pick = (g: InHouse | null) => {
+    onPick(g);
+    ref.current?.close();
+  };
+  return (
+    <dialog ref={ref} className="dialog" onClose={onClose} onCancel={onClose}>
+      <form method="dialog">
+        <h2>{t(lang, "hotelGuest")}</h2>
+        <p className="muted small">{t(lang, "hotelGuestHint")}</p>
+        <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={t(lang, "roomOrName")} autoFocus />
+        <ul className="list guest-pick">
+          {shown.map((g) => (
+            <li key={g.reservation_id}>
+              <button type="button" className={`item${g.reservation_id === current ? " on" : ""}`} onClick={() => pick(g)}>
+                <span className="item-main">
+                  <span>
+                    <strong>
+                      {villas.unitName(g.unit_id)} · {g.guest_name}
+                    </strong>
+                    <small>
+                      {g.adults + g.children}p
+                      {g.allergies.length > 0 && <span className="danger-text"> · {g.allergies.map((a) => t(lang, `allergen_${a}` as Key)).join(", ")}</span>}
+                      {g.diet_note && ` · ${g.diet_note}`}
+                    </small>
+                  </span>
+                </span>
+              </button>
+            </li>
+          ))}
+          {!shown.length && <li className="muted small">{t(lang, "noInHouse")}</li>}
+        </ul>
+        <div className="actions">
+          {current && (
+            <button type="button" onClick={() => pick(null)}>
+              {t(lang, "unlinkGuest")}
+            </button>
+          )}
+          <span className="spacer" />
+          <button type="button" onClick={() => ref.current?.close()}>
+            {t(lang, "close")}
           </button>
         </div>
       </form>
