@@ -89,15 +89,16 @@ export function Bill({
   async function pay() {
     setError(null);
     const a = parseAmount(amount);
-    const tp = tip.trim() ? parseAmount(tip) : 0;
+    const tp = tip.trim() && method !== "board" ? parseAmount(tip) : 0;
     if (!(a > 0)) return setError(t(lang, "amountRequired"));
     if (!(tp >= 0)) return setError(t(lang, "amountRequired"));
-    if (method === "room" && !guestId) return setError(t(lang, "pickGuest"));
+    if ((method === "room" || method === "board") && !guestId) return setError(t(lang, "pickGuest"));
+    if (method === "board" && guests.find((g) => g.reservation_id === guestId)?.board === "room_only") return setError(t(lang, "noBoardPlan"));
     if (method === "room" && !signature) return setError(t(lang, "guestMustSign"));
     setBusy(true);
     const { data, error } = await supabase
       .from("dining_payments")
-      .insert({ check_id: check.id, method, amount: round2(a), tip: round2(tp), reservation_id: method === "room" ? guestId : null, waiter_id: waiterId() })
+      .insert({ check_id: check.id, method, amount: round2(a), tip: round2(tp), reservation_id: method === "room" || method === "board" ? guestId : null, waiter_id: waiterId() })
       .select(PAYMENT_FIELDS)
       .single();
     setBusy(false);
@@ -123,7 +124,7 @@ export function Bill({
 
   // The guest hands over cash for the amount and the tip together.
   const change = method === "cash" && given.trim() ? round2(parseAmount(given) - parseAmount(amount || "0") - (tip.trim() ? parseAmount(tip) || 0 : 0)) : null;
-  const guestName = (g: (typeof guests)[number]) => `${villas.unitName(g.unit_id)} · ${g.guest_name}`;
+  const guestName = (g: (typeof guests)[number]) => `${villas.unitName(g.unit_id)} · ${g.guest_name}${g.board !== "room_only" ? ` · ${t(lang, `board_${g.board}` as Key)}` : ""}`;
 
   return (
     <section className="pad bill">
@@ -250,17 +251,17 @@ export function Bill({
             <>
               <div className="pay-methods">
                 {payMethods.map((m) => (
-                  <button key={m} className={method === m ? "on" : ""} onClick={() => setMethod(m)} disabled={m === "room" && !guests.length}>
+                  <button key={m} className={method === m ? "on" : ""} onClick={() => setMethod(m)} disabled={(m === "room" && !guests.length) || (m === "board" && !guests.some((g) => g.board !== "room_only"))}>
                     {t(lang, `pay_${m}` as Key)}
                   </button>
                 ))}
               </div>
-              {method === "room" && (
+              {(method === "room" || method === "board") && (
                 <label>
                   {t(lang, "inHouseGuest")}
                   <select value={guestId} onChange={(e) => setGuestId(e.target.value)}>
                     <option value="">—</option>
-                    {guests.map((g) => (
+                    {guests.filter((g) => method !== "board" || g.board !== "room_only").map((g) => (
                       <option key={g.reservation_id} value={g.reservation_id}>
                         {guestName(g)}
                       </option>
@@ -279,10 +280,12 @@ export function Bill({
                   {t(lang, "payAmount")}
                   <input inputMode="decimal" value={amount} onChange={(e) => setAmount(e.target.value)} />
                 </label>
-                <label>
-                  {t(lang, "tip")}
-                  <input inputMode="decimal" value={tip} onChange={(e) => setTip(e.target.value)} placeholder="0" />
-                </label>
+                {method !== "board" && (
+                  <label>
+                    {t(lang, "tip")}
+                    <input inputMode="decimal" value={tip} onChange={(e) => setTip(e.target.value)} placeholder="0" />
+                  </label>
+                )}
               </div>
               {method === "cash" && (
                 <label>

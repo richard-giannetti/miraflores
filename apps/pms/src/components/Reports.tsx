@@ -32,6 +32,9 @@ export function Reports({ lang, villas }: { lang: Lang; villas: Villas }) {
   const [stays, setStays] = useState<Stay[]>([]);
   const [money, setMoney] = useState<Transaction[]>([]);
   const [nations, setNations] = useState<{ nationality: string; reservation_id: string }[]>([]);
+  // The hotel's restaurant and bar takings for the year (only when the hotel is selected).
+  const [dining, setDining] = useState<number | null>(null);
+  const isHotel = villas.properties.find((p) => p.id === villa)?.kind === "hotel";
   const loc = locale[lang];
   const from = iso(year, 0);
   const to = iso(year + 1, 0);
@@ -61,6 +64,12 @@ export function Reports({ lang, villas }: { lang: Lang; villas: Villas }) {
       );
     })();
   }, [from, to]);
+
+  useEffect(() => {
+    setDining(null);
+    if (!isHotel) return;
+    supabase.rpc("restaurant_revenue", { p_property: villa, p_from: from, p_to: to }).then(({ data, error }) => !error && setDining(Number(data ?? 0)));
+  }, [isHotel, villa, from, to]);
 
   const units = villas.units.filter((u) => !villa || u.property_id === villa);
   const inVilla = (unitId: string) => units.some((u) => u.id === unitId);
@@ -136,6 +145,13 @@ export function Reports({ lang, villas }: { lang: Lang; villas: Villas }) {
     { icon: "invoices", label: "bookingRevenue", value: money0(r.total.revenue) },
     { icon: "money", label: "result", value: money0(r.total.income - r.total.expenses), neg: r.total.income < r.total.expenses },
     { icon: "calendar", label: "leadTime", value: r.lead == null ? "—" : `${r.lead} ${t(lang, r.lead === 1 ? "dayWorked" : "daysWorked")}` },
+    // Hotel only: restaurant and bar takings, and per occupied room-night (meals included in board plans left out).
+    ...(isHotel && dining !== null
+      ? [
+          { icon: "invoices" as IconName, label: "restaurantRevenue" as Key, value: money0(dining) },
+          { icon: "money" as IconName, label: "restaurantPerRoom" as Key, value: r.total.booked ? eur(dining / r.total.booked, loc) : "—" },
+        ]
+      : []),
   ];
 
   function exportCsv() {

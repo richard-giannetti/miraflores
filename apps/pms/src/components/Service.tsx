@@ -15,6 +15,8 @@ import { Bill } from "./Bill";
 import { Till } from "./Till";
 import { Bookings } from "./Bookings";
 import { Live } from "./Live";
+import { Breakfast } from "./Breakfast";
+import { Tips } from "./Tips";
 import { hhmm, nowMin, todayISO, toMin, useBookings, type Booking } from "../lib/bookings";
 import { Icon } from "./Icon";
 import { WaiterLock } from "./WaiterLock";
@@ -51,18 +53,22 @@ export function Restaurant({ lang, profile, villas, me, view }: { lang: Lang; pr
   const isManager = profile.role === "owner" || profile.role === "manager";
   // Kitchen staff only see the kitchen screen; floor staff and managers switch between the two.
   const kitchenOnly = !isManager && me?.department === "kitchen";
-  const kitchen = kitchenOnly || view === "kitchen";
+  const kitchen = (kitchenOnly && view !== "breakfast") || view === "kitchen";
   const till = !kitchenOnly && view === "till";
   const bookings = !kitchenOnly && view === "bookings";
   // The hotel manager (owner/manager login, or the management department) gives discounts and closes the till.
   const boss = isManager || me?.department === "management";
   const live = boss && view === "live";
+  const tipsView = boss && view === "tips";
+  // The breakfast list is for hotels only; the kitchen sees it too.
+  const atHotel = villas.properties.find((p) => p.id === outlet?.property_id)?.kind === "hotel";
+  const breakfast = atHotel && view === "breakfast";
   // Shared tablet: each waiter unlocks it with their PIN (the kitchen screen needs no one).
   const shared = useSharedTablet();
   const active = useActiveWaiter();
   const waiters = useWaiters();
   const [tabletDialog, setTabletDialog] = useState(false);
-  const locked = shared && !active && !kitchen;
+  const locked = shared && !active && !kitchen && !breakfast;
   useEffect(() => setSelf(me), [me]);
   useIdleLock(shared && !!active && !kitchen);
 
@@ -95,7 +101,7 @@ export function Restaurant({ lang, profile, villas, me, view }: { lang: Lang; pr
           )}
           {!kitchenOnly && (
             <div className="segmented">
-              <a className={`seg-link${kitchen || till || bookings || live ? "" : " on"}`} href="#restaurant">
+              <a className={`seg-link${kitchen || till || bookings || live || tipsView || breakfast ? "" : " on"}`} href="#restaurant">
                 {t(lang, "floor")}
               </a>
               <a className={`seg-link${bookings ? " on" : ""}`} href="#restaurant/bookings">
@@ -107,11 +113,31 @@ export function Restaurant({ lang, profile, villas, me, view }: { lang: Lang; pr
               <a className={`seg-link${till ? " on" : ""}`} href="#restaurant/till">
                 {t(lang, "till")}
               </a>
+              {atHotel && (
+                <a className={`seg-link${breakfast ? " on" : ""}`} href="#restaurant/breakfast">
+                  {t(lang, "breakfastTab")}
+                </a>
+              )}
               {boss && (
                 <a className={`seg-link${live ? " on" : ""}`} href="#restaurant/live">
                   {t(lang, "liveView")}
                 </a>
               )}
+              {boss && (
+                <a className={`seg-link${tipsView ? " on" : ""}`} href="#restaurant/tips">
+                  {t(lang, "tipsTab")}
+                </a>
+              )}
+            </div>
+          )}
+          {kitchenOnly && atHotel && (
+            <div className="segmented">
+              <a className={`seg-link${kitchen ? " on" : ""}`} href="#restaurant/kitchen">
+                {t(lang, "kitchenScreen")}
+              </a>
+              <a className={`seg-link${breakfast ? " on" : ""}`} href="#restaurant/breakfast">
+                {t(lang, "breakfastTab")}
+              </a>
             </div>
           )}
           {!kitchenOnly && shared && active && (
@@ -131,6 +157,10 @@ export function Restaurant({ lang, profile, villas, me, view }: { lang: Lang; pr
         <WaiterLock lang={lang} waiters={waiters.list} />
       ) : kitchen ? (
         <Kitchen key={outlet.id} lang={lang} villas={villas} r={r} outlet={outlet} />
+      ) : breakfast ? (
+        <Breakfast key={outlet.id} lang={lang} villas={villas} outlet={outlet} />
+      ) : tipsView ? (
+        <Tips key={outlet.id} lang={lang} outlets={r.outlets} outlet={outlet} />
       ) : live ? (
         <Live key={outlet.id} lang={lang} villas={villas} r={r} outlet={outlet} />
       ) : bookings ? (
@@ -582,6 +612,7 @@ function OrderPad({
           {stay && (
             <p className="small stay-line">
               <Icon name="bed" /> {villas.unitName(stay.unit_id)} · {stay.guest_name}
+              {stay.board !== "room_only" && <span className="pill">{t(lang, `board_${stay.board}` as Key)}</span>}
               {stay.allergies.length > 0 && <strong className="danger-text"> · {stay.allergies.map((a) => t(lang, `allergen_${a}` as Key)).join(", ")}</strong>}
               {stay.diet_note && <span className="muted"> · {stay.diet_note}</span>}
             </p>

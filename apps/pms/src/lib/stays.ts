@@ -14,6 +14,7 @@ export interface InHouse {
   check_out: string;
   allergies: string[];
   diet_note: string;
+  board: "room_only" | "breakfast" | "half" | "full";
 }
 
 export function useInHouse(propertyId: string | null | undefined) {

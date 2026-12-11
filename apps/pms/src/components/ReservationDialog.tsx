@@ -6,7 +6,7 @@ import { newInvoice } from "./Invoices";
 import { CheckinPanel } from "./CheckinPanel";
 import { MessagesPanel } from "./Messages";
 import { roomChargeLines, StayCharges } from "./StayCharges";
-import { paymentMethods, sources, statuses, type Guest, type PaymentMethod, type Property, type ReservationKind, type ReservationSource, type ReservationStatus, type Unit } from "../lib/types";
+import { boards, paymentMethods, sources, statuses, type Board, type Guest, type PaymentMethod, type Property, type ReservationKind, type ReservationSource, type ReservationStatus, type Unit } from "../lib/types";
 
 // What the form edits: a reservation plus its guest's main details.
 export interface Draft {
@@ -22,6 +22,7 @@ export interface Draft {
   children?: number;
   total_amount?: number | null;
   payment_method?: PaymentMethod | null;
+  board?: Board;
   title?: string;
   notes?: string;
   first_name?: string;
@@ -52,6 +53,7 @@ export function ReservationDialog({ lang, draft, units, properties, canEdit, onC
     children: draft.children ?? 0,
     total_amount: draft.total_amount ?? null,
     payment_method: draft.payment_method ?? null,
+    board: draft.board ?? "room_only",
     title: draft.title ?? "",
     notes: draft.notes ?? "",
     first_name: draft.first_name ?? "",
@@ -80,6 +82,8 @@ export function ReservationDialog({ lang, draft, units, properties, canEdit, onC
   const set = <K extends keyof typeof f>(k: K, v: (typeof f)[K]) => setF((x) => ({ ...x, [k]: v }));
   const nights = daysBetween(f.check_in, f.check_out);
   const isBlock = f.kind === "block";
+  // Board plans only exist at the hotel.
+  const atHotel = properties.find((p) => p.id === units.find((u) => u.id === f.unit_id)?.property_id)?.kind === "hotel";
 
   async function submit(e: FormEvent) {
     e.preventDefault();
@@ -111,6 +115,7 @@ export function ReservationDialog({ lang, draft, units, properties, canEdit, onC
       children: isBlock ? 0 : f.children,
       total_amount: isBlock ? null : f.total_amount,
       payment_method: isBlock ? null : f.payment_method,
+      board: isBlock || !atHotel ? "room_only" : f.board,
       title: f.title.trim(),
       notes: f.notes,
     } as const;
@@ -296,6 +301,18 @@ export function ReservationDialog({ lang, draft, units, properties, canEdit, onC
                 </select>
                 <small className="muted">{t(lang, "paidByHint")}</small>
               </label>
+              {atHotel && (
+                <label>
+                  {t(lang, "boardPlan")}
+                  <select value={f.board} onChange={(e) => set("board", e.target.value as Board)}>
+                    {boards.map((b) => (
+                      <option key={b} value={b}>
+                        {t(lang, `board_${b}`)}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+              )}
             </>
           )}
 

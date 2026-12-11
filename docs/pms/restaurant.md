@@ -258,8 +258,18 @@ family doesn't see it.
 - **Live view** (R12, managers): sales today, covers, average per cover, open tables, kitchen times and the tables
   waiting longest, bookings still to come, sales by waiter and method, sold-out dishes.
 
+- **Tables linked to stays** (#62, Phase B): hotel guests give allergies at online check-in (cleared 30 days after
+  departure); a table can be linked to an in-house guest, whose allergies join it; charge to room needs the guest's
+  signature (kept 90 days); room charges show on the reservation and go on the stay's invoice, split by VAT rate.
+- **Board plans, breakfast and tips** (Phase B): a hotel stay can be room only, B&B, half or full board (room only
+  until the hotel decides its rates); "Included in the stay" pays meals a board plan covers; breakfast list for today
+  and tomorrow (party size, board, allergies, departures), also on Today; tip sharing by clocked hours or equal shares;
+  restaurant revenue and revenue per occupied room in the hotel's yearly report.
+
 Still to do in Phase A: ticket printers (if the hotel chooses printers over screens). Waiting on the owner: booking
 confirmation emails to guests, and the certified invoice and VeriFactu provider for restaurant tickets.
+Not built from R7: extras sold with the stay (private chef, picnic) for the kitchen, because the PMS has no stay
+extras yet; they come with the extras feature. Tip sharing by points per role waits for restaurant roles (R11).
 
 ## Build vs buy — honest note
 

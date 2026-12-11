@@ -1090,3 +1090,9 @@ fieldset.plain { border: 0; padding: 0; margin: 0; min-width: 0; display: grid; 
 .guest-pick .item { width: 100%; text-align: left; }
 .guest-pick .item.on { box-shadow: inset 0 0 0 1.5px var(--accent); }
 .sign-box .signature canvas { height: 140px; }
+
+/* Breakfast list and tip sharing: text columns read left to right. */
+table.text-table :is(th, td) { text-align: left; white-space: normal; }
+table.text-table :is(th, td).num { text-align: right; white-space: nowrap; }
+table.text-table tr.muted td { color: var(--label-tertiary); }
+@media print { table.text-table tr.no-print-row { display: none; } }
