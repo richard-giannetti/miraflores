@@ -5,6 +5,7 @@ import { t, type Lang } from "../lib/i18n";
 import { newInvoice } from "./Invoices";
 import { CheckinPanel } from "./CheckinPanel";
 import { MessagesPanel } from "./Messages";
+import { roomChargeLines, StayCharges } from "./StayCharges";
 import { paymentMethods, sources, statuses, type Guest, type PaymentMethod, type Property, type ReservationKind, type ReservationSource, type ReservationStatus, type Unit } from "../lib/types";
 
 // What the form edits: a reservation plus its guest's main details.
@@ -143,6 +144,7 @@ export function ReservationDialog({ lang, draft, units, properties, canEdit, onC
       description: `${t("es", "stayLine")} ${unit?.name ?? ""}, ${fmt(f.check_in)} – ${fmt(f.check_out)} (${nights} ${t("es", "nights")})`,
       gross: f.total_amount,
       operationDate: f.check_out,
+      extra: await roomChargeLines(draft.id),
     });
     ref.current?.close();
   }
@@ -308,6 +310,7 @@ export function ReservationDialog({ lang, draft, units, properties, canEdit, onC
               checkIn={f.check_in}
             />
           )}
+          {canEdit && draft.id && !isBlock && <StayCharges lang={lang} reservationId={draft.id} />}
           {canEdit && draft.id && !isBlock && <MessagesPanel lang={lang} reservationId={draft.id} villa={units.find((u) => u.id === f.unit_id)?.name ?? ""} />}
 
           <label>

@@ -22,11 +22,40 @@ interface Info {
   adults: number;
   children: number;
   guest_first_name: string;
+  // Hotel stays ask for allergies, for the restaurant.
+  hotel?: boolean;
+  allergies?: string[];
+  diet_note?: string;
   rules: { title: Multi; body: Multi }[];
   guide: { kind: string; title: Multi; body: Multi }[] | null;
 }
 
+// The 14 allergens EU law requires restaurants to declare (Regulation 1169/2011).
+const ALLERGENS: Record<string, Record<GLang, string>> = {
+  gluten: { en: "Gluten", es: "Gluten", fr: "Gluten" },
+  crustaceans: { en: "Crustaceans", es: "Crustáceos", fr: "Crustacés" },
+  eggs: { en: "Eggs", es: "Huevo", fr: "Œufs" },
+  fish: { en: "Fish", es: "Pescado", fr: "Poisson" },
+  peanuts: { en: "Peanuts", es: "Cacahuetes", fr: "Arachides" },
+  soy: { en: "Soy", es: "Soja", fr: "Soja" },
+  milk: { en: "Milk", es: "Leche", fr: "Lait" },
+  nuts: { en: "Tree nuts", es: "Frutos de cáscara", fr: "Fruits à coque" },
+  celery: { en: "Celery", es: "Apio", fr: "Céleri" },
+  mustard: { en: "Mustard", es: "Mostaza", fr: "Moutarde" },
+  sesame: { en: "Sesame", es: "Sésamo", fr: "Sésame" },
+  sulphites: { en: "Sulphites", es: "Sulfitos", fr: "Sulfites" },
+  lupin: { en: "Lupin", es: "Altramuces", fr: "Lupin" },
+  molluscs: { en: "Molluscs", es: "Moluscos", fr: "Mollusques" },
+};
+
 const S = {
+  dietTitle: { en: "Allergies and diet", es: "Alergias y dieta", fr: "Allergies et régime" },
+  dietIntro: {
+    en: "Optional. Tell us about any food allergy in your group and our restaurant will know when you sit down. We delete this 30 days after you leave.",
+    es: "Opcional. Indícanos si alguien del grupo tiene alergias y nuestro restaurante lo sabrá al sentaros a la mesa. Lo borramos 30 días después de vuestra salida.",
+    fr: "Facultatif. Indiquez-nous les allergies alimentaires de votre groupe et notre restaurant le saura à votre arrivée à table. Nous l'effaçons 30 jours après votre départ.",
+  },
+  dietNote: { en: "Other needs (vegetarian, vegan, coeliac, baby food…)", es: "Otras necesidades (vegetariano, vegano, celíaco, comida infantil…)", fr: "Autres besoins (végétarien, végan, cœliaque, repas bébé…)" },
   title: { en: "Online check-in", es: "Check-in online", fr: "Enregistrement en ligne" },
   hello: { en: "Welcome", es: "Bienvenidos", fr: "Bienvenue" },
   intro: {
@@ -215,6 +244,8 @@ function Form({ info, token, lang, tr, onDone }: { info: Info; token: string; la
   const [inv, setInv] = useState({ name: "", tax: "", address: "" });
   const [accepted, setAccepted] = useState(false);
   const [signature, setSignature] = useState<string | null>(null);
+  const [allergies, setAllergies] = useState<string[]>(info.allergies ?? []);
+  const [dietNote, setDietNote] = useState(info.diet_note ?? "");
   const [showErrors, setShowErrors] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -280,9 +311,11 @@ function Form({ info, token, lang, tr, onDone }: { info: Info; token: string; la
         invoice_address: needInvoice ? inv.address : "",
       },
     });
+    if (!error && info.hotel && (allergies.length || dietNote.trim()))
+      await supabase.rpc("checkin_set_diet", { p_token: token, p_allergies: allergies, p_note: dietNote.trim() });
     setBusy(false);
     if (error) return setError(tr("failed"));
-    onDone(data as Info);
+    onDone({ ...(data as Info), allergies, diet_note: dietNote.trim() });
     window.scrollTo({ top: 0 });
   }
 
@@ -462,6 +495,29 @@ function Form({ info, token, lang, tr, onDone }: { info: Info; token: string; la
           </>
         )}
       </section>
+
+      {info.hotel && (
+        <section className="guest-card">
+          <h2>{tr("dietTitle")}</h2>
+          <p className="muted">{tr("dietIntro")}</p>
+          <div className="allergen-grid">
+            {Object.keys(ALLERGENS).map((a) => (
+              <label key={a} className="check">
+                <input
+                  type="checkbox"
+                  checked={allergies.includes(a)}
+                  onChange={() => setAllergies((l) => (l.includes(a) ? l.filter((x) => x !== a) : [...l, a]))}
+                />
+                {ALLERGENS[a][lang]}
+              </label>
+            ))}
+          </div>
+          <label>
+            {tr("dietNote")}
+            <input value={dietNote} maxLength={300} onChange={(e) => setDietNote(e.target.value)} />
+          </label>
+        </section>
+      )}
 
       <section className="guest-card">
         <h2>{tr("rules")}</h2>

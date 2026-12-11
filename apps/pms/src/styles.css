@@ -1082,3 +1082,11 @@ fieldset.plain { border: 0; padding: 0; margin: 0; min-width: 0; display: grid; 
 .pill.late { --tone: var(--system-red); }
 .pill.st-ready { --tone: var(--system-green); }
 @media (max-width: 900px) { .live-grid { grid-template-columns: 1fr; } .live-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* Restaurant: tables linked to hotel stays. */
+.stay-line { display: flex; align-items: center; gap: var(--space-4); flex-wrap: wrap; margin: 0; }
+.danger-text { color: var(--danger-text); }
+.guest-pick { max-height: 50vh; overflow: auto; margin-top: var(--space-8); }
+.guest-pick .item { width: 100%; text-align: left; }
+.guest-pick .item.on { box-shadow: inset 0 0 0 1.5px var(--accent); }
+.sign-box .signature canvas { height: 140px; }

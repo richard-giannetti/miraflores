@@ -23,6 +23,8 @@ export interface Check {
   discount: number;
   discount_reason: string | null;
   waiter_id?: string | null;
+  // The hotel stay this table belongs to (an in-house guest), if any.
+  reservation_id?: string | null;
 }
 
 export interface CheckItem {
@@ -51,7 +53,7 @@ export interface CheckItem {
   pending?: boolean;
 }
 
-export const CHECK_FIELDS = "id, outlet_id, table_id, name, covers, allergies, status, opened_by, opened_at, note, discount, discount_reason, waiter_id";
+export const CHECK_FIELDS = "id, outlet_id, table_id, name, covers, allergies, status, opened_by, opened_at, note, discount, discount_reason, waiter_id, reservation_id";
 export const ITEM_FIELDS =
   "id, check_id, outlet_id, station_id, menu_item_id, name, unit_price, vat_rate, qty, seat, course, note, alert, status, created_by, created_at, sent_at, ready_at, void_reason, waiter_id, void_waiter_id";
 

@@ -118,7 +118,7 @@ export function Invoices({ lang, openId }: Props) {
 }
 
 // A new blank draft, or one filled from a reservation (see ReservationDialog).
-export async function newInvoice(from?: { reservationId: string; customer: string; email: string; description: string; gross: number | null; operationDate: string }) {
+export async function newInvoice(from?: { reservationId: string; customer: string; email: string; description: string; gross: number | null; operationDate: string; extra?: Omit<InvoiceLine, "sort">[] }) {
   const co = await supabase.from("company_settings").select("default_vat_rate").single();
   const vatRate = Number(co.data?.default_vat_rate ?? 10);
   const { data, error } = await supabase
@@ -133,14 +133,18 @@ export async function newInvoice(from?: { reservationId: string; customer: strin
     .single();
   if (error || !data) return;
   if (from) {
-    await supabase.from("invoice_lines").insert({
-      invoice_id: data.id,
-      description: from.description,
-      quantity: 1,
-      unit_price: from.gross ? withoutVat(from.gross, vatRate) : 0,
-      vat_rate: vatRate,
-      sort: 0,
-    });
+    await supabase.from("invoice_lines").insert([
+      {
+        invoice_id: data.id,
+        description: from.description,
+        quantity: 1,
+        unit_price: from.gross ? withoutVat(from.gross, vatRate) : 0,
+        vat_rate: vatRate,
+        sort: 0,
+      },
+      // Restaurant and bar bills the guest charged to the room.
+      ...(from.extra ?? []).map((l, i) => ({ invoice_id: data.id, ...l, sort: i + 1 })),
+    ]);
   }
   go(data.id);
 }

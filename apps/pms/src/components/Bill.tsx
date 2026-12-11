@@ -8,12 +8,8 @@ import type { Check, CheckItem } from "../lib/service";
 import { billTotal, bySeat, parseAmount, PAYMENT_FIELDS, payMethods, round2, vatBreakdown, type PayMethod, type Payment } from "../lib/till";
 import { Icon } from "./Icon";
 import { waiterId } from "../lib/waiter";
-
-interface Guest {
-  id: string;
-  unit_id: string;
-  guest: { first_name: string; last_name: string } | null;
-}
+import { useInHouse } from "../lib/stays";
+import { SignaturePad } from "./SignaturePad";
 
 // The bill (R5): what's owed with VAT by rate, discounts by the manager, split helpers, and payments by method
 // until it's covered. Payments need a connection: they go straight to the till.
@@ -47,8 +43,11 @@ export function Bill({
   const [amount, setAmount] = useState("");
   const [tip, setTip] = useState("");
   const [given, setGiven] = useState("");
-  const [guestId, setGuestId] = useState("");
-  const [guests, setGuests] = useState<Guest[]>([]);
+  // Charge to room: the table's own guest first; the guest signs on the tablet.
+  const [guestId, setGuestId] = useState(check.reservation_id ?? "");
+  const guests = useInHouse(outlet.property_id).list;
+  const [signature, setSignature] = useState<string | null>(null);
+  const [padKey, setPadKey] = useState(0);
   const [split, setSplit] = useState<"none" | "equal" | "seat">("none");
   const [ways, setWays] = useState(Math.max(2, check.covers));
   const [error, setError] = useState<string | null>(null);
@@ -81,16 +80,7 @@ export function Bill({
       .eq("check_id", check.id)
       .order("created_at")
       .then(({ data }) => data && setPayments(data as Payment[]));
-    // In-house guests of this hotel, for charging to the room.
-    const units = villas.units.filter((u) => u.property_id === outlet.property_id).map((u) => u.id);
-    if (units.length)
-      supabase
-        .from("reservations")
-        .select("id, unit_id, guest:guests(first_name, last_name)")
-        .eq("status", "checked_in")
-        .in("unit_id", units)
-        .then(({ data }) => data && setGuests(data as unknown as Guest[]));
-  }, [check.id, outlet.property_id, villas.units]);
+  }, [check.id]);
 
   useEffect(() => {
     setAmount(due ? String(due).replace(".", loc.startsWith("en") ? "." : ",") : "");
@@ -103,6 +93,7 @@ export function Bill({
     if (!(a > 0)) return setError(t(lang, "amountRequired"));
     if (!(tp >= 0)) return setError(t(lang, "amountRequired"));
     if (method === "room" && !guestId) return setError(t(lang, "pickGuest"));
+    if (method === "room" && !signature) return setError(t(lang, "guestMustSign"));
     setBusy(true);
     const { data, error } = await supabase
       .from("dining_payments")
@@ -111,6 +102,12 @@ export function Bill({
       .single();
     setBusy(false);
     if (error) return setError(error.message.includes("open the till") ? t(lang, "tillClosedFirst") : `${t(lang, "saveFailed")} ${error.message}`);
+    if (method === "room" && signature) {
+      const s = await supabase.from("room_charge_signatures").insert({ payment_id: (data as Payment).id, signature });
+      if (s.error) setError(`${t(lang, "signatureNotSaved")} ${s.error.message}`);
+      setSignature(null);
+      setPadKey((k) => k + 1);
+    }
     setPayments((l) => [...l, data as Payment]);
     setTip("");
     setGiven("");
@@ -126,7 +123,7 @@ export function Bill({
 
   // The guest hands over cash for the amount and the tip together.
   const change = method === "cash" && given.trim() ? round2(parseAmount(given) - parseAmount(amount || "0") - (tip.trim() ? parseAmount(tip) || 0 : 0)) : null;
-  const guestName = (g: Guest) => `${villas.unitName(g.unit_id)} · ${g.guest ? `${g.guest.first_name} ${g.guest.last_name}` : ""}`;
+  const guestName = (g: (typeof guests)[number]) => `${villas.unitName(g.unit_id)} · ${g.guest_name}`;
 
   return (
     <section className="pad bill">
@@ -264,12 +261,18 @@ export function Bill({
                   <select value={guestId} onChange={(e) => setGuestId(e.target.value)}>
                     <option value="">—</option>
                     {guests.map((g) => (
-                      <option key={g.id} value={g.id}>
+                      <option key={g.reservation_id} value={g.reservation_id}>
                         {guestName(g)}
                       </option>
                     ))}
                   </select>
                 </label>
+              )}
+              {method === "room" && (
+                <div className="sign-box">
+                  <span className="field-label">{t(lang, "guestSignsHere")}</span>
+                  <SignaturePad key={padKey} onChange={setSignature} clearLabel={t(lang, "clearSignature")} />
+                </div>
               )}
               <div className="two">
                 <label>
