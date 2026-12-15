@@ -11,7 +11,7 @@ Status: `todo` → `writing` → `published (PR link)` · `skipped (reason)`
 | # | Publish | EN target keyword | ES target keyword | Category | Links to | Evidence / angle | Status |
 |---|---|---|---|---|---|---|---|
 | 1 | Jan 2027 | costa tropical weather by month | tiempo en la costa tropical por meses | guides | both villas | Autocomplete has weather for 9 separate months. Winter-sun searchers. Honest sea temperatures and rain days. | published ([#47](https://github.com/richard-giannetti/miraflores/pull/47)) |
-| 2 | Jan 2027 | ski and beach same day sierra nevada | esquiar en sierra nevada y playa el mismo día | day-trips | Los Olivos | "sierra nevada ski and beach", "can you ski in sierra nevada". Timing plan, 1 h 30 from the villas. | todo |
+| 2 | Jan 2027 | ski and beach same day sierra nevada | esquiar en sierra nevada y playa el mismo día | day-trips | Los Olivos | "sierra nevada ski and beach", "can you ski in sierra nevada". Timing plan, 1 h 30 from the villas. | published ([#65](https://github.com/richard-giannetti/miraflores/pull/65)) |
 | 3 | Feb 2027 | alpujarra villages | pueblos de la alpujarra que ver | day-trips | Los Olivos | "alpujarra villages / map / white villages". Pampaneira, Bubión, Capileira; 1 h from the villas. | todo |
 | 4 | Feb 2027 | things to do in motril | qué hacer en motril y alrededores (con niños) | towns | Los Olivos | Many autocomplete variants in both languages; families in Spanish. | todo |
 | 5 | Mar 2027 | large group villa andalucia with private pool | casa grande para grupos en granada con piscina | stays | Los Olivos | "large group villa spain", "casa para 15 personas con piscina". Closest to a booking; publish before Semana Santa and summer planning. | todo |
@@ -37,6 +37,8 @@ Status: `todo` → `writing` → `published (PR link)` · `skipped (reason)`
 - Golf at Los Moriscos
 - Costa Tropical in winter: what to do on a rainy day (from the weather post)
 - Costa Tropical in September/October: sea temperature and swimming
+- Sierra Nevada in winter beyond skiing: snowshoeing, Hoya de la Mora, sledging (check official facts first)
+- Granada to Sierra Nevada and the coast by bus, no car (check timetables)
 
 ## Refresh queue
 

@@ -2,6 +2,7 @@
 title: "Costa Tropical Weather by Month: Temperatures and Sea"
 description: "Month-by-month Costa Tropical weather at Motril: daytime highs, night lows, rain days and sea temperature, so you can pick the right month for your trip."
 pubDate: "2026-12-09"
+updatedDate: "2026-12-15"
 categories: ["guides"]
 cover: "./cover.jpg"
 faq:
@@ -48,7 +49,7 @@ December is the wettest month on average (71 mm), so do not expect uninterrupted
 
 Some winter guests end up wondering what it would be like to stay longer. If that is you, ExpatAndalucia's guide to [living in Almuñécar](https://expatandalucia.com/en/living-in-almunecar/), the next town along the coast, covers the practical side.
 
-The Sierra Nevada rises behind the coast, and its ski station is about 1 h 30 from both villas.
+The Sierra Nevada rises behind the coast, and its ski station is about 1 h 30 from both villas. We wrote up how a [ski-and-beach day](/blog/ski-and-beach-same-day-sierra-nevada/) works in practice.
 
 ## Spring: March to May
 

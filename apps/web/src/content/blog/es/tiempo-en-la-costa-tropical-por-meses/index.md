@@ -2,6 +2,7 @@
 title: "Tiempo en la Costa Tropical por meses: temperatura y mar"
 description: "Qué tiempo hace en la Costa Tropical cada mes: máximas, mínimas, días de lluvia y temperatura del mar en Motril, para elegir cuándo viajar a Granada."
 pubDate: "2026-12-09"
+updatedDate: "2026-12-15"
 categories: ["guides"]
 cover: "../../costa-tropical-weather-by-month/cover.jpg"
 translationOf: "costa-tropical-weather-by-month"
@@ -47,7 +48,7 @@ Con 17 °C de máxima se puede comer fuera en manga corta cuando sale el sol y c
 
 Diciembre es de media el mes más lluvioso (71 mm), de modo que no esperes sol todos los días. El mar, a unos 15 °C, es solo para valientes. Nuestro consejo: ven a pasear, a hacer excursiones y a comer largo, no a bañarte.
 
-Detrás de la costa se levanta Sierra Nevada, y su estación de esquí queda a 1 h 30 de las dos villas.
+Detrás de la costa se levanta Sierra Nevada, y su estación de esquí queda a 1 h 30 de las dos villas. Te contamos cómo sería un día de [esquí y playa](/es/blog/esquiar-sierra-nevada-y-playa-mismo-dia/).
 
 ## Primavera: de marzo a mayo
 
