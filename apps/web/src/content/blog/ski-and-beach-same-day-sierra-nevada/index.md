@@ -30,7 +30,7 @@ Some local guides describe the station as 45 minutes from the Costa Tropical. Ro
 
 ## When does it work?
 
-The 2026/27 ski season was planned to run from late November to 18 April 2027, according to [Esquiades](https://www.esquiades.com/en/skiresort/opening-closing-dates-sierra-nevada/14/). Opening dates and the slopes that are open depend on snow, so check the [Sierra Nevada resort website](https://sierranevada.es/en/) before you set out. The resort lists about 112 km of slopes.
+The 2026/27 ski season was planned to run from late November to 18 April 2027, according to [Esquiades](https://www.esquiades.com/en/skiresort/opening-closing-dates-sierra-nevada/14/). Sources differ on the exact opening day, and the slopes that are open depend on snow, so check the [Sierra Nevada resort website](https://sierranevada.es/en/) before you set out. The resort lists about 112 km of slopes.
 
 The plan works best on a weekday, when the road and car parks are quieter, and on a clear forecast. It works worst on a snowy weekend (see "What can go wrong").
 
@@ -41,13 +41,13 @@ This is a plan we would give a friend, not a record of someone's day. Adjust it 
 | Time | What |
 |---|---|
 | About 7:00 | Leave the villa, with ski clothes and swimwear in the car |
-| About 8:30 | Arrive at the station, park, rent or collect gear, buy your pass |
-| 9:00–13:00 | Ski |
+| About 8:30 | Arrive at the station, park, rent or collect gear, pick up your pass (check whether you can buy it online first) |
+| 9:30–13:00 | Ski |
 | About 13:30 | Change, hand back gear, set off for the coast |
 | About 15:00 | On the beach near the villas, or a late lunch by the sea |
 | Early evening | Back at the villa for the jacuzzi |
 
-Two things to know. First, hire shops and ticket queues take time, so a ski morning is closer to three hours than four. Second, some higher lifts close in the afternoon: the Laguna section, for example, was reported to close at 16:20, so you would not want to be skiing late anyway. Check the day's lift times on the resort site.
+Two things to know. First, hire shops and ticket queues take time, so a ski morning is closer to three hours than four. Second, lifts close in the afternoon: the Laguna section, for example, was reported to close at 16:20. Check the day's lift times on the resort site.
 
 The best end to this day is the one that needs no driving: if you are staying at [Villa La Playa](/villa-la-playa-calahonda/), the beach is in front of the villa and the rooftop jacuzzi is waiting.
 
@@ -61,17 +61,17 @@ What works well in winter is a walk on the sand, a paddle, and a long late lunch
 
 ## Practicalities
 
-- **Getting there:** by car, from the coast via Granada and the A-395, the road that leads to the resort. A car is by far the easiest way.
+- **Getting there:** by car, via Granada. The last stretch is the A-395, the access road to the resort. A car is by far the easiest way.
 - **Parking:** the station has almost 4,000 parking spaces, 2,600 of them covered, and the price is between 10 and 20 euros a day depending on the season, according to [Andalucía's tourism site](https://www.andalucia.org/blog/post/pasa-un-dia-inolvidable-en-sierra-nevada-actividades-consejos-practicos-y-como-llegar/).
 - **Lift pass:** prices change with the date and are not fixed. Look at the official price list before you go; we do not quote a price because the figures online disagree.
-- **Equipment:** there are rental shops in the village, so you do not need to bring your own.
+- **Equipment:** the resort has rental shops, so you do not need to bring your own.
 - **Chains:** carry snow chains in winter. If you hire a car, ask the rental company whether chains are provided.
 
 ## What can go wrong
 
 **Traffic on the access road.** In January 2026, heavy snow, a lot of visitors and cars without chains left the A-395 jammed for hours, with some people stuck for between two and six hours, [El Debate reported](https://www.eldebate.com/espana/andalucia/20260127/caos-apodero-sierra-nevada-colapso-carretera-acceso-urbanizacion-quedo-bloqueada_378567.html). That was a snowy Sunday, but it shows why a sunny weekday is the better choice.
 
-**The road can be closed when the car parks are full.** Staff of the resort company Cetursa were authorised in 2026 to close the A-395 at kilometre 23 once the car parks are full, [according to Nevasport](https://www.nevasport.com/noticias/art/70368/Trafico-autoriza-a-que-sea-Cetursa-quien-corte-los-accesos-a-Sierra-Nevada/). Arrive early.
+**The road can be closed when the car parks are full.** In February 2026, staff of the resort company Cetursa were authorised to close the A-395 at kilometre 23 once the car parks are full, [according to Nevasport](https://www.nevasport.com/noticias/art/70368/Trafico-autoriza-a-que-sea-Cetursa-quien-corte-los-accesos-a-Sierra-Nevada/). Arrive early.
 
 **Wind and weather.** Lifts and runs can close because of wind or poor visibility, and a day's snow cover is not guaranteed. The resort's website shows what is open that morning. The DGT traffic line is 011.
 
