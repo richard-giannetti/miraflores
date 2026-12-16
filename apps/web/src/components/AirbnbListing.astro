@@ -1,0 +1,55 @@
+---
+// A quiet "this villa is on Airbnb" card linking to the real listing. Static on purpose: Airbnb's embed
+// widget loads their script and an iframe, which slows the page and sends guests off to book there.
+import { airbnbRating } from "../data/reviews";
+import type { Villa } from "../data/villas";
+import { dateLocale, pick, type Lang } from "../i18n";
+
+interface Props { villa: Villa; lang: Lang }
+const { villa, lang } = Astro.props;
+const { id, bedrooms, beds, baths } = villa.listing;
+const rated = villa.slug === airbnbRating.villa;
+const n = (v: number, digits = 0) => v.toLocaleString(dateLocale[lang], { minimumFractionDigits: digits, maximumFractionDigits: digits });
+const c = pick({
+  on: { en: "on Airbnb", es: "en Airbnb" },
+  favourite: { en: "Guest favourite", es: "Favorito entre huéspedes" },
+  bedrooms: { en: "bedrooms", es: "dormitorios" },
+  beds: { en: "beds", es: "camas" },
+  baths: { en: "baths", es: "baños" },
+  view: { en: "View listing", es: "Ver anuncio" },
+  newTab: { en: "opens in a new tab", es: "se abre en una pestaña nueva" },
+  stars: { en: "out of 5 stars", es: "de 5 estrellas" },
+}, lang);
+const details = `${n(bedrooms)} ${c.bedrooms} · ${n(beds)} ${c.beds} · ${n(baths)} ${c.baths}`;
+---
+<a class="listing" href={`https://www.airbnb.com/rooms/${id}`} target="_blank" rel="noopener">
+  <span class="text">
+    <strong>{villa.name} {c.on}</strong>
+    {rated && (
+      <span class="meta">
+        <span class="score"><span aria-hidden="true">★</span> {n(airbnbRating.overall, 2)}<span class="sr-only"> {c.stars}</span></span>
+        {airbnbRating.guestFavourite && <span>{c.favourite}</span>}
+      </span>
+    )}
+    <span class="meta">{details}</span>
+  </span>
+  <span class="view">{c.view}<span aria-hidden="true"> ↗</span><span class="sr-only"> ({c.newTab})</span></span>
+</a>
+
+<style>
+  .listing {
+    display: flex; align-items: center; gap: 12px 20px; flex-wrap: wrap; justify-content: space-between;
+    margin-top: 28px; padding: 14px 18px;
+    background: #fff; border: 1px solid var(--line); border-radius: var(--radius);
+    color: var(--ink); text-decoration: none; transition: border-color .2s;
+  }
+  .listing:hover { border-color: var(--olive); color: var(--ink); }
+  .text { display: grid; gap: 2px; }
+  strong { font-weight: 600; }
+  .meta { display: flex; flex-wrap: wrap; color: var(--muted); font-size: .9rem; }
+  .meta > span + span::before { content: "·"; margin: 0 .45em; }
+  .score { color: var(--ink); font-weight: 600; }
+  .score [aria-hidden] { color: #c99a2e; }
+  .view { color: var(--olive); font-weight: 600; font-size: .95rem; white-space: nowrap; }
+  .listing:hover .view { color: var(--olive-dark); }
+</style>
