@@ -57,10 +57,6 @@ const c = pick({
   </Hero>
   <VillaNav villa={villa} lang={lang} />
 
-  <section class="availability-band">
-    <div class="container"><AvailabilitySearch villa={villa} lang={lang} id="availability" /></div>
-  </section>
-
   <section class="section">
     <div class="container split">
       <div>
@@ -69,7 +65,7 @@ const c = pick({
         {villa.intro.map((p) => <p>{p}</p>)}
         <ul class="ticks facts">
           <li>{villa.facts.suites} {c.enSuite}</li>
-          <li>{villa.facts.guests}</li>
+          <li>{villa.facts.guests}{villa.facts.more && <> · <a href={paths.contact[lang]}>{villa.facts.more}</a></>}</li>
         </ul>
         <AirbnbListing villa={villa} lang={lang} />
       </div>
@@ -86,6 +82,10 @@ const c = pick({
         </article>
       ))}
     </div>
+  </section>
+
+  <section class="section availability-band">
+    <div class="container"><AvailabilitySearch villa={villa} lang={lang} id="availability" /></div>
   </section>
 
   <section class="section">
@@ -137,7 +137,7 @@ const c = pick({
 </Base>
 
 <style>
-  .availability-band { padding: clamp(28px, 5vw, 48px) 0 0; }
+  .availability-band { padding-bottom: 0; }
   .facts { margin-top: 20px; font-weight: 600; }
   .amen { margin-top: 28px; }
   .sister { color: inherit; text-decoration: none; }

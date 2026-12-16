@@ -84,4 +84,4 @@ Si vas a pasar una semana, no lo metas todo en un día. Esquía un día y vuelve
 
 ## Dónde alojarte
 
-Las dos villas están a unas 1 h 30 de la estación. [Villa Los Olivos](/es/villa-los-olivos/) tiene siete suites con baño para hasta 15 personas, piscina infinita, jacuzzi en la azotea y vistas a Sierra Nevada. [Villa La Playa](/es/villa-la-playa-calahonda/) tiene cuatro suites con baño para hasta 8 personas, jacuzzi en la azotea y la playa en la puerta. Si estás planeando una escapada de invierno con un día de esquí, [escríbenos](/es/contacto/) y te contamos con sinceridad cómo suele ser esa semana.
+Las dos villas están a unas 1 h 30 de la estación. [Villa Los Olivos](/es/villa-los-olivos/) tiene siete suites con baño para hasta 14 personas (más bajo petición), piscina infinita, jacuzzi en la azotea y vistas a Sierra Nevada. [Villa La Playa](/es/villa-la-playa-calahonda/) tiene cuatro suites con baño para hasta 8 personas, jacuzzi en la azotea y la playa en la puerta. Si estás planeando una escapada de invierno con un día de esquí, [escríbenos](/es/contacto/) y te contamos con sinceridad cómo suele ser esa semana.
