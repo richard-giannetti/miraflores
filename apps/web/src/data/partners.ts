@@ -15,6 +15,9 @@ type Category = "sea" | "outdoors" | "culture" | "food" | "events" | "getting-ar
 interface Partner { name: string; url: string | L; town: string; category: Category; note: L }
 
 export const partners: Partner[] = [
+  { name: "Bodegas Calvente", url: "https://bodegascalvente.com/conozca-nuestra-bodega/", town: "Jete", category: "food",
+    note: { en: "Family winery near Almuñécar with vineyard visits and tastings (website in Spanish).",
+            es: "Bodega familiar junto a Almuñécar, con visitas a los viñedos y catas." } },
   { name: "Cueva Flamenca La Comino", url: { en: "https://cuevaflamencalacomino.com/en/", es: "https://cuevaflamencalacomino.com/es/" },
     town: "Albaicín, Granada", category: "culture",
     note: { en: "Flamenco shows in a cave in the Albaicín, below the Alhambra.",
