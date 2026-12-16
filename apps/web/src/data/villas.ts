@@ -21,7 +21,8 @@ interface VillaData {
   cover: PhotoData;
   intro: L[];
   highlights: { title: L; text: L; image: PhotoData }[];
-  facts: { suites: number; guests: L };
+  // more: shown on the villa page as a link to the contact page (bigger groups on request).
+  facts: { suites: number; guests: L; more?: L };
   keyAmenities: L[];
   amenitiesIntro: L;
   rooms: { intro: L; types: { name: L; note?: L; features: L[] }[]; image: PhotoData };
@@ -65,8 +66,8 @@ const villaData: VillaData[] = [
       es: "Villa Los Olivos — Villa de lujo con piscina infinita, Motril",
     },
     seoDescription: {
-      en: "Family-run luxury villa above Motril: 7 en-suite rooms for up to 15 guests, infinity pool, rooftop jacuzzi and views of the Mediterranean and Sierra Nevada.",
-      es: "Villa familiar de lujo sobre Motril: 7 suites para hasta 15 personas, piscina infinita, jacuzzi en la azotea y vistas al Mediterráneo y Sierra Nevada.",
+      en: "Family-run luxury villa above Motril: 7 en-suite rooms for up to 14 guests (more on request), infinity pool, rooftop jacuzzi and views of the Mediterranean and Sierra Nevada.",
+      es: "Villa familiar de lujo sobre Motril: 7 suites para hasta 14 personas (más bajo petición), piscina infinita, jacuzzi en la azotea y vistas al Mediterráneo y Sierra Nevada.",
     },
     summary: {
       en: "Perched in the hills overlooking Motril, Villa Los Olivos offers breathtaking panoramic views of the Mediterranean Sea and the Sierra Nevada mountains.",
@@ -114,7 +115,7 @@ const villaData: VillaData[] = [
         image: { src: a("los-olivos/cover"), alt: { en: "Sun loungers beside the pool", es: "Tumbonas junto a la piscina" } },
       },
     ],
-    facts: { suites: 7, guests: { en: "Up to 15 guests (more on request)", es: "Hasta 15 personas (más bajo petición)" } },
+    facts: { suites: 7, guests: { en: "Up to 14 guests", es: "Hasta 14 personas" }, more: { en: "More of you? Contact us", es: "¿Sois más? Contáctanos" } },
     keyAmenities: [
       { en: "Infinity pool", es: "Piscina infinita" },
       { en: "Rooftop jacuzzi", es: "Jacuzzi en la azotea" },

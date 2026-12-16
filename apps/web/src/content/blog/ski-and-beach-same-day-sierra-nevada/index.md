@@ -83,4 +83,4 @@ If you are staying a week, do not squeeze it into one day. Ski on one day and dr
 
 ## Where to stay
 
-Both villas are about 1 h 30 from the ski station. [Villa Los Olivos](/villa-los-olivos/) has seven en-suite suites for up to 15 guests, an infinity pool and a rooftop jacuzzi, and views of the Sierra Nevada. [Villa La Playa](/villa-la-playa-calahonda/) has four en-suite suites for up to eight guests, a rooftop jacuzzi and the beach at the door. If you are planning a winter trip with a ski day in it, [contact us](/contact/) and we will tell you honestly what the week looks like.
+Both villas are about 1 h 30 from the ski station. [Villa Los Olivos](/villa-los-olivos/) has seven en-suite suites for up to 14 guests (more on request), an infinity pool and a rooftop jacuzzi, and views of the Sierra Nevada. [Villa La Playa](/villa-la-playa-calahonda/) has four en-suite suites for up to eight guests, a rooftop jacuzzi and the beach at the door. If you are planning a winter trip with a ski day in it, [contact us](/contact/) and we will tell you honestly what the week looks like.
