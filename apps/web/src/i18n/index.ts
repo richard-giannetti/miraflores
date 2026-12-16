@@ -83,6 +83,7 @@ export const ui = {
   },
   menu: { en: "Menu", es: "Menú" },
   bookAirbnb: { en: "Book on Airbnb", es: "Reservar en Airbnb" },
+  checkAvailability: { en: "Check availability", es: "Ver disponibilidad" },
   googleMaps: { en: "See on Google Maps", es: "Ver en Google Maps" },
   contactUs: { en: "Contact us", es: "Contáctanos" },
   bookDirect: {
@@ -129,7 +130,7 @@ export const ui = {
   bookCta: {
     eyebrow: { en: "Book your stay", es: "Reserva tu estancia" },
     title: { en: "Book your stay at", es: "Reserva tu estancia en" },
-    lead: { en: "Book directly on Airbnb, or write to us and we'll help you plan your getaway.", es: "Reserva directamente en Airbnb o escríbenos y te ayudamos a planificar tu escapada." },
+    lead: { en: "Pick your dates below to see the price on Airbnb, or write to us and we'll help you plan your getaway.", es: "Elige tus fechas para ver el precio en Airbnb, o escríbenos y te ayudamos a planificar tu escapada." },
   },
   reviews: {
     villaTitle: { en: "What guests say about", es: "Lo que dicen los huéspedes de" },
