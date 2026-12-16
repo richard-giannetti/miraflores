@@ -30,7 +30,8 @@ interface VillaData {
   gallery: { title: L; photos: PhotoData[] }[];
   booking: { airbnb: string };
   // The Airbnb listing, shown as a small "on Airbnb" card (static: no Airbnb script or iframe).
-  listing: { id: string; bedrooms: number; beds: number; baths: number };
+  // maxGuests: adults + children the listing takes on Airbnb (infants not counted).
+  listing: { id: string; bedrooms: number; beds: number; baths: number; maxGuests: number };
   // Google Business Profile / Maps pin
   maps: { url: string; lat: number; lng: number };
   sister: string;
@@ -175,7 +176,7 @@ const villaData: VillaData[] = [
       )) },
     ],
     booking: { airbnb: "https://airbnb.com/h/losolivosmiraflores" },
-    listing: { id: "1055722230941405473", bedrooms: 7, beds: 9, baths: 7 },
+    listing: { id: "1055722230941405473", bedrooms: 7, beds: 9, baths: 7, maxGuests: 14 },
     maps: { url: "https://maps.app.goo.gl/HEyGXC3AZNQHCZF3A", lat: 36.7691341, lng: -3.5293926 },
     sister: "villa-la-playa-calahonda",
   },
@@ -290,7 +291,7 @@ const villaData: VillaData[] = [
       ] },
     ],
     booking: { airbnb: "https://airbnb.com/h/laplayamiraflores" },
-    listing: { id: "1183218735099881004", bedrooms: 4, beds: 4, baths: 4 },
+    listing: { id: "1183218735099881004", bedrooms: 4, beds: 4, baths: 4, maxGuests: 8 },
     maps: { url: "https://maps.app.goo.gl/68yCqmyhEyhgYCW26", lat: 36.6989339, lng: -3.4165364 },
     sister: "villa-los-olivos",
   },

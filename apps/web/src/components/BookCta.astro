@@ -2,9 +2,12 @@
 import type { Villa } from "../data/villas";
 import { t, paths, type Lang } from "../i18n";
 import BookDirect from "./BookDirect.astro";
+import AvailabilitySearch from "./AvailabilitySearch.astro";
 
-interface Props { villa: Villa; lang: Lang }
-const { villa, lang } = Astro.props;
+// search: show the availability form here. The overview page already has it near the top, so there this
+// section only links back up to it.
+interface Props { villa: Villa; lang: Lang; search?: boolean }
+const { villa, lang, search = true } = Astro.props;
 const ui = t(lang);
 ---
 <section class="section cta">
@@ -12,8 +15,9 @@ const ui = t(lang);
     <span class="eyebrow">{ui.bookCta.eyebrow}</span>
     <h2>{ui.bookCta.title} {villa.name}</h2>
     <p class="lead">{ui.bookCta.lead}</p>
+    {search && <div class="search"><AvailabilitySearch villa={villa} lang={lang} id="availability" /></div>}
     <div class="actions">
-      <a class="btn" href={villa.booking.airbnb} target="_blank" rel="noopener">{ui.bookAirbnb}</a>
+      {!search && <a class="btn" href="#availability">{ui.checkAvailability}</a>}
       <a class="btn ghost" href={paths.contact[lang]}>{ui.contactUs}</a>
     </div>
     <BookDirect villa={villa} lang={lang} />
@@ -22,4 +26,5 @@ const ui = t(lang);
 
 <style>
   .cta { background: var(--sand); }
+  .search { margin-top: 32px; }
 </style>

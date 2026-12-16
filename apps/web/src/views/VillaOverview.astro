@@ -6,6 +6,7 @@ import VillaNav from "../components/VillaNav.astro";
 import BookCta from "../components/BookCta.astro";
 import Reviews from "../components/Reviews.astro";
 import AirbnbListing from "../components/AirbnbListing.astro";
+import AvailabilitySearch from "../components/AvailabilitySearch.astro";
 import { getVilla } from "../data/villas";
 import { getAirports, site } from "../data/site";
 import { villaSchema } from "../data/schema";
@@ -51,10 +52,14 @@ const c = pick({
 >
   <Hero image={villa.hero} eyebrow={`${villa.locality} · Costa Tropical`} title={villa.name} subtitle={villa.tagline}>
     <div class="actions">
-      <a class="btn light" href={villa.booking.airbnb} target="_blank" rel="noopener">{ui.bookAirbnb}</a>
+      <a class="btn light" href="#availability">{ui.checkAvailability}</a>
     </div>
   </Hero>
   <VillaNav villa={villa} lang={lang} />
+
+  <section class="availability-band">
+    <div class="container"><AvailabilitySearch villa={villa} lang={lang} id="availability" /></div>
+  </section>
 
   <section class="section">
     <div class="container split">
@@ -128,10 +133,11 @@ const c = pick({
     </div>
   </section>
 
-  <BookCta villa={villa} lang={lang} />
+  <BookCta villa={villa} lang={lang} search={false} />
 </Base>
 
 <style>
+  .availability-band { padding: clamp(28px, 5vw, 48px) 0 0; }
   .facts { margin-top: 20px; font-weight: 600; }
   .amen { margin-top: 28px; }
   .sister { color: inherit; text-decoration: none; }
