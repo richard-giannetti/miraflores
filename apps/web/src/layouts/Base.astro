@@ -80,5 +80,13 @@ const schema = [
       <slot />
     </main>
     <Footer lang={lang} />
+    {/* Cloudflare Web Analytics: no cookies, loads after the page. Cloudflare's own
+        auto-injection doesn't reach pages served by Workers, so the beacon is added here. */}
+    <script
+      is:inline
+      defer
+      src="https://static.cloudflareinsights.com/beacon.min.js"
+      data-cf-beacon='{"token": "5df7b3dc7d504e4f81679602bf89f4d1"}'
+    ></script>
   </body>
 </html>
