@@ -26,7 +26,7 @@
 
 ## Villa La Playa (beachfront, Calahonda)
 - Page: /villa-la-playa-calahonda/ (Spanish: /es/villa-la-playa-calahonda/). Airbnb: airbnb.com/h/laplayamiraflores.
-- Where: beachfront in Calahonda, Granada (Costa Tropical, Motril municipality) — the beach is right in front of the house. Not the "Calahonda" in Mijas on the Costa del Sol. Plaza Neptuno is about a 5-minute walk; shops and tapas bars nearby.
+- Where: beachfront in Calahonda, Granada (Costa Tropical, Motril municipality) — the beach is right in front of the house. Not the "Calahonda" in Mijas on the Costa del Sol. Plaza Neptuno, the village square, is about a 5-minute walk.
 - Size: 4 suites, each with a king-size bed, en-suite bathroom, air conditioning and Wi-Fi. Up to 8 guests.
 - Outdoors: rooftop terrace with jacuzzi and panoramic sea views, covered terrace lounge, patio with seating and barbecue, bar and terrace. No swimming pool (the sea is in front; Villa Los Olivos has the pool).
 - Inside: living room, dining area, fully equipped kitchen, washing machine, TV, central air conditioning.
@@ -51,7 +51,8 @@
 
 ## The area
 - Costa Tropical: La Herradura, Almuñécar, Salobreña, Motril, Calahonda, Castell de Ferro. Subtropical microclimate: mild winters, hot dry summers; mangoes, avocados and custard apples grow here. Beaches are mostly shingle or coarse sand with clear water and coves, good for snorkelling and diving.
-- Weather at Motril (averages): January about 17 °C by day / 9 °C at night; August about 30 °C / 22 °C. Sea: about 15 °C in winter, 23 °C in July, 25 °C in August, 23 °C in September. Rain on about 39 days a year, mostly October–April; June–August almost dry. Best swimming: July–September. Mild sightseeing weather: April–June and October.
+- Shopping: Motril (10–15 min by car) has supermarkets, restaurants, a weekly market and tapas bars. For shops closer to each villa, the family can advise.
+- Weather at Motril, monthly averages (day high / night low / days with rain / sea): Jan 17/9 °C, 5 rain days, sea 15 °C · Feb 17/10, 5, 15 · Mar 19/11, 5, 15 · Apr 20/13, 4, 16 · May 23/16, 2, 18 · Jun 27/19, 1, 20 · Jul 29/22, 0, 23 · Aug 30/22, 0, 25 · Sep 27/20, 2, 23 · Oct 24/16, 5, 21 · Nov 20/13, 5, 18 · Dec 18/10, 5, 16. About 39 rainy days a year, mostly October to April (October to December are among the wettest months); June to August are almost dry. Best swimming: July to September. Mild sightseeing weather: April to June.
 - Things to do: beaches and hidden coves (La Rijana is a favourite); private boat trips; Granada with the Alhambra and Albaicín (book Alhambra tickets well ahead); Nerja (caves, Balcony of Europe, Burriana beach) and the white village of Frigiliana; the Alpujarra villages (Pampaneira, Capileira); canyoning at La Junta de los Ríos (Otívar); skiing in the Sierra Nevada (in season you can ski in the morning and be on the beach in the afternoon with an early start); water sports (windsurf, kitesurf, sailing, diving, snorkelling, paddleboard); tennis and padel clubs in Motril; Los Moriscos golf club (18 holes, about 10 min from Los Olivos).
 - Food: tapas in Granada (free tapa with a drink is a tradition), espetos (sardines grilled on the beach), local restaurant La Roka near Los Olivos, weekly market and tapas bars in Motril.
 - Local businesses the family recommends: Bodegas Calvente (family winery in Jete, tastings), Cueva Flamenca La Comino (flamenco in a cave in Granada's Albaicín), Scubasur (PADI diving, La Herradura), AWA Watersports (surf, paddleboard, kayak, snorkel on Playa Granada, Motril).
