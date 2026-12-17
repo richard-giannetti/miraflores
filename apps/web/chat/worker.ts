@@ -20,14 +20,18 @@ type Ctx = { waitUntil(p: Promise<unknown>): void };
 type Msg = { role: "user" | "assistant"; content: string };
 
 // ---- Limits (the free Workers AI allowance is 10,000 neurons a day; stay well under it) ----
-// GLM-4.7-flash with thinking off: follows the rules well, fast, and cheap (about 20 neurons an answer).
-const MODEL = "@cf/zai-org/glm-4.7-flash";
-const NEURONS_PER_M_IN = 5500; // Cloudflare's price list for MODEL, used if the answer has no usage.neurons
-const NEURONS_PER_M_OUT = 36400;
-const DAILY_NEURONS = 6000; // site-wide budget a day (roughly 300 answers); then the chat offers email only
+// Two tiers, both tested on our questions (Dec 2026): gpt-oss-120b is the most accurate (doesn't invent amenities,
+// hands off cleanly, ~90 neurons an answer). Once it has used its share of the day, GLM-4.7-flash (thinking off,
+// ~20 neurons an answer, slightly more prone to guessing) takes over until the daily budget is spent.
+// Prices in neurons per million tokens are only used when an answer doesn't report usage.neurons.
+const MODELS = [
+  { id: "@cf/openai/gpt-oss-120b", until: 6000, extra: { reasoning_effort: "low" }, inM: 31818, outM: 68182 },
+  { id: "@cf/zai-org/glm-4.7-flash", until: 8500, extra: { chat_template_kwargs: { enable_thinking: false } }, inM: 5500, outM: 36400 },
+];
+const DAILY_NEURONS = MODELS.at(-1)!.until; // free allowance is 10,000 a day; then the chat offers email only
 const MAX_USER_MESSAGES = 12; // per conversation
 const MAX_CHARS = 500; // per visitor message
-const MAX_TOKENS = 400; // per answer
+const MAX_TOKENS = 500; // per answer (gpt-oss counts its short reasoning in this)
 const DAILY_HANDOFFS = 40; // emails to the family a day (Resend's free plan allows 100)
 
 const TO = "info@miraflorescostatropical.com";
@@ -82,13 +86,14 @@ async function chat(req: Request, env: Env, ctx: Ctx) {
   const used = Number(await env.CHAT_KV.get(key)) || 0;
   if (used >= DAILY_NEURONS) return json({ reply: busy[lang], handoff: true, limited: true });
 
+  const model = MODELS.find((m) => used < m.until)!;
   let out: any;
   try {
-    out = await env.AI.run(MODEL, {
+    out = await env.AI.run(model.id, {
       messages: [{ role: "system", content: system(lang, page) }, ...messages.slice(-8)],
       max_tokens: MAX_TOKENS,
       temperature: 0.2,
-      chat_template_kwargs: { enable_thinking: false },
+      ...model.extra,
     });
   } catch (e) {
     console.error("ai error", String(e));
@@ -96,12 +101,14 @@ async function chat(req: Request, env: Env, ctx: Ctx) {
   }
 
   const usage = out?.usage ?? {};
-  const cost = Math.ceil(usage.neurons ?? ((usage.prompt_tokens ?? 3000) * NEURONS_PER_M_IN + (usage.completion_tokens ?? MAX_TOKENS) * NEURONS_PER_M_OUT) / 1e6);
+  const cost = Math.ceil(usage.neurons ?? ((usage.prompt_tokens ?? 3000) * model.inM + (usage.completion_tokens ?? MAX_TOKENS) * model.outM) / 1e6);
   ctx.waitUntil(env.CHAT_KV.put(key, String(used + cost), { expirationTtl: 3 * 86400 }).catch(() => {}));
 
   let text: string = out?.response ?? out?.choices?.[0]?.message?.content ?? "";
   text = text.replace(/<think>[\s\S]*?<\/think>/g, "").replace(/<\/?think>/g, "").trim();
   const handoff = text.includes(HANDOFF);
+  // Small models sometimes open a handoff with the off-topic sentence; it reads oddly, so drop it.
+  if (handoff) text = text.replace(/^[^.!?]*only help with the villas[^.!?]*[.!?]\s*/i, "").replace(/^[^.!?]*solo puedo ayudar[^.!?]*[.!?]\s*/i, "");
   text = text.replaceAll(HANDOFF, "").replace(/\*\*/g, "").replace(/^#+\s*/gm, "").trim().slice(0, 1200);
   if (!text) return json({ reply: busy[lang], handoff: true });
   return json({ reply: text, handoff });
