@@ -1,0 +1,95 @@
+---
+// Website chat (Intercom-style). Nothing shows at first: after ~75 s of time on the site (counted across pages in
+// sessionStorage) a small round launcher fades in, with a one-time greeting bubble. Only then is the chat's code
+// (src/chat/panel.ts) downloaded. The AI answers come from /api/chat (apps/web/chat/worker.ts); questions it
+// can't answer go to the family by email through /api/handoff. Add #chat to any URL to open it straight away.
+import { getImage } from "astro:assets";
+import { getVillas, emblem } from "../data/villas";
+import { site } from "../data/site";
+import { pick, villaPath, paths, type Lang } from "../i18n";
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const avatar = (await getImage({ src: emblem, width: 96, height: 96, format: "webp" })).src;
+const villas = getVillas(lang).map((v) => ({
+  slug: v.slug, name: v.name, path: villaPath(lang, v.slug), guests: v.listing.maxGuests, place: v.locality,
+}));
+const ui = pick({
+  open: { en: "Chat with us", es: "Habla con nosotros" },
+  close: { en: "Close chat", es: "Cerrar chat" },
+  dismiss: { en: "Dismiss", es: "Cerrar" },
+  bubble: { en: "Questions about the villas? Ask us here.", es: "¿Dudas sobre las villas? Pregúntanos aquí." },
+  title: { en: "Miraflores", es: "Miraflores" },
+  subtitle: { en: "AI assistant · the family replies by email", es: "Asistente IA · la familia responde por email" },
+  bookTitle: { en: "Book on Airbnb", es: "Reserva en Airbnb" },
+  bookHere: { en: "Check dates and prices", es: "Consulta fechas y precios" },
+  bookPick: { en: "Check dates and prices:", es: "Consulta fechas y precios:" },
+  guests: { en: "guests", es: "pers." },
+  hello: {
+    en: "Hello! I'm the Miraflores assistant. Ask me anything about Villa Los Olivos, Villa La Playa or the Costa Tropical. If I don't know, I'll pass your question to Pilar and Jean-Pierre.",
+    es: "¡Hola! Soy el asistente de Miraflores. Pregúntame lo que quieras sobre Villa Los Olivos, Villa La Playa o la Costa Tropical. Si no lo sé, paso tu pregunta a Pilar y Jean-Pierre.",
+  },
+  chips: {
+    en: ["Which villa suits our group?", "How far is the beach?", "Is there a pool?", "How do we get there?"],
+    es: ["¿Qué villa nos conviene?", "¿A qué distancia está la playa?", "¿Hay piscina?", "¿Cómo se llega?"],
+  },
+  placeholder: { en: "Ask a question…", es: "Escribe tu pregunta…" },
+  label: { en: "Your question", es: "Tu pregunta" },
+  send: { en: "Send", es: "Enviar" },
+  typing: { en: "Typing…", es: "Escribiendo…" },
+  foot: { en: "AI answers can be wrong.", es: "La IA puede equivocarse." },
+  askFamily: { en: "Ask the family", es: "Pregunta a la familia" },
+  handoffBtn: { en: "Send my question to the family", es: "Enviar mi pregunta a la familia" },
+  formTitle: { en: "Pilar and Jean-Pierre will reply by email, usually within a day.", es: "Pilar y Jean-Pierre te responderán por email, normalmente en un día." },
+  name: { en: "Name", es: "Nombre" },
+  email: { en: "Email", es: "Email" },
+  dates: { en: "Dates (optional)", es: "Fechas (opcional)" },
+  datesHint: { en: "e.g. 3–10 August, 6 adults", es: "p. ej. 3–10 de agosto, 6 adultos" },
+  question: { en: "Your question", es: "Tu pregunta" },
+  privacy: { en: "We only use your details to reply. The chat so far is included.", es: "Solo usamos tus datos para responderte. Se incluye la conversación." },
+  submit: { en: "Send to the family", es: "Enviar a la familia" },
+  sending: { en: "Sending…", es: "Enviando…" },
+  sent: { en: "Sent! Pilar and Jean-Pierre will reply to {email}.", es: "¡Enviado! Pilar y Jean-Pierre responderán a {email}." },
+  failed: { en: "Sorry, that didn't send. Please email us instead:", es: "Lo sentimos, no se ha enviado. Escríbenos por email:" },
+  emailUs: { en: "Open email", es: "Abrir email" },
+  error: { en: "Sorry, I can't answer right now.", es: "Lo siento, ahora no puedo responder." },
+  slowDown: { en: "That's a lot of questions at once. Please wait a minute.", es: "Son muchas preguntas seguidas. Espera un minuto, por favor." },
+  limit: { en: "This chat has reached its limit. For anything else, send your question to the family.", es: "Este chat ha llegado a su límite. Para lo demás, envía tu pregunta a la familia." },
+  restart: { en: "New chat", es: "Nuevo chat" },
+}, lang);
+const data = { lang, avatar, villas, ui, email: site.email, contact: paths.contact[lang] };
+---
+<div id="mf-chat" data-chat={JSON.stringify(data)} hidden></div>
+
+<script>
+  // Small boot script on every page: counts visible time, then loads the chat. Kept tiny for page speed.
+  const DELAY_S = 75;
+  const STEP_S = 5;
+  const root = document.getElementById("mf-chat");
+  const store = (() => { try { return window.sessionStorage; } catch { return null; } })();
+  const get = (k: string) => store?.getItem(k) ?? null;
+  const set = (k: string, v: string) => { try { store?.setItem(k, v); } catch { /* private mode */ } };
+
+  let loaded = false;
+  const load = async (open = false) => {
+    if (!root || loaded) return;
+    loaded = true;
+    set("mfc-shown", "1");
+    const { mount } = await import("../chat/panel");
+    mount(root, { open });
+  };
+
+  if (root) {
+    if (location.hash === "#chat") load(true);
+    else if (get("mfc-shown")) load();
+    else {
+      const timer = setInterval(() => {
+        if (document.visibilityState !== "visible") return;
+        const t = (Number(get("mfc-t")) || 0) + STEP_S;
+        set("mfc-t", String(t));
+        if (t >= DELAY_S) { clearInterval(timer); load(); }
+      }, STEP_S * 1000);
+    }
+    addEventListener("hashchange", () => { if (location.hash === "#chat") { if (loaded) document.dispatchEvent(new Event("mfc:open")); else load(true); } });
+  }
+</script>

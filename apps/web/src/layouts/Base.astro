@@ -4,6 +4,7 @@ import { getImage } from "astro:assets";
 import type { ImageMetadata } from "astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
+import ChatWidget from "../components/ChatWidget.astro";
 import { site } from "../data/site";
 import { getVillas } from "../data/villas";
 import { htmlLang, ogLocale, langs, t, paths, type Lang } from "../i18n";
@@ -80,6 +81,7 @@ const schema = [
       <slot />
     </main>
     <Footer lang={lang} />
+    <ChatWidget lang={lang} />
     {/* Cloudflare Web Analytics: no cookies, loads after the page. Cloudflare's own
         auto-injection doesn't reach pages served by Workers, so the beacon is added here. */}
     <script
