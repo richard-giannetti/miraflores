@@ -1061,6 +1061,8 @@ const dict = {
   set_menu_sub: { es: "Categorías, platos y bebidas", fr: "Catégories, plats et boissons", en: "Categories, dishes and drinks" },
   set_team: { es: "Personal", fr: "Personnel", en: "Team" },
   set_team_sub: { es: "Personas, accesos, horarios", fr: "Personnes, accès, plannings", en: "People, logins, schedules" },
+  set_access: { es: "Accesos a la app", fr: "Accès à l'app", en: "App access" },
+  set_access_sub: { es: "Qué ve cada rol y departamento", fr: "Ce que voit chaque rôle et service", en: "What each role and department sees" },
   set_guide: { es: "Información para huéspedes", fr: "Infos voyageurs", en: "Guest information" },
   set_guide_sub: { es: "Wi-Fi, cómo llegar, normas", fr: "Wi-Fi, accès, règlement", en: "Wi-Fi, directions, house rules" },
   set_messages: { es: "Mensajes", fr: "Messages", en: "Messages" },

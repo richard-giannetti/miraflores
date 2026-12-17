@@ -1,4 +1,6 @@
 import { useEffect, useState } from "react";
+import { AccessOverview } from "./Access";
+import { useStaff } from "./Staff";
 import { supabase } from "../lib/supabase";
 import { t, type Lang } from "../lib/i18n";
 import type { Villas } from "../lib/villas";
@@ -26,7 +28,7 @@ interface Item {
 const textLangs = ["en", "es", "fr"] as const;
 const kinds: Kind[] = ["wifi", "directions", "info", "rules"];
 
-const sections = ["properties", "restaurant", "menu", "guide", "messages", "emails", "chat", "airbnb", "company", "team"] as const;
+const sections = ["properties", "restaurant", "menu", "guide", "messages", "emails", "chat", "airbnb", "company", "team", "access"] as const;
 type Section = (typeof sections)[number];
 const sectionIcon: Record<Section, IconName> = {
   properties: "bed",
@@ -39,13 +41,14 @@ const sectionIcon: Record<Section, IconName> = {
   airbnb: "repeat",
   company: "invoices",
   team: "team",
+  access: "lock",
 };
 // The sections under headings, in the order they're shown.
 const sectionGroups: { id: "properties" | "guests" | "connections" | "company"; sections: Section[] }[] = [
   { id: "properties", sections: ["properties", "restaurant", "menu"] },
   { id: "guests", sections: ["guide", "messages", "emails", "chat"] },
   { id: "connections", sections: ["airbnb"] },
-  { id: "company", sections: ["company", "team"] },
+  { id: "company", sections: ["company", "team", "access"] },
 ];
 
 // The admin's settings: one menu of sections (System Settings style). Desktop shows the list and the open
@@ -94,6 +97,7 @@ export function Settings({ lang, villas, profile, section }: { lang: Lang; villa
           {current === "chat" && <WebsiteChatSettings lang={lang} />}
           {current === "airbnb" && <AirbnbSync lang={lang} profile={profile} />}
           {current === "company" && <CompanySettings lang={lang} profile={profile} />}
+          {current === "access" && <AccessSettings lang={lang} profile={profile} />}
         </div>
       </div>
     </main>
@@ -206,6 +210,17 @@ function GuideItem({ lang, item, onChanged }: { lang: Lang; item: Item; onChange
           {t(lang, "save")}
         </button>
       </div>
+    </section>
+  );
+}
+
+// Who sees what, by role and department; owners switch department screens here (same table as Team → App access).
+function AccessSettings({ lang, profile }: { lang: Lang; profile: Profile }) {
+  const staff = useStaff();
+  return (
+    <section>
+      <h2 className="title">{t(lang, "set_access")}</h2>
+      <AccessOverview lang={lang} staff={staff} profile={profile} />
     </section>
   );
 }
