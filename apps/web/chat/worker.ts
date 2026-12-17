@@ -199,6 +199,8 @@ async function handoff(req: Request, env: Env, ctx: Ctx) {
   const email = clean(b.email, 254);
   const question = clean(b.question, 2000);
   const dates = clean(b.dates, 120).replace(/[\r\n]+/g, " ");
+  // Optional; the email stays required so the family can always reply by email.
+  const phone = clean(b.phone, 40).replace(/[^\d+()\-. ]/g, "").trim();
   const page = clean(b.page, 120);
   const lang = b.lang === "es" ? "es" : "en";
   const transcript = (Array.isArray(b.transcript) ? (b.transcript as Msg[]) : [])
@@ -220,6 +222,7 @@ async function handoff(req: Request, env: Env, ctx: Ctx) {
     "",
     `Name: ${name}`,
     `Email: ${email}`,
+    `Phone / WhatsApp: ${phone || "not given"}`,
     `Dates: ${dates || "not given"}`,
     `Page: ${page || "unknown"}`,
     "",
