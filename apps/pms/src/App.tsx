@@ -5,7 +5,7 @@ import { initialLang, langs, t, type Lang } from "./lib/i18n";
 import { load, save } from "./lib/cache";
 import type { Profile, StaffMember } from "./lib/types";
 import { STAFF_FIELDS } from "./lib/staff";
-import { canOpen, menuGroups, tabs, type Group, type Tab } from "./lib/access";
+import { canOpen, menuGroups, tabs, useDeptRules, type Group, type Tab } from "./lib/access";
 import { Login } from "./components/Login";
 import { Calendar } from "./components/Calendar";
 import { Today } from "./components/Today";
@@ -135,7 +135,9 @@ function Workspace({ lang, profile, me, langPicker }: { lang: Lang; profile: Pro
   const home: Tab = me && ["restaurant", "kitchen"].includes(me.department) && hasOutlets ? "restaurant" : "today";
   const asked = askedTab ?? home;
   // Owners and managers see everything; a staff login sees its department's screens (cleaning without a team record).
-  const allowed = (x: Tab) => canOpen({ role: profile.role, department: me?.department ?? null }, x, { hasOutlets, hasRecord: !!me });
+  // Which screens each department sees (Team → App access).
+  const { rules } = useDeptRules();
+  const allowed = (x: Tab) => canOpen({ role: profile.role, department: me?.department ?? null }, x, rules, { hasOutlets, hasRecord: !!me });
   const visible = tabs.filter((x) => allowed(x) && !hiddenTabs.includes(x));
   const tab: Tab = allowed(asked) ? asked : "today";
 

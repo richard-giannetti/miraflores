@@ -46,7 +46,9 @@ The back-office for both villas: [features](../../docs/pms/features.md),
   **App access** (Team → App access) shows every role and department against every screen (full, part, view
   only, none, with what "part" means), who is in each, and what only an owner can do; each person's card shows what
   their login will see as their role or department is changed. Both read `src/lib/access.ts`, the same rules the
-  menu uses.
+  menu uses. An owner changes a department's screens right in that table (framed cells: Calendar, Cleaning,
+  Maintenance), saved in `department_access`; Today, Restaurant, the manager screens and My time are fixed because
+  the database rules decide them. "Back to the original rights" restores the defaults.
 - **Maintenance** (everyone): report an issue with photos (private `issue-photos` bucket), assign it, follow it
   to resolved. Recurring jobs open their issue a few days ahead (nightly `spawn-recurring-issues` job) and
   schedule the next one when it's resolved. Urgent and assigned issues show on Today.

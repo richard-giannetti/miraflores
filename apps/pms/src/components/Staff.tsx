@@ -55,7 +55,7 @@ export function Staff({ lang, profile, villas, view }: { lang: Lang; profile: Pr
       {v === "team" && <Team lang={lang} profile={profile} staff={staff} />}
       {v === "schedule" && <Schedule lang={lang} villas={villas} staff={staff.list} />}
       {v === "hours" && <Hours lang={lang} villas={villas} staff={staff.list} />}
-      {v === "access" && <AccessOverview lang={lang} staff={staff} />}
+      {v === "access" && <AccessOverview lang={lang} staff={staff} profile={profile} />}
     </main>
   );
 }
