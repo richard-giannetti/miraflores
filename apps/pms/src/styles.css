@@ -1123,3 +1123,12 @@ table.text-table :is(th, td) { text-align: left; white-space: normal; }
 table.text-table :is(th, td).num { text-align: right; white-space: nowrap; }
 table.text-table tr.muted td { color: var(--label-tertiary); }
 @media print { table.text-table tr.no-print-row { display: none; } }
+
+/* Website chat (Settings) */
+.chat-toolbar { align-items: flex-end; margin: var(--space-8) 0 0; }
+.chat-toolbar .muted.small { margin: 2px 0 0; }
+.guide-edit.chat-off { background: var(--fill-secondary); }
+.guide-edit.chat-off :is(input:not([type="checkbox"]), textarea) { color: var(--label-secondary); }
+.row-btns-inline { display: inline-flex; gap: var(--space-4); }
+.row-btns-inline .small-btn { display: inline-grid; place-items: center; padding: 0 var(--space-6); }
+.form-end .ok-text, .form-end .error { align-self: center; margin: 0; }

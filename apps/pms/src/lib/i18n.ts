@@ -1258,6 +1258,60 @@ const dict = {
   nightsFree: { es: "libres", fr: "libres", en: "free" },
   nightsBlocked: { es: "bloqueadas", fr: "bloquées", en: "blocked" },
   freeNights: { es: "Libre · {n} noches", fr: "Libre · {n} nuits", en: "Free · {n} nights" },
+  // Settings → Website chat
+  set_chat: { es: "Chat de la web", fr: "Chat du site web", en: "Website chat" },
+  set_chat_sub: { es: "Lo que sabe el asistente", fr: "Ce que sait l'assistant", en: "What the assistant knows" },
+  chatSub: {
+    es: "El asistente de IA de la web responde solo con estas secciones. Los cambios llegan al chat en unos 10 minutos.",
+    fr: "L'assistant IA du site répond uniquement à partir de ces sections. Les changements arrivent dans le chat en 10 minutes environ.",
+    en: "The website's AI assistant answers only from these sections. Changes reach the live chat within about 10 minutes.",
+  },
+  chatRules: { es: "Reglas", fr: "Règles", en: "Rules" },
+  chatFixedRules: {
+    es: "Las reglas básicas son fijas y van siempre primero: hablar solo de las villas y la zona, no dar precios ni disponibilidad, no inventar nada y pasar a la familia lo que no sabe.",
+    fr: "Les règles de base sont fixes et passent toujours en premier : ne parler que des villas et de la région, jamais de prix ni de disponibilités, ne rien inventer et transmettre à la famille ce qu'il ne sait pas.",
+    en: "The basic rules are fixed and always come first: talk only about the villas and the area, never give prices or availability, never invent anything, and pass to the family what it doesn't know.",
+  },
+  chatExtraRules: { es: "Notas adicionales para el asistente (en inglés)", fr: "Notes supplémentaires pour l'assistant (en anglais)", en: "Extra notes for the assistant (in English)" },
+  chatExtraRulesExample: {
+    es: "Ej.: Villa La Playa is closed for works until 1 March; suggest Los Olivos.",
+    fr: "Ex. : Villa La Playa is closed for works until 1 March; suggest Los Olivos.",
+    en: "E.g. Villa La Playa is closed for works until 1 March; suggest Los Olivos.",
+  },
+  chatExtraRulesHint: {
+    es: "Se añaden después de las reglas fijas; no pueden cambiarlas.",
+    fr: "Ajoutées après les règles fixes ; elles ne peuvent pas les modifier.",
+    en: "Added after the fixed rules; they can't override them.",
+  },
+  chatLimits: { es: "Límites diarios", fr: "Limites quotidiennes", en: "Daily limits" },
+  chatDailyAi: { es: "Presupuesto de IA al día", fr: "Budget IA par jour", en: "AI budget a day" },
+  chatNeurons: { es: "neuronas", fr: "neurones", en: "neurons" },
+  chatDailyAiHint: {
+    es: "Gratis hasta 10.000 al día (máx. 9.000 aquí). Cada respuesta usa unas 20–90. Al llegar al límite, el chat solo ofrece escribir a la familia.",
+    fr: "Gratuit jusqu'à 10 000 par jour (max. 9 000 ici). Chaque réponse en utilise 20 à 90. À la limite, le chat propose seulement d'écrire à la famille.",
+    en: "Free up to 10,000 a day (max 9,000 here). Each answer uses about 20–90. At the limit the chat only offers to email the family.",
+  },
+  chatDailyEmails: { es: "Preguntas enviadas a la familia", fr: "Questions envoyées à la famille", en: "Questions emailed to the family" },
+  chatPerDay: { es: "al día", fr: "par jour", en: "a day" },
+  chatDailyEmailsHint: { es: "Máximo 80 (el plan gratuito de envío permite 100).", fr: "Maximum 80 (l'offre d'envoi gratuite en permet 100).", en: "At most 80 (the free sending plan allows 100)." },
+  chatKnowledge: { es: "Lo que sabe el asistente", fr: "Ce que sait l'assistant", en: "What the assistant knows" },
+  chatKnowledgeHint: {
+    es: "En inglés (responde también en español). Todo lo activado se envía con cada pregunta: ahora unos {n} tokens. Sé breve y no pongas precios.",
+    fr: "En anglais (il répond aussi en espagnol). Tout ce qui est activé est envoyé à chaque question : environ {n} tokens. Restez bref et sans prix.",
+    en: "In English (it answers Spanish questions too). Everything switched on is sent with each question: about {n} tokens now. Keep it short, no prices.",
+  },
+  chatEmpty: {
+    es: "No hay secciones: el chat usa la copia incluida en la web.",
+    fr: "Aucune section : le chat utilise la copie intégrée au site.",
+    en: "No sections: the chat uses the copy built into the website.",
+  },
+  chatSectionOn: { es: "Activada", fr: "Activée", en: "On" },
+  chatSectionOff: { es: "Desactivada (el chat no la ve)", fr: "Désactivée (le chat ne la voit pas)", en: "Off (the chat doesn't see it)" },
+  chatFacts: { es: "Datos (uno por línea, en inglés)", fr: "Faits (un par ligne, en anglais)", en: "Facts (one per line, in English)" },
+  chatFactsExample: { es: "- Pets: small dogs are welcome on request.", fr: "- Pets: small dogs are welcome on request.", en: "- Pets: small dogs are welcome on request." },
+  chatSavedLive: { es: "Guardado · en el chat en ~10 min", fr: "Enregistré · dans le chat sous ~10 min", en: "Saved · live in the chat within ~10 min" },
+  moveUp: { es: "Subir", fr: "Monter", en: "Move up" },
+  moveDown: { es: "Bajar", fr: "Descendre", en: "Move down" },
 } satisfies Record<string, Record<Lang, string>>;
 
 export type Key = keyof typeof dict;

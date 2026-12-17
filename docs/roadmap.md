@@ -21,10 +21,12 @@
 - [x] Switch DNS from WordPress hosting to Cloudflare — 2026-11-25 (see domain-switch.md)
 - [x] AI chat widget (v1, 2026-12): Workers AI answers from `apps/web/chat/knowledge.md`, hands off to
       info@ by email (Resend) when it doesn't know
-- [ ] AI chat stage 2 (owner's request, 2026-12-17): manage the chat from the PMS, for admins: knowledge
-      (sections the family edits), guardrails/rules, limits, and a list of handed-off questions. Any UI for the
-      chat lives in the PMS, not on the website. The Worker reads the knowledge from Supabase with caching
-      (one read per few minutes, not per message) to stay on the free plan; retrieval/embeddings when it grows.
+- [x] AI chat stage 2 (owner's request, 2026-12-17): owners and managers edit the chat's facts, extra notes and
+      daily limits in the PMS (Settings > Website chat; Supabase `chat_knowledge`, `chat_settings`). The Worker
+      reads them through `chat_config()` at most every 10 minutes per Cloudflare location, keeps a last good copy in
+      KV and falls back to `apps/web/chat/knowledge.md`. The fixed guardrails stay in code.
+- [ ] AI chat: list of handed-off questions in the PMS (needs the Worker to write them to Supabase with a
+      server-only key and a 12-month retention rule); retrieval/embeddings if the facts grow large.
 
 ## Step 2 — Property management system
 
