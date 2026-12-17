@@ -19,6 +19,12 @@
 - [ ] Request indexing of the main pages once Google sees the new site (after ~27 Nov)
 - [ ] Analytics (on hold)
 - [x] Switch DNS from WordPress hosting to Cloudflare — 2026-11-25 (see domain-switch.md)
+- [x] AI chat widget (v1, 2026-12): Workers AI answers from `apps/web/chat/knowledge.md`, hands off to
+      info@ by email (Resend) when it doesn't know
+- [ ] AI chat stage 2 (owner's request, 2026-12-17): manage the chat from the PMS, for admins: knowledge
+      (sections the family edits), guardrails/rules, limits, and a list of handed-off questions. Any UI for the
+      chat lives in the PMS, not on the website. The Worker reads the knowledge from Supabase with caching
+      (one read per few minutes, not per message) to stay on the free plan; retrieval/embeddings when it grows.
 
 ## Step 2 — Property management system
 

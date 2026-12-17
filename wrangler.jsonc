@@ -1,13 +1,30 @@
 // Cloudflare Workers config: serves the static website built in apps/web/dist.
 // Cloudflare builds it with `pnpm --filter @miraflores/web build`, then runs `npx wrangler deploy`.
+// apps/web/chat/worker.ts only runs for /api/* (the website chat); every other request is a static asset.
 {
   "name": "miraflores",
   "compatibility_date": "2026-11-01",
+  "main": "./apps/web/chat/worker.ts",
   "assets": {
     "directory": "./apps/web/dist",
+    "binding": "ASSETS",
     "html_handling": "auto-trailing-slash",
-    "not_found_handling": "404-page"
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*"]
   },
+  // The chat's knowledge file is bundled into the Worker as text.
+  "rules": [{ "type": "Text", "globs": ["**/*.md"], "fallthrough": true }],
+  // Workers AI (free: 10,000 neurons a day; the Worker caps itself well below that).
+  "ai": { "binding": "AI" },
+  // Daily counters for the chat (AI budget, emails sent). Keys expire after 3 days.
+  "kv_namespaces": [{ "binding": "CHAT_KV", "id": "8c2c8c2d89cc4fefa912544612b85dbd" }],
+  // Per-IP limits, per Cloudflare location: chat answers and emails to the family.
+  "ratelimits": [
+    { "name": "CHAT_LIMIT", "namespace_id": "4201", "simple": { "limit": 8, "period": 60 } },
+    { "name": "HANDOFF_LIMIT", "namespace_id": "4202", "simple": { "limit": 2, "period": 60 } }
+  ],
+  // Secret (set in Cloudflare, not here): RESEND_API_KEY, sending-only key for miraflorescostatropical.com.
+  "observability": { "enabled": true, "head_sampling_rate": 1 },
   // Lets Cloudflare build a preview for each branch/PR (`npx wrangler preview`).
   "previews": {}
 }
