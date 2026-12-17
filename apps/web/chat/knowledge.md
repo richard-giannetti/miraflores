@@ -1,8 +1,8 @@
 # Miraflores Costa Tropical — chat knowledge base
 
-<!-- The website chat assistant answers ONLY from this file. Keep it factual and short: every line is sent
-     with each question (cost grows with size). Never add prices or availability. To add a fact, put it
-     under the right heading; if guests keep asking something the assistant can't answer, add it here. -->
+<!-- FALLBACK ONLY. Since 2026-12-17 the chat's facts are edited in the PMS (Settings > Website chat) and stored in
+     Supabase (chat_knowledge). The website's Worker uses this file only when Supabase can't be reached and it has no
+     saved copy. Edit the facts in the PMS, not here. -->
 
 ## The business
 - Miraflores Costa Tropical: two family-run holiday villas on the Costa Tropical (the coast of Granada province, southern Spain, between the Costa del Sol and Almería).

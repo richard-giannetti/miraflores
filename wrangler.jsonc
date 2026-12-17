@@ -12,11 +12,12 @@
     "not_found_handling": "404-page",
     "run_worker_first": ["/api/*"]
   },
-  // The chat's knowledge file is bundled into the Worker as text.
+  // The chat's facts come from Supabase (PMS > Settings > Website chat); knowledge.md is bundled as a fallback.
   "rules": [{ "type": "Text", "globs": ["**/*.md"], "fallthrough": true }],
   // Workers AI (free: 10,000 neurons a day; the Worker caps itself well below that).
   "ai": { "binding": "AI" },
-  // Daily counters for the chat (AI budget, emails sent). Keys expire after 3 days.
+  // Daily counters for the chat (AI budget, emails sent; keys expire after 3 days), plus the last good copy of the
+  // chat's facts from Supabase (one key, rewritten only when they change).
   "kv_namespaces": [{ "binding": "CHAT_KV", "id": "8c2c8c2d89cc4fefa912544612b85dbd" }],
   // Per-IP limits, per Cloudflare location: chat answers and emails to the family.
   "ratelimits": [
