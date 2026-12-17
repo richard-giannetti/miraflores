@@ -8,6 +8,7 @@ import type { Villas } from "../lib/villas";
 import { Avatar, Icon } from "./Icon";
 import { Schedule } from "./Schedule";
 import { Hours } from "./Hours";
+import { AccessOverview, AccessSummary } from "./Access";
 
 export function useStaff() {
   const [list, setList] = useState<StaffMember[]>(() => load("staff") ?? []);
@@ -32,7 +33,7 @@ export function useStaff() {
 
 export type StaffList = ReturnType<typeof useStaff>;
 
-const views = ["team", "schedule", "hours"] as const;
+const views = ["team", "schedule", "hours", "access"] as const;
 type View = (typeof views)[number];
 
 // The team: who works here and in which department, their logins, the weekly schedule and the hours register.
@@ -54,6 +55,7 @@ export function Staff({ lang, profile, villas, view }: { lang: Lang; profile: Pr
       {v === "team" && <Team lang={lang} profile={profile} staff={staff} />}
       {v === "schedule" && <Schedule lang={lang} villas={villas} staff={staff.list} />}
       {v === "hours" && <Hours lang={lang} villas={villas} staff={staff.list} />}
+      {v === "access" && <AccessOverview lang={lang} staff={staff} />}
     </main>
   );
 }
@@ -226,6 +228,15 @@ function StaffDialog({
     onSaved();
   }
 
+  // What this person's login sees with the role and department chosen here (updates as they change).
+  const summary = (
+    <AccessSummary
+      lang={lang}
+      who={{ role: role === "owner" ? "owner" : login.role, department: f.department }}
+      title={f.full_name.trim().split(" ")[0] || t(lang, "thisPerson")}
+    />
+  );
+
   return (
     <dialog ref={ref} className="dialog" onClose={onClose} onCancel={onClose}>
       <form onSubmit={submit}>
@@ -260,7 +271,10 @@ function StaffDialog({
             <h3>{t(lang, "access")}</h3>
             <p className="muted">{t(lang, "accessSub")}</p>
             {!isOwner ? (
-              <p className="muted">{t(lang, "ownerOnly")}</p>
+              <>
+                <p className="muted">{t(lang, "ownerOnly")}</p>
+                {summary}
+              </>
             ) : (
               <>
                 {member.user_id && role === "owner" ? null : (
@@ -272,6 +286,7 @@ function StaffDialog({
                     </select>
                   </label>
                 )}
+                {summary}
                 {member.active && role !== "owner" && (
                   <label>
                     {member.user_id ? t(lang, "setPassword") : t(lang, "tempPassword")}

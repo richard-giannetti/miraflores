@@ -192,6 +192,33 @@ input[type="radio"]:checked::after { content: ""; width: 6px; height: 6px; borde
 .top-right { display: flex; align-items: center; gap: var(--space-8); flex: none; }
 .nav-bottom { display: none; }
 .content { min-width: 0; padding-bottom: var(--space-32); }
+/* Team → App access: roles and departments against screens */
+.access { display: grid; gap: var(--space-12); }
+.access-legend { display: flex; flex-wrap: wrap; gap: var(--space-6) var(--space-16); font: var(--text-footnote); color: var(--label-secondary); }
+.access-legend > span { display: inline-flex; align-items: center; gap: var(--space-6); }
+.access-wrap { overflow-x: auto; border-radius: var(--radius-panel); background: var(--content-bg); box-shadow: var(--shadow-control); }
+.access-table { border-collapse: collapse; width: 100%; font: var(--text-footnote); }
+.access-table th, .access-table td { padding: var(--space-6) var(--space-8); text-align: center; border-bottom: 0.5px solid var(--separator); white-space: nowrap; }
+.access-table thead th { font-weight: 600; color: var(--label-secondary); }
+.access-groups th { font: var(--text-caption-2); text-transform: uppercase; letter-spacing: .03em; color: var(--label-tertiary); border-bottom: 0; padding-bottom: 0; }
+.access-table tbody th, .access-corner { position: sticky; left: 0; z-index: 1; background: var(--content-bg); text-align: left; min-width: 150px; border-right: 0.5px solid var(--separator); }
+.access-table tbody tr:last-child > * { border-bottom: 0; }
+.access-table tbody tr.on > * { background: var(--fill-secondary); }
+.access-row { display: grid; justify-items: start; justify-content: start; gap: 1px; padding: 0; background: none; box-shadow: none; text-align: left; min-height: 36px; font-weight: 400; color: var(--label); width: 100%; }
+.access-row small { color: var(--label-secondary); font: var(--text-caption-1); white-space: normal; }
+.acc-full { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; color: var(--on-accent); background: var(--tone-ok); }
+.acc-full .icon { width: 13px; height: 13px; }
+.acc-none { color: var(--label-tertiary); }
+.acc-pill { display: inline-block; padding: 1px var(--space-6); border-radius: var(--radius-capsule); font: var(--text-caption-1); font-weight: 600; cursor: help; }
+.acc-pill.acc-limited, .acc-chip.acc-limited { background: color-mix(in srgb, var(--tone-warn) 22%, var(--content-bg)); color: var(--label); }
+.acc-pill.acc-view, .acc-chip.acc-view { background: color-mix(in srgb, var(--tone-info) 20%, var(--content-bg)); color: var(--label); }
+.acc-chip.acc-full { background: color-mix(in srgb, var(--tone-ok) 20%, var(--content-bg)); color: var(--label); width: auto; height: auto; border-radius: var(--radius-capsule); display: inline-block; }
+.access-summary { display: grid; gap: var(--space-8); }
+.access-summary-title { margin: 0; font: var(--text-headline); }
+.access-chips { display: flex; flex-wrap: wrap; gap: var(--space-6); }
+.access-chips .chip { padding: 2px var(--space-8); border-radius: var(--radius-capsule); font: var(--text-footnote); }
+.access-notes { margin: 0; padding-left: var(--space-16); display: grid; gap: var(--space-4); font: var(--text-footnote); color: var(--label-secondary); }
+.access-notes strong { color: var(--label); }
 /* The menu's groups: a small heading over each, like the Finder sidebar; Settings at the bottom. */
 .nav-group { display: flex; flex-direction: column; gap: 1px; margin-top: var(--space-12); }
 .nav-heading { margin: 0 0 var(--space-2); padding: 0 var(--space-8); font: var(--text-caption-1); font-weight: 600; color: var(--label-tertiary); }
