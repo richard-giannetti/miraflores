@@ -12,8 +12,8 @@ interface Env {
     get(k: string): Promise<string | null>;
     put(k: string, v: string, o?: { expirationTtl?: number }): Promise<void>;
   };
-  CHAT_LIMIT: RateLimit;
-  HANDOFF_LIMIT: RateLimit;
+  CHAT_LIMIT?: RateLimit; // missing in Cloudflare's PR previews; always there in production
+  HANDOFF_LIMIT?: RateLimit;
   RESEND_API_KEY?: string;
 }
 type Ctx = { waitUntil(p: Promise<unknown>): void };
@@ -54,6 +54,7 @@ const json = (body: unknown, status = 200) =>
 
 const today = () => new Date().toISOString().slice(0, 10);
 const ip = (req: Request) => req.headers.get("cf-connecting-ip") ?? "unknown";
+const allowed = async (rl: RateLimit | undefined, req: Request) => (rl ? (await rl.limit({ key: ip(req) })).success : true);
 const clean = (s: unknown, max: number) => (typeof s === "string" ? s.replace(/\u0000/g, "").trim().slice(0, max) : "");
 
 const busy = {
@@ -75,7 +76,7 @@ async function chat(req: Request, env: Env, ctx: Ctx) {
   if (raw.filter((m) => m?.role === "user").length > MAX_USER_MESSAGES) return json({ error: "too_many_messages" }, 429);
   if (typeof raw.at(-1)?.content === "string" && raw.at(-1)!.content.length > MAX_CHARS) return json({ error: "too_long" }, 413);
 
-  if (!(await env.CHAT_LIMIT.limit({ key: ip(req) })).success) return json({ error: "rate_limited" }, 429);
+  if (!(await allowed(env.CHAT_LIMIT, req))) return json({ error: "rate_limited" }, 429);
 
   const key = `neurons:${today()}`;
   const used = Number(await env.CHAT_KV.get(key)) || 0;
@@ -124,7 +125,7 @@ async function handoff(req: Request, env: Env) {
     .join("\n\n");
   if (!name || !EMAIL.test(email) || !question) return json({ error: "invalid" }, 400);
   if (!env.RESEND_API_KEY) return json({ error: "not_configured" }, 503);
-  if (!(await env.HANDOFF_LIMIT.limit({ key: ip(req) })).success) return json({ error: "rate_limited" }, 429);
+  if (!(await allowed(env.HANDOFF_LIMIT, req))) return json({ error: "rate_limited" }, 429);
 
   const key = `handoffs:${today()}`;
   const sent = Number(await env.CHAT_KV.get(key)) || 0;
