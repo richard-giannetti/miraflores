@@ -1,13 +1,14 @@
 import { useEffect, useState } from "react";
 import { supabase } from "../lib/supabase";
 import { t, type Key, type Lang } from "../lib/i18n";
-import { accessNote, canOpen, levelOn, menuGroups, overviewTabs, ownerOnly, type Level, type Tab, type Who } from "../lib/access";
-import { departments, type Role, type StaffMember } from "../lib/types";
+import { accessNote, canOpen, defaultRules, levelOn, managerTabs, menuGroups, overviewTabs, ownerOnly, switchable, useDeptRules, type DeptRules, type Level, type Tab, type Who } from "../lib/access";
+import { departments, type Department, type Profile, type Role, type StaffMember } from "../lib/types";
 import type { StaffList } from "./Staff";
 import { Icon } from "./Icon";
 
 // Who can see and do what, from lib/access (the same rules the menu uses):
-//   AccessOverview: Team → App access, a table of every role and department against every screen.
+//   AccessOverview: Team → App access, a table of every role and department against every screen. An owner
+//                   switches a department's screens on and off right in the table (public.department_access).
 //   AccessSummary:  in a person's card, what their login sees with the role and department chosen.
 
 const screenName = (lang: Lang, x: Tab) => t(lang, x === "settings" ? "settings" : (`tab_${x}` as Key));
@@ -30,7 +31,48 @@ function Cell({ lang, level, note }: { lang: Lang; level: Level; note: string | 
 
 type Row = { key: string; who: Who; label: string };
 
-export function AccessOverview({ lang, staff }: { lang: Lang; staff: StaffList }) {
+// Why a staff cell can't be switched, as an i18n key.
+const lockReason = (x: Tab): Key =>
+  x === "today" ? "accessLock_today" : x === "restaurant" ? "accessLock_restaurant" : x === "me" ? "accessLock_me" : managerTabs.includes(x) ? "accessLock_manager" : "accessLock_role";
+
+export function AccessOverview({ lang, staff, profile }: { lang: Lang; staff: StaffList; profile: Profile }) {
+  const isOwner = profile.role === "owner";
+  const { rules, setRules, reload } = useDeptRules();
+  const [busy, setBusy] = useState<string | null>(null);
+  const [note, setNote] = useState<{ ok: boolean; text: string } | null>(null);
+  const isDefault = departments.every((d) => [...rules[d]].sort().join() === [...defaultRules[d]].sort().join());
+
+  // Switch one screen on or off for a department: shown at once, saved, put back if the database refuses.
+  async function toggle(d: Department, x: Tab) {
+    const before = rules;
+    const tabs = rules[d].includes(x) ? rules[d].filter((y) => y !== x) : [...rules[d], x];
+    setRules({ ...rules, [d]: tabs });
+    setBusy(`${d}|${x}`);
+    setNote(null);
+    const { error } = await supabase.from("department_access").update({ tabs }).eq("department", d);
+    setBusy(null);
+    if (error) {
+      setRules(before);
+      return setNote({ ok: false, text: `${t(lang, "saveFailed")} ${error.message}` });
+    }
+    setNote({ ok: true, text: t(lang, "accessSaved").replace("{dept}", t(lang, `dept_${d}` as Key)) });
+  }
+  async function reset() {
+    setBusy("reset");
+    setNote(null);
+    for (const d of departments) {
+      const { error } = await supabase.from("department_access").update({ tabs: defaultRules[d] }).eq("department", d);
+      if (error) {
+        setBusy(null);
+        reload();
+        return setNote({ ok: false, text: `${t(lang, "saveFailed")} ${error.message}` });
+      }
+    }
+    await reload();
+    setBusy(null);
+    setNote({ ok: true, text: t(lang, "accessResetDone") });
+  }
+
   const rows: Row[] = [
     { key: "owner", who: { role: "owner", department: null }, label: t(lang, "role_owner") },
     { key: "manager", who: { role: "manager", department: "management" }, label: t(lang, "accessRole_manager") },
@@ -53,6 +95,7 @@ export function AccessOverview({ lang, staff }: { lang: Lang; staff: StaffList }
   return (
     <section className="access">
       <p className="muted">{t(lang, "accessOverviewSub")}</p>
+      {isOwner ? <p className="hint access-edit-hint">{t(lang, "accessEditHint")}</p> : <p className="muted small">{t(lang, "accessOwnerEdits")}</p>}
       <div className="access-legend">
         {(["full", "limited", "view", "none"] as Level[]).map((l) => (
           <span key={l}>
@@ -100,22 +143,59 @@ export function AccessOverview({ lang, staff }: { lang: Lang; staff: StaffList }
                       </small>
                     </button>
                   </th>
-                  {overviewTabs.map((x) => (
-                    <td key={x}>
-                      <Cell lang={lang} level={levelOn(r.who, x)} note={accessNote(r.who, x)} />
-                    </td>
-                  ))}
+                  {overviewTabs.map((x) => {
+                    const cell = <Cell lang={lang} level={levelOn(r.who, x, rules)} note={accessNote(r.who, x, rules)} />;
+                    const d = r.who.department;
+                    // Owners switch the switchable screens of staff departments; other cells say why they're fixed.
+                    if (isOwner && r.who.role === "staff" && d && switchable.includes(x)) {
+                      const on = rules[d].includes(x);
+                      return (
+                        <td key={x}>
+                          <button
+                            className={`acc-toggle${on ? " acc-on" : ""}`}
+                            aria-pressed={on}
+                            disabled={busy !== null}
+                            title={t(lang, on ? "accessTurnOff" : "accessTurnOn").replace("{screen}", screenName(lang, x)).replace("{dept}", r.label)}
+                            onClick={() => toggle(d, x)}
+                          >
+                            {cell}
+                          </button>
+                        </td>
+                      );
+                    }
+                    return (
+                      <td key={x} title={isOwner && r.who.role === "staff" ? t(lang, lockReason(x)) : undefined}>
+                        {cell}
+                      </td>
+                    );
+                  })}
                 </tr>
               );
             })}
           </tbody>
         </table>
       </div>
-      {open && (
-        <div className="panel">
-          <AccessSummary lang={lang} who={rows.find((r) => r.key === open)!.who} title={rows.find((r) => r.key === open)!.label} />
+      {note && <p className={note.ok ? "ok-text" : "error small"}>{note.text}</p>}
+      {isOwner && (
+        <div className="form-end">
+          <button disabled={busy !== null || isDefault} onClick={reset}>
+            {t(lang, "accessReset")}
+          </button>
         </div>
       )}
+      {open && (
+        <div className="panel">
+          <AccessSummary lang={lang} who={rows.find((r) => r.key === open)!.who} title={rows.find((r) => r.key === open)!.label} rules={rules} />
+        </div>
+      )}
+      <div className="panel">
+        <h2>{t(lang, "accessFixedTitle")}</h2>
+        <ul className="access-notes">
+          {(["accessLock_today", "accessLock_restaurant", "accessLock_manager", "accessLock_me"] as Key[]).map((k) => (
+            <li key={k}>{t(lang, k)}</li>
+          ))}
+        </ul>
+      </div>
       <div className="panel">
         <h2>{t(lang, "ownerOnlyTitle")}</h2>
         <ul className="access-notes">
@@ -129,15 +209,17 @@ export function AccessOverview({ lang, staff }: { lang: Lang; staff: StaffList }
 }
 
 // What a login with this role and department sees: its screens, and what's limited on them.
-export function AccessSummary({ lang, who, title, hasRecord = true }: { lang: Lang; who: Who; title: string; hasRecord?: boolean }) {
-  const screens = overviewTabs.filter((x) => canOpen(who, x, { hasOutlets: true, hasRecord }));
-  const notes = screens.map((x) => ({ x, note: accessNote(who, x) })).filter((n) => n.note);
+export function AccessSummary({ lang, who, title, hasRecord = true, rules: given }: { lang: Lang; who: Who; title: string; hasRecord?: boolean; rules?: DeptRules }) {
+  const loaded = useDeptRules().rules;
+  const rules = given ?? loaded;
+  const screens = overviewTabs.filter((x) => canOpen(who, x, rules, { hasOutlets: true, hasRecord }));
+  const notes = screens.map((x) => ({ x, note: accessNote(who, x, rules) })).filter((n) => n.note);
   return (
     <div className="access-summary">
       <p className="access-summary-title">{t(lang, "accessWillSee").replace("{who}", title)}</p>
       <div className="access-chips">
         {screens.map((x) => (
-          <span key={x} className={`chip acc-chip acc-${levelOn(who, x)}`}>
+          <span key={x} className={`chip acc-chip acc-${levelOn(who, x, rules)}`}>
             {screenName(lang, x)}
           </span>
         ))}

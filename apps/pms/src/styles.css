@@ -219,6 +219,11 @@ input[type="radio"]:checked::after { content: ""; width: 6px; height: 6px; borde
 .access-chips .chip { padding: 2px var(--space-8); border-radius: var(--radius-capsule); font: var(--text-footnote); }
 .access-notes { margin: 0; padding-left: var(--space-16); display: grid; gap: var(--space-4); font: var(--text-footnote); color: var(--label-secondary); }
 .access-notes strong { color: var(--label); }
+.acc-toggle { display: inline-grid; place-items: center; min-width: 44px; min-height: 32px; padding: 2px var(--space-6); border-radius: var(--radius-control); background: none; box-shadow: none; border: 1px dashed var(--label-tertiary); cursor: pointer; }
+.acc-toggle.acc-on { border-style: solid; border-color: var(--separator); }
+.acc-toggle:hover:not(:disabled) { background: var(--fill-secondary); }
+.acc-toggle:disabled { cursor: progress; }
+.access-edit-hint { margin-top: 0; }
 /* The menu's groups: a small heading over each, like the Finder sidebar; Settings at the bottom. */
 .nav-group { display: flex; flex-direction: column; gap: 1px; margin-top: var(--space-12); }
 .nav-heading { margin: 0 0 var(--space-2); padding: 0 var(--space-8); font: var(--text-caption-1); font-weight: 600; color: var(--label-tertiary); }
