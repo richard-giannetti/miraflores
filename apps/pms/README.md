@@ -43,6 +43,10 @@ The back-office for both villas: [features](../../docs/pms/features.md),
 - **Team** (owners and managers): people and departments, one login each (an owner sets a temporary password
   through the `staff-admin` Edge Function), weekly schedule, and the hours register. Staff clock in and out on
   "My time" and on Today; corrections go through database functions that log the reason.
+  **App access** (Team → App access) shows every role and department against every screen (full, part, view
+  only, none, with what "part" means), who is in each, and what only an owner can do; each person's card shows what
+  their login will see as their role or department is changed. Both read `src/lib/access.ts`, the same rules the
+  menu uses.
 - **Maintenance** (everyone): report an issue with photos (private `issue-photos` bucket), assign it, follow it
   to resolved. Recurring jobs open their issue a few days ahead (nightly `spawn-recurring-issues` job) and
   schedule the next one when it's resolved. Urgent and assigned issues show on Today.

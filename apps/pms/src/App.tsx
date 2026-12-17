@@ -4,7 +4,8 @@ import { signOut, supabase } from "./lib/supabase";
 import { initialLang, langs, t, type Lang } from "./lib/i18n";
 import { load, save } from "./lib/cache";
 import type { Profile, StaffMember } from "./lib/types";
-import { STAFF_FIELDS, departmentTabs } from "./lib/staff";
+import { STAFF_FIELDS } from "./lib/staff";
+import { canOpen, menuGroups, tabs, type Group, type Tab } from "./lib/access";
 import { Login } from "./components/Login";
 import { Calendar } from "./components/Calendar";
 import { Today } from "./components/Today";
@@ -23,19 +24,11 @@ import { Avatar, Icon, type IconName } from "./components/Icon";
 import { useVillas } from "./lib/villas";
 import { ThemeButton } from "./components/ThemeButton";
 
-type Tab = "today" | "restaurant" | "calendar" | "cleaning" | "maintenance" | "guests" | "invoices" | "money" | "rates" | "staff" | "me" | "settings" | "more";
-const tabs: Tab[] = ["today", "restaurant", "calendar", "cleaning", "maintenance", "guests", "invoices", "money", "rates", "staff", "me", "settings", "more"];
-const managerTabs: Tab[] = ["guests", "invoices", "money", "rates", "staff", "settings"];
 // Not in the groups: Settings sits at the bottom of the sidebar, "More" is the phone's full menu.
 const hiddenTabs: Tab[] = ["settings", "more"];
-// The menu's hierarchy: Today on top, then these groups, then Settings.
-type Group = "bookings" | "operations" | "finance" | "people";
-const groups: { id: Group; icon: IconName; tabs: Tab[] }[] = [
-  { id: "bookings", icon: "calendar", tabs: ["calendar", "guests", "rates"] },
-  { id: "operations", icon: "cleaning", tabs: ["cleaning", "maintenance", "restaurant"] },
-  { id: "finance", icon: "money", tabs: ["money", "invoices"] },
-  { id: "people", icon: "team", tabs: ["staff", "me"] },
-];
+// The menu's hierarchy and who may open what come from lib/access (shared with Team → Access).
+const groupIcon: Record<Group, IconName> = { bookings: "calendar", operations: "cleaning", finance: "money", people: "team" };
+const groups = menuGroups.map((g) => ({ ...g, icon: groupIcon[g.id] }));
 // The phone's bottom bar has room for this many buttons.
 const BOTTOM_SLOTS = 5;
 // "#invoices/<id>" opens one invoice; "#staff/schedule" a part of the team screen.
@@ -142,8 +135,7 @@ function Workspace({ lang, profile, me, langPicker }: { lang: Lang; profile: Pro
   const home: Tab = me && ["restaurant", "kitchen"].includes(me.department) && hasOutlets ? "restaurant" : "today";
   const asked = askedTab ?? home;
   // Owners and managers see everything; a staff login sees its department's screens (cleaning without a team record).
-  const allowed = (x: Tab) =>
-    x === "restaurant" && !hasOutlets ? false : x === "me" ? !!me : x === "more" || isManager ? true : !managerTabs.includes(x) && (me ? departmentTabs[me.department] : ["today", "cleaning", "maintenance"]).includes(x);
+  const allowed = (x: Tab) => canOpen({ role: profile.role, department: me?.department ?? null }, x, { hasOutlets, hasRecord: !!me });
   const visible = tabs.filter((x) => allowed(x) && !hiddenTabs.includes(x));
   const tab: Tab = allowed(asked) ? asked : "today";
 
