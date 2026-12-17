@@ -88,3 +88,21 @@ export const ownerOnly = ["logins", "properties", "company", "airbnbLinks"] as c
 
 // The screens of the overview, in menu order.
 export const overviewTabs: Tab[] = ["today", ...menuGroups.flatMap((g) => g.tabs), "settings"];
+
+// Inside Settings (owners and managers only): what a manager may do in each section, from the database rules.
+// Owners have everything; staff don't see Settings.
+export const settingsSections = ["properties", "restaurant", "menu", "guide", "messages", "emails", "chat", "airbnb", "company", "team", "access"] as const;
+export type SettingsSection = (typeof settingsSections)[number];
+export const managerInSettings: Record<SettingsSection, Level> = {
+  properties: "view",
+  restaurant: "full",
+  menu: "full",
+  guide: "full",
+  messages: "full",
+  emails: "full",
+  chat: "full",
+  airbnb: "limited",
+  company: "view",
+  team: "limited",
+  access: "view",
+};
