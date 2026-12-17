@@ -193,13 +193,18 @@ export function mount(root: HTMLElement, { open: openNow = false } = {}) {
     const f = h("form", { class: "mfc-form", novalidate: "" }) as HTMLFormElement;
     const name = h("input", { autocomplete: "name", required: "", maxlength: "80" });
     const email = h("input", { type: "email", autocomplete: "email", required: "", maxlength: "254" });
+    const phone = h("input", { type: "tel", autocomplete: "tel", inputmode: "tel", maxlength: "40" });
     const dates = h("input", { maxlength: "120", placeholder: ui.datesHint });
+    // Email is always required, even when a phone number is given: the family answers by email.
+    const emailEl = email as HTMLInputElement;
+    emailEl.addEventListener("invalid", () => emailEl.setCustomValidity(emailEl.validity.valid ? "" : ui.emailRequired));
+    emailEl.addEventListener("input", () => emailEl.setCustomValidity(""));
     const question = h("textarea", { rows: "3", required: "", maxlength: "2000" });
     (question as HTMLTextAreaElement).value = lastQ;
     const hp = h("input", { name: "website", tabindex: "-1", autocomplete: "off", class: "mfc-hp", "aria-hidden": "true" });
     const submit = h("button", { class: "mfc-btn", type: "submit" }, ui.submit) as HTMLButtonElement;
     const status = h("p", { class: "mfc-status", role: "status" });
-    f.append(h("p", { class: "mfc-form-title" }, ui.formTitle), field("name", ui.name, name), field("email", ui.email, email), field("dates", ui.dates, dates), field("question", ui.question, question), hp, h("p", { class: "mfc-small" }, ui.privacy), submit, status);
+    f.append(h("p", { class: "mfc-form-title" }, ui.formTitle), field("name", ui.name, name), field("email", ui.email, email), field("phone", ui.phone, phone), field("dates", ui.dates, dates), field("question", ui.question, question), hp, h("p", { class: "mfc-small" }, ui.privacy), submit, status);
     f.addEventListener("submit", async (e) => {
       e.preventDefault();
       if (!f.reportValidity()) return;
@@ -207,7 +212,7 @@ export function mount(root: HTMLElement, { open: openNow = false } = {}) {
       submit.textContent = ui.sending;
       const payload = {
         lang: d.lang, page: here,
-        name: (name as HTMLInputElement).value, email: (email as HTMLInputElement).value,
+        name: (name as HTMLInputElement).value, email: emailEl.value.trim(), phone: (phone as HTMLInputElement).value.trim(),
         dates: (dates as HTMLInputElement).value, question: (question as HTMLTextAreaElement).value,
         website: (hp as HTMLInputElement).value,
         transcript: log.map(({ role, content }) => ({ role, content })),
@@ -223,7 +228,7 @@ export function mount(root: HTMLElement, { open: openNow = false } = {}) {
         return;
       }
       // No-DNS fallback: the visitor's own email app, prefilled.
-      const body = `${payload.question}\n\n${ui.dates}: ${payload.dates || "-"}\n${ui.name}: ${payload.name}\n\n---\n${payload.transcript.map((m) => `${m.role === "user" ? "Me" : "Assistant"}: ${m.content}`).join("\n\n")}`.slice(0, 1800);
+      const body = `${payload.question}\n\n${ui.dates}: ${payload.dates || "-"}\n${ui.name}: ${payload.name}\nEmail: ${payload.email}${payload.phone ? `\n${ui.phone}: ${payload.phone}` : ""}\n\n---\n${payload.transcript.map((m) => `${m.role === "user" ? "Me" : "Assistant"}: ${m.content}`).join("\n\n")}`.slice(0, 1800);
       const href = `mailto:${d.email}?subject=${encodeURIComponent(`Website chat: ${payload.name}`)}&body=${encodeURIComponent(body)}`;
       status.replaceChildren(ui.failed + " ", h("a", { href }, ui.emailUs), " · ", h("a", { href: `mailto:${d.email}` }, d.email));
       submit.disabled = false;
