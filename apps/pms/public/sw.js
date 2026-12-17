@@ -12,6 +12,8 @@ self.addEventListener("fetch", (event) => {
   const req = event.request;
   const url = new URL(req.url);
   if (req.method !== "GET" || url.origin !== self.location.origin) return;
+  // The live version's id: always from the network (src/lib/update.ts).
+  if (url.pathname === "/version.json") return;
 
   // Pages: network first, so updates arrive; fall back to the cached app when offline.
   if (req.mode === "navigate") {

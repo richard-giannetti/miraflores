@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { supabase } from "../lib/supabase";
 import { t, type Key, type Lang } from "../lib/i18n";
-import { accessNote, canOpen, defaultRules, levelOn, managerTabs, menuGroups, overviewTabs, ownerOnly, switchable, useDeptRules, type DeptRules, type Level, type Tab, type Who } from "../lib/access";
+import { accessNote, canOpen, defaultRules, levelOn, managerTabs, menuGroups, overviewTabs, ownerOnly, settingsSections, managerInSettings, switchable, useDeptRules, type DeptRules, type Level, type Tab, type Who } from "../lib/access";
 import { departments, type Department, type Profile, type Role, type StaffMember } from "../lib/types";
 import type { StaffList } from "./Staff";
 import { Icon } from "./Icon";
@@ -188,6 +188,46 @@ export function AccessOverview({ lang, staff, profile }: { lang: Lang; staff: St
           <AccessSummary lang={lang} who={rows.find((r) => r.key === open)!.who} title={rows.find((r) => r.key === open)!.label} rules={rules} />
         </div>
       )}
+      <div className="panel">
+        <h2>{t(lang, "accessInSettings")}</h2>
+        <p className="muted small">{t(lang, "accessInSettingsSub")}</p>
+        <div className="access-wrap">
+          <table className="access-table access-settings">
+            <thead>
+              <tr>
+                <th className="access-corner">{t(lang, "settings")}</th>
+                <th scope="col">{t(lang, "role_owner")}</th>
+                <th scope="col">{t(lang, "accessRole_manager")}</th>
+                <th scope="col">{t(lang, "accessStaffCol")}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {settingsSections.map((x) => {
+                const m = managerInSettings[x];
+                return (
+                  <tr key={x}>
+                    <th scope="row">
+                      <a className="access-row" href={`#settings/${x}`}>
+                        <strong>{t(lang, `set_${x}` as Key)}</strong>
+                        <small>{t(lang, `set_${x}_sub` as Key)}</small>
+                      </a>
+                    </th>
+                    <td>
+                      <Cell lang={lang} level="full" note={null} />
+                    </td>
+                    <td>
+                      <Cell lang={lang} level={m} note={m === "full" ? null : `accessSet_${x}`} />
+                    </td>
+                    <td>
+                      <Cell lang={lang} level="none" note={null} />
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+      </div>
       <div className="panel">
         <h2>{t(lang, "accessFixedTitle")}</h2>
         <ul className="access-notes">

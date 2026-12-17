@@ -6,6 +6,7 @@ import { load, save } from "./lib/cache";
 import type { Profile, StaffMember } from "./lib/types";
 import { STAFF_FIELDS } from "./lib/staff";
 import { canOpen, menuGroups, tabs, useDeptRules, type Group, type Tab } from "./lib/access";
+import { useUpdateAvailable } from "./lib/update";
 import { Login } from "./components/Login";
 import { Calendar } from "./components/Calendar";
 import { Today } from "./components/Today";
@@ -203,6 +204,7 @@ function Workspace({ lang, profile, me, langPicker }: { lang: Lang; profile: Pro
     : [...firstTabs.map((x) => link(x)), ...groupSlots.map(groupButton), link("more", tab === "more" || tab === "settings" || !inSlots.includes(tab))];
   const sheetGroup = shown.find((g) => g.id === sheet);
 
+  const updateReady = useUpdateAvailable();
   const signOutBtn = (
     <button className="icon-btn" onClick={signOut} aria-label={t(lang, "signOut")} title={t(lang, "signOut")}>
       <Icon name="logout" />
@@ -240,6 +242,14 @@ function Workspace({ lang, profile, me, langPicker }: { lang: Lang; profile: Pro
         </button>
       </header>
       <div className="content">
+        {updateReady && (
+          <div className="banner update-banner" role="status">
+            <span>{t(lang, "updateReady")}</span>
+            <button className="primary" onClick={() => window.location.reload()}>
+              {t(lang, "updateReload")}
+            </button>
+          </div>
+        )}
         {tab === "today" && <Today lang={lang} profile={profile} villas={villas} me={me} view={id} />}
         {tab === "restaurant" && <Restaurant lang={lang} profile={profile} villas={villas} me={me} view={id} />}
         {tab === "calendar" && <Calendar lang={lang} role={profile.role} villas={villas} view={id} />}
