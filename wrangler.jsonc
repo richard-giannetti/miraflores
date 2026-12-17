@@ -25,6 +25,15 @@
   ],
   // Secret (set in Cloudflare, not here): RESEND_API_KEY, sending-only key for miraflorescostatropical.com.
   "observability": { "enabled": true, "head_sampling_rate": 1 },
-  // Lets Cloudflare build a preview for each branch/PR (`npx wrangler preview`).
-  "previews": {}
+  // Lets Cloudflare build a preview for each branch/PR (`npx wrangler preview`). Previews don't inherit bindings,
+  // so the chat's are repeated here (same KV: preview tests count against the same daily cap). No Resend secret in
+  // previews, so the handoff there falls back to the visitor's email app.
+  "previews": {
+    "ai": { "binding": "AI" },
+    "kv_namespaces": [{ "binding": "CHAT_KV", "id": "8c2c8c2d89cc4fefa912544612b85dbd" }],
+    "ratelimits": [
+      { "name": "CHAT_LIMIT", "namespace_id": "4211", "simple": { "limit": 8, "period": 60 } },
+      { "name": "HANDOFF_LIMIT", "namespace_id": "4212", "simple": { "limit": 2, "period": 60 } }
+    ]
+  }
 }
