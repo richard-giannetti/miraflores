@@ -305,6 +305,8 @@ const dict = {
   ownerOnly_properties: { es: "crear o cambiar villas, el hotel y sus habitaciones (Ajustes → Villas y habitaciones)", fr: "créer ou modifier les villas, l'hôtel et ses chambres (Réglages → Villas et chambres)", en: "create or change villas, the hotel and its rooms (Settings → Villas and rooms)" },
   ownerOnly_company: { es: "cambiar los datos de la empresa y los bancarios (Ajustes → Datos de la empresa)", fr: "modifier les données de l'entreprise et bancaires (Réglages → Coordonnées)", en: "change the company and bank details (Settings → Company details)" },
   ownerOnly_airbnbLinks: { es: "poner o cambiar los enlaces de calendario de Airbnb (Ajustes → Sincronización Airbnb)", fr: "définir ou modifier les liens de calendrier Airbnb (Réglages → Synchronisation Airbnb)", en: "set or change the Airbnb calendar links (Settings → Airbnb sync)" },
+  sidebarHide: { es: "Ocultar el menú", fr: "Masquer le menu", en: "Hide the menu" },
+  sidebarShow: { es: "Mostrar el menú", fr: "Afficher le menu", en: "Show the menu" },
   updateReady: { es: "Hay una versión nueva del PMS.", fr: "Une nouvelle version du PMS est disponible.", en: "A new version of the PMS is ready." },
   updateReload: { es: "Recargar", fr: "Recharger", en: "Reload" },
   accessInSettings: { es: "Dentro de Ajustes", fr: "Dans les Réglages", en: "Inside Settings" },
