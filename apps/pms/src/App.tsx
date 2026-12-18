@@ -148,6 +148,14 @@ function Workspace({ lang, profile, me, langPicker }: { lang: Lang; profile: Pro
     return () => window.removeEventListener("hashchange", onHash);
   }, []);
 
+  // Desktop sidebar folded to icons only; remembered on this device.
+  const [narrow, setNarrow] = useState(() => localStorage.getItem("sidebarNarrow") === "1");
+  const toggleNarrow = () =>
+    setNarrow((n) => {
+      localStorage.setItem("sidebarNarrow", n ? "0" : "1");
+      return !n;
+    });
+
   // Close a sheet when the screen changes.
   const [sheet, setSheet] = useState<Group | "account" | null>(null);
   useEffect(() => setSheet(null), [tab, id]);
@@ -213,12 +221,17 @@ function Workspace({ lang, profile, me, langPicker }: { lang: Lang; profile: Pro
   const title = tab === "settings" ? t(lang, "settings") : t(lang, `tab_${tab}`);
 
   return (
-    <div className="shell">
+    <div className={`shell${narrow ? " narrow" : ""}`}>
       {/* Desktop: a floating glass sidebar (macOS 26 Window + Sidebar). */}
       <aside className="sidebar">
-        <a className="brand" href="#today" aria-label="Miraflores">
-          <img src="/logo.png" alt="" />
-        </a>
+        <div className="sidebar-head">
+          <a className="brand" href="#today" aria-label="Miraflores">
+            <img src="/logo.png" alt="" />
+          </a>
+          <button className="icon-btn sidebar-toggle" onClick={toggleNarrow} aria-expanded={!narrow} aria-label={t(lang, narrow ? "sidebarShow" : "sidebarHide")} title={t(lang, narrow ? "sidebarShow" : "sidebarHide")}>
+            <Icon name="sidebar" />
+          </button>
+        </div>
         <nav className="nav-side">{sideNav}</nav>
         {isManager && <nav className="nav-side nav-settings">{link("settings")}</nav>}
         <div className="sidebar-foot">
