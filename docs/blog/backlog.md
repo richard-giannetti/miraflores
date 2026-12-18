@@ -23,6 +23,11 @@ Status: `todo` → `writing` → `published (PR link)` · `skipped (reason)`
 | 11 | Jun 2027 | best coves and snorkelling costa tropical | mejores calas de la costa tropical | beach | La Playa | "calas costa tropical", "playas para hacer snorkel". Links to the La Rijana post. | todo |
 | 12 | Jun 2027 | villa with private jacuzzi granada coast | casa con jacuzzi privado en granada | stays | La Playa | "casa con jacuzzi privado granada" (several variants). Rooftop jacuzzi angle. | todo |
 
+## Promised to partners
+
+- **Guest post for Malcamino's blog (promised 18 Dec 2026, "in the coming weeks")**: in Spanish, a day trip to the Tabernas Desert from the Costa Tropical, with a link to miraflorescostatropical.com. It goes on *their* blog (malcaminos.com), not ours; the owner reviews it before it is sent to cristinamalcaminos@gmail.com. Malcamino's pays us 10% commission on routes our guests book.
+- **Cabo de Gata posts for Toyo Aventura**: only if Merche says yes to the proposal (sent 16 Dec 2026). Ecoágata (snorkelling) also fits there.
+
 ## Later
 
 - what to do in Motril from a cruise ship / Motril cruise port day (traffic, few bookings)
