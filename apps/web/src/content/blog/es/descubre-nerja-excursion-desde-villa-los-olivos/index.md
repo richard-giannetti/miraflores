@@ -1,8 +1,8 @@
 ---
-title: "Descubre el encanto de Nerja: la excursión perfecta desde Villa Los Olivos"
-description: "La Cueva de Nerja, el Balcón de Europa, la playa de Burriana y las mejores tapas: cómo pasar un día perfecto en Nerja, a unos 45 minutos de Villa Los Olivos."
+title: "Excursión a Nerja desde Villa Los Olivos: cueva y playa"
+description: "La Cueva de Nerja, el Balcón de Europa, la playa de Burriana y las mejores tapas: cómo pasar un día en Nerja, a unos 45 minutos de Villa Los Olivos."
 pubDate: "2024-05-27"
-updatedDate: "2026-12-08"
+updatedDate: "2026-12-22"
 categories: ["day-trips"]
 cover: "../../discover-the-charm-of-nerja-a-perfect-day-trip-from-villa-los-olivos/Screenshot-2024-05-27-at-13.35.14.png"
 translationOf: "discover-the-charm-of-nerja-a-perfect-day-trip-from-villa-los-olivos"
@@ -11,37 +11,39 @@ faq:
     a: "A unos 45 minutos en coche por la carretera de la costa, y más o menos lo mismo desde Villa La Playa en Calahonda."
   - q: "¿Nerja está en la Costa Tropical?"
     a: "No. Nerja está en la provincia de Málaga, en el extremo oriental de la Costa del Sol, justo al oeste de donde empieza la Costa Tropical, en La Herradura."
+  - q: "¿A qué hora abre la Cueva de Nerja?"
+    a: "A las 9:15 todo el año. Cierra a las 16:30 la mayor parte del año y a las 17:30 de junio a septiembre, en Navidad, en puentes y en Semana Santa. Cierra el 1 y el 6 de enero, el 15 de mayo y el 25 de diciembre. Consulta cuevadenerja.es antes de ir, porque las fechas cambian cada año."
   - q: "¿Se pueden visitar Nerja y Frigiliana el mismo día?"
-    a: "Sí. Frigiliana es un pueblo blanco a unos 10 minutos en coche hacia el interior desde Nerja, así que es fácil pasar la mañana en uno y la tarde en el otro."
+    a: "Se puede, pero sale un día largo. Frigiliana es un pueblo blanco en el interior, cerca de Nerja. Está a poca distancia en coche, pero con la cueva y la playa ya planeadas le daríamos un día aparte."
 ---
 
-En la Costa del Sol, a unos 45 minutos en coche de Villa Los Olivos, se encuentra el encantador pueblo de Nerja. Famoso por sus aguas cristalinas, sus miradores y su riqueza cultural, Nerja combina a la perfección descanso y aventura. Tanto si buscas una escapada tranquila como un día lleno de actividad, Nerja tiene algo para cada viajero. Te contamos por qué esta joya de la costa es una visita obligada durante tu estancia en Villa Los Olivos.
+Nerja está a unos 45 minutos en coche de [Villa Los Olivos](/es/villa-los-olivos/), y a más o menos lo mismo de Villa La Playa. Tiene una cueva enorme, un mirador sobre el mar, una playa larga y buenas tapas, así que da para un día entero. Así lo organizaríamos nosotros. Para más ideas, mira [qué hacer en la Costa Tropical](/es/que-hacer-costa-tropical/).
 
 ### Por la mañana: maravillas naturales
 
 #### La Cueva de Nerja
 
-Empieza el día visitando la Cueva de Nerja, uno de los atractivos naturales más espectaculares de España. Descubierta en 1959, sus enormes galerías albergan estalactitas y estalagmitas impresionantes, además de la columna más grande del mundo, el gran Cataclismo. La cueva acoge también conciertos en su anfiteatro natural, con una acústica única. Hay visitas guiadas que explican las formaciones geológicas y las pinturas rupestres prehistóricas.
+Empieza el día visitando la Cueva de Nerja, un gran sistema de cuevas. Se descubrió en 1959 y está llena de estalactitas y estalagmitas, con una gran columna central. También acoge conciertos en un anfiteatro natural.
 
-Web oficial: [https://cuevadenerja.es/](https://cuevadenerja.es/)
+Horario: abre a las 9:15 y cierra a las 16:30 la mayor parte del año. De junio a septiembre, en Navidad, en puentes y en Semana Santa cierra a las 17:30. Cierra el 1 y el 6 de enero, el 15 de mayo y el 25 de diciembre. Puedes comprar la entrada online. Consulta siempre la web oficial, porque las fechas cambian cada año: [https://cuevadenerja.es/](https://cuevadenerja.es/)
 
-![](../../discover-the-charm-of-nerja-a-perfect-day-trip-from-villa-los-olivos/Screenshot-2024-05-27-at-13.35.14.png)
+![La Cueva de Nerja](../../discover-the-charm-of-nerja-a-perfect-day-trip-from-villa-los-olivos/Screenshot-2024-05-27-at-13.35.14.png)
 
 #### El Balcón de Europa
 
-Después de la cueva, dirígete al Balcón de Europa, un mirador impresionante en pleno centro de Nerja. Asomado a un acantilado, ofrece vistas panorámicas del Mediterráneo y de la costa abrupta. Es el lugar perfecto para hacer fotos y dar un paseo tranquilo. Alrededor hay cafeterías y tiendas con mucho encanto donde tomar un café y disfrutar del ambiente.
+Después de la cueva, dirígete al Balcón de Europa, un mirador en pleno casco antiguo. Está en un saliente sobre el mar, con vistas a lo largo de la costa, y alrededor hay cafeterías y tiendas. Es buen sitio para tomar un café y dar un paseo corto.
 
-![](../../discover-the-charm-of-nerja-a-perfect-day-trip-from-villa-los-olivos/Screenshot-2024-05-27-at-13.35.05.png)
+![El Balcón de Europa en Nerja](../../discover-the-charm-of-nerja-a-perfect-day-trip-from-villa-los-olivos/Screenshot-2024-05-27-at-13.35.05.png)
 
 ### Por la tarde: playa y buena mesa
 
 #### Playa de Burriana
 
-Ninguna visita a Nerja está completa sin pasar un rato en una de sus playas. Burriana, la más popular, tiene arena dorada y aguas tranquilas de color turquesa. Es ideal para bañarse, tomar el sol o practicar deportes acuáticos como paddle surf o kayak. A lo largo de la orilla hay muchos chiringuitos con pescado fresco y cocina tradicional.
+Burriana es la más popular, con arena, buen baño y deportes acuáticos como paddle surf o kayak. A lo largo de la orilla hay chiringuitos. En verano se llena, así que ve temprano.
 
 #### Comer en Ayo
 
-Para una experiencia gastronómica auténtica, ve a Ayo, un chiringuito famoso de la playa de Burriana. Este local emblemático es conocido por su paella, cocinada a la leña en paelleras gigantes. Este restaurante familiar lleva sirviendo a vecinos y visitantes desde 1969 y es toda una institución en Nerja. Acompaña la comida con una sangría y el sonido de las olas.
+Para comer, prueba Ayo, un chiringuito famoso de la playa de Burriana. Es conocido por su paella cocinada a fuego abierto. Mira la carta y el horario en su web antes de ir.
 
 Web oficial: [https://ayonerja.com/](https://ayonerja.com/)
 
@@ -49,24 +51,22 @@ Web oficial: [https://ayonerja.com/](https://ayonerja.com/)
 
 #### El casco antiguo
 
-Al caer la tarde, recorre el casco antiguo de Nerja. Pasea por sus callejuelas de casas encaladas y macetas llenas de flores. Aquí se encuentran varios monumentos, como la iglesia de El Salvador, del siglo XVII, con una bonita mezcla de barroco y mudéjar. Las tiendas del centro ofrecen recuerdos únicos, desde cerámica artesanal hasta vinos de la zona.
+Más tarde, pasea por el casco antiguo: callejuelas, casas encaladas y la iglesia de El Salvador, junto al Balcón de Europa, con tiendas pequeñas de cerámica y vino de la zona.
 
-#### Tapas y vida nocturna
+#### Tapas
 
-Cuando se pone el sol, déjate llevar por el ambiente de tapeo de Nerja. Ve de bar en bar probando boquerones, albóndigas o tortilla española. La Piqueta y El Pulguilla son dos sitios muy populares, conocidos por sus tapas y su buen ambiente.
-
-Si quieres alargar la noche, Nerja tiene una vida nocturna animada: música en directo en bares como Cochran's Terrace o baile en alguno de sus locales. El ambiente cercano y acogedor del pueblo garantiza una noche memorable.
+Por la noche, ve de bar en bar probando boquerones, albóndigas o tortilla española. Ten en cuenta que la vuelta son unos 45 minutos en coche, así que quien conduzca debe planificarlo.
 
 ### Consejos para un día perfecto
 
 -   **Transporte:** Nerja está a unos 45 minutos en coche de Villa Los Olivos.
--   **Horario:** para aprovechar el día, sal temprano. La Cueva de Nerja abre a las 10:00 y por la mañana suele haber menos gente.
+-   **Horario:** para aprovechar el día, sal temprano. La Cueva de Nerja abre a las 9:15 y por la mañana suele haber menos gente.
 -   **Comodidad:** lleva calzado cómodo para caminar y no olvides las cosas de playa si quieres disfrutar del mar.
 -   **Reservas:** los restaurantes populares como Ayo se llenan, sobre todo en temporada alta, así que conviene reservar.
 
 ### En resumen
 
-Una excursión a Nerja es un viaje por la naturaleza, la historia y la buena cocina. De la cueva y sus miradores a las playas doradas y los bares de tapas, Nerja ofrece una experiencia inolvidable. Aprovecha tu estancia en Villa Los Olivos para descubrir todos los encantos de este precioso pueblo costero. ¡Buen viaje!
+Nerja es una excursión fácil desde [Villa Los Olivos](/es/villa-los-olivos/): cueva por la mañana, playa y comida después, y tapas antes de volver. Si tienes dos días, añade Frigiliana. Si quieres ayuda para organizarla, [escríbenos](/es/contacto/). Para saber qué temperatura tendrá el mar en tus fechas, mira el [tiempo en la Costa Tropical por meses](/es/blog/tiempo-en-la-costa-tropical-por-meses/).
 
 Más información:
 
