@@ -49,11 +49,15 @@ Status: `todo` → `writing` → `published (PR link)` · `skipped (reason)`
 
 | Post | Action | Status |
 |---|---|---|
-| discover-the-charm-of-nerja… (EN + ES) | Fix "less than 30 minutes" → about 45 minutes; refresh opening times | distance fixed, FAQ added (Phase 1); opening times todo |
-| a-day-in-granada… (EN + ES) | Drive time about 1 hour; check Alhambra ticket info | distance fixed (Phase 1); tickets todo |
-| unveiling-the-secret-charms-of-la-rijana-beach… | Title is 90+ characters: shorten to ≤ 60 | todo |
-| all four | Add FAQ and links to the new posts once published | todo |
+| discover-the-charm-of-nerja… (EN + ES) | Fix "less than 30 minutes" → about 45 minutes; refresh opening times | done 2026-12-22: distance, FAQ, Nerja Caves hours (cuevadenerja.es), links, alt text, title shortened; tapas/bar names removed (unverified) |
+| a-day-in-granada… (EN + ES) | Drive time about 1 hour; check Alhambra ticket info | done 2026-12-22 (distance, FAQ, links, official ticket link). Alhambra prices/hours could not be fetched (official ticket site returned 403): post points readers to the official site. Recheck next refresh |
+| unveiling-the-secret-charms-of-la-rijana-beach… | Title is 90+ characters: shorten to ≤ 60 | done 2026-12-22: rewritten (title 48 chars, FAQ, drive times from villa-facts, banned words removed). Slug is still 15 words; URL unchanged |
+| all four | Add FAQ and links to the new posts once published | partly done 2026-12-22 (FAQ and links to weather post, ski post and villa pages added to Nerja, Granada, La Rijana). Junta de los Ríos post still needs FAQ, links, alt text and banned-word cleanup: next refresh |
 
 ## Results
 
 (Monthly Search Console summary, added by the refresh run.)
+
+### December 2026
+
+Search Console not available (GSC_CREDENTIALS not set in this run), so no click/impression figures or top queries this month. Posts were picked from the Refresh queue instead: Nerja, Granada and La Rijana (EN + ES). `check-posts.mjs`: 0 errors; remaining warnings are word counts and long slugs on posts published before the rules, plus tripadvisor/ayonerja links that block automated checks (403/503).
