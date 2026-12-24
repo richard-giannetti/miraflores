@@ -1,6 +1,7 @@
 // The chat widget's UI, loaded only once the launcher appears (see components/ChatWidget.astro).
 // Plain DOM, no framework. Text from the AI is always inserted as text (never HTML); only site paths,
 // the family's email and Airbnb short links become links.
+import { track } from "../lib/track";
 import css from "./panel.css?raw";
 
 type Msg = { role: "user" | "assistant"; content: string; handoff?: boolean };
@@ -88,7 +89,7 @@ export function mount(root: HTMLElement, { open: openNow = false } = {}) {
     const x = h("button", { type: "button", class: "mfc-bubble-x", "aria-label": ui.dismiss });
     x.append(icon(CLOSE_ICON, 14));
     bubble = h("div", { class: "mfc-bubble" }, h("img", { src: d.avatar, alt: "", width: "28", height: "28" }), text, x);
-    text.addEventListener("click", () => openPanel());
+    text.addEventListener("click", () => openByVisitor("bubble"));
     x.addEventListener("click", () => { bubble?.remove(); bubble = null; launcher.focus(); });
     root.append(bubble);
   }
@@ -157,6 +158,7 @@ export function mount(root: HTMLElement, { open: openNow = false } = {}) {
     q = q.trim().slice(0, MAX_CHARS);
     if (!q || busy || userCount() >= MAX_USER_MESSAGES) return;
     busy = true;
+    track("chat_question", userCount() ? "follow_up" : "first");
     log.push({ role: "user", content: q });
     save();
     render();
@@ -223,6 +225,7 @@ export function mount(root: HTMLElement, { open: openNow = false } = {}) {
         ok = res.ok;
       } catch { /* fall through */ }
       if (ok) {
+        track("chat_handoff");
         f.replaceWith(note(ui.sent.replace("{email}", payload.email)));
         scroll();
         return;
@@ -289,6 +292,13 @@ export function mount(root: HTMLElement, { open: openNow = false } = {}) {
     if (matchMedia("(pointer: coarse)").matches) panel!.focus({ preventScroll: true });
     else input.focus({ preventScroll: true });
   }
+  // Counted once per page, and only when the visitor opens it (not when it reopens by itself on the next page).
+  let counted = false;
+  function openByVisitor(place: string) {
+    if (!counted) track("chat_open", place);
+    counted = true;
+    openPanel();
+  }
   function closePanel(refocus = true) {
     root.classList.remove("mfc-open");
     launcher.setAttribute("aria-expanded", "false");
@@ -298,7 +308,8 @@ export function mount(root: HTMLElement, { open: openNow = false } = {}) {
     if (refocus) launcher.focus({ preventScroll: true });
   }
 
-  launcher.addEventListener("click", () => (root.classList.contains("mfc-open") ? closePanel() : openPanel()));
-  document.addEventListener("mfc:open", () => openPanel());
-  if (openNow || get("mfc-open")) openPanel();
+  launcher.addEventListener("click", () => (root.classList.contains("mfc-open") ? closePanel() : openByVisitor("launcher")));
+  document.addEventListener("mfc:open", () => openByVisitor("link"));
+  if (openNow) openByVisitor("link");
+  else if (get("mfc-open")) openPanel();
 }

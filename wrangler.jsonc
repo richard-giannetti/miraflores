@@ -22,8 +22,12 @@
   // Per-IP limits, per Cloudflare location: chat answers and emails to the family.
   "ratelimits": [
     { "name": "CHAT_LIMIT", "namespace_id": "4201", "simple": { "limit": 8, "period": 60 } },
-    { "name": "HANDOFF_LIMIT", "namespace_id": "4202", "simple": { "limit": 2, "period": 60 } }
+    { "name": "HANDOFF_LIMIT", "namespace_id": "4202", "simple": { "limit": 2, "period": 60 } },
+    { "name": "EVENT_LIMIT", "namespace_id": "4203", "simple": { "limit": 30, "period": 60 } }
   ],
+  // Anonymous click counts (docs/analytics.md). Free: 100,000 a day, deleted by Cloudflare after 3 months.
+  // Not repeated in previews, so test clicks there aren't counted.
+  "analytics_engine_datasets": [{ "binding": "EVENTS", "dataset": "miraflores_events" }],
   // Secret (set in Cloudflare, not here): RESEND_API_KEY, sending-only key for miraflorescostatropical.com.
   "observability": { "enabled": true, "head_sampling_rate": 1 },
   // Lets Cloudflare build a preview for each branch/PR (`npx wrangler preview`). Previews don't inherit bindings,

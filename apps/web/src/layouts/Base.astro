@@ -82,6 +82,10 @@ const schema = [
     </main>
     <Footer lang={lang} />
     <ChatWidget lang={lang} />
+    <script>
+      import { trackClicks } from "../lib/track";
+      trackClicks();
+    </script>
     {/* Cloudflare Web Analytics: no cookies, loads after the page. Cloudflare's own
         auto-injection doesn't reach pages served by Workers, so the beacon is added here. */}
     <script
