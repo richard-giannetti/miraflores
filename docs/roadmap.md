@@ -17,7 +17,8 @@
 - [x] Deploy to Cloudflare (Workers static assets, see `wrangler.jsonc`)
 - [x] Google Search Console: domain verified (DNS TXT), sitemap submitted — 2026-11-25
 - [ ] Request indexing of the main pages once Google sees the new site (after ~27 Nov)
-- [ ] Analytics (on hold)
+- [x] Analytics (2026-12): Cloudflare Web Analytics for visits, plus anonymous click counts for Airbnb, email,
+      contact form and chat (see analytics.md)
 - [x] Switch DNS from WordPress hosting to Cloudflare — 2026-11-25 (see domain-switch.md)
 - [x] AI chat widget (v1, 2026-12): Workers AI answers from `apps/web/chat/knowledge.md`, hands off to
       info@ by email (Resend) when it doesn't know

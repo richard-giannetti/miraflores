@@ -1,6 +1,7 @@
-// The website's Worker: serves the static site (ASSETS) and the chat widget's two endpoints.
+// The website's Worker: serves the static site (ASSETS) the chat widget's two endpoints and the click counter.
 //   POST /api/chat     one AI answer (Workers AI), grounded in the facts the family edits in the PMS, with guardrails and limits
 //   POST /api/handoff  emails the visitor's question and the transcript to the family (Resend)
+//   POST /api/event    counts a click (Airbnb, email, contact form, chat) in Analytics Engine; see docs/analytics.md
 // Everything else goes straight to the static assets (wrangler.jsonc: run_worker_first only for /api/*).
 // Fallback only: the facts now live in Supabase (PMS → Settings → Website chat). See chatConfig() below.
 import knowledge from "./knowledge.md";
@@ -16,6 +17,8 @@ interface Env {
   CHAT_LIMIT?: RateLimit; // missing in Cloudflare's PR previews; always there in production
   HANDOFF_LIMIT?: RateLimit;
   RESEND_API_KEY?: string;
+  EVENT_LIMIT?: RateLimit;
+  EVENTS?: { writeDataPoint(p: { indexes: string[]; blobs: string[]; doubles: number[] }): void }; // not in PR previews
 }
 type Ctx = { waitUntil(p: Promise<unknown>): void };
 type Msg = { role: "user" | "assistant"; content: string };
@@ -249,17 +252,41 @@ async function handoff(req: Request, env: Env, ctx: Ctx) {
   return json({ ok: true });
 }
 
+// ---- Click counts: anonymous (no IP, cookie, visitor ID or typed text is stored), kept 3 months by Cloudflare ----
+const EVENT_NAMES = new Set(["airbnb", "email", "contact_sent", "chat_open", "chat_question", "chat_handoff"]);
+const LIVE_SITE = ALLOWED_ORIGINS[0]; // previews and local tests don't count
+
+async function event(req: Request, env: Env) {
+  const b = (await req.json().catch(() => null)) as Record<string, unknown> | null;
+  const name = clean(b?.event, 20);
+  if (!b || !EVENT_NAMES.has(name)) return json({ error: "bad_request" }, 400);
+  const done = new Response(null, { status: 204 });
+  if (!env.EVENTS || !LIVE_SITE.test(req.headers.get("origin") ?? "")) return done;
+  if (!(await allowed(env.EVENT_LIMIT, req))) return done;
+  const slug = (s: unknown, max: number) => clean(s, max).replace(/[^\w\-/]/g, "");
+  const country = (req as Request & { cf?: { country?: string } }).cf?.country ?? "";
+  const device = /Mobi|Android|iPhone|iPad/i.test(req.headers.get("user-agent") ?? "") ? "mobile" : "desktop";
+  // Column order is what docs/analytics.md queries (blob1 to blob7): only ever add at the end.
+  env.EVENTS.writeDataPoint({
+    indexes: [name],
+    blobs: [name, slug(b.page, 120), slug(b.place, 20), slug(b.target, 60), b.lang === "es" ? "es" : "en", country, device],
+    doubles: [1],
+  });
+  return done;
+}
+
 export default {
   async fetch(req: Request, env: Env, ctx: Ctx) {
     const { pathname } = new URL(req.url);
     if (!pathname.startsWith("/api/")) return env.ASSETS.fetch(req);
     const route = pathname.replace(/\/$/, "");
-    if (route !== "/api/chat" && route !== "/api/handoff") return json({ error: "not_found" }, 404);
+    if (route !== "/api/chat" && route !== "/api/handoff" && route !== "/api/event") return json({ error: "not_found" }, 404);
     if (req.method !== "POST") return json({ error: "method_not_allowed" }, 405);
     const origin = req.headers.get("origin") ?? "";
     if (!ALLOWED_ORIGINS.some((r) => r.test(origin))) return json({ error: "forbidden" }, 403);
     if ((Number(req.headers.get("content-length")) || 0) > 64_000) return json({ error: "too_large" }, 413);
     try {
+      if (route === "/api/event") return await event(req, env);
       return route === "/api/chat" ? await chat(req, env, ctx) : await handoff(req, env, ctx);
     } catch (e) {
       console.error("api error", String(e));

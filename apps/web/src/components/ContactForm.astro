@@ -62,6 +62,8 @@ const c = pick({
 )}
 
 <script>
+  import { track } from "../lib/track";
+
   // Submit without leaving the page; without JS the form still posts normally.
   for (const form of document.querySelectorAll<HTMLFormElement>(".contact-form")) {
     form.addEventListener("submit", async (e) => {
@@ -76,6 +78,7 @@ const c = pick({
         const res = await fetch(form.action, { method: "POST", headers: { Accept: "application/json" }, body: new FormData(form) });
         const data = await res.json();
         if (!res.ok || !data.success) throw new Error(data.message);
+        track("contact_sent");
         form.reset();
         status.textContent = form.dataset.ok!;
         status.classList.add("ok");
