@@ -1,5 +1,5 @@
 ---
-// Website chat (Intercom-style). Nothing shows at first: after ~75 s of time on the site (counted across pages in
+// Website chat (Intercom-style). Nothing shows at first: after ~30 s of time on the site (counted across pages in
 // sessionStorage) a small round launcher fades in, with a one-time greeting bubble. Only then is the chat's code
 // (src/chat/panel.ts) downloaded. The AI answers come from /api/chat (apps/web/chat/worker.ts); questions it
 // can't answer go to the family by email through /api/handoff. Add #chat to any URL to open it straight away.
@@ -65,7 +65,7 @@ const data = { lang, avatar, villas, ui, email: site.email, contact: paths.conta
 
 <script>
   // Small boot script on every page: counts visible time, then loads the chat. Kept tiny for page speed.
-  const DELAY_S = 75;
+  const DELAY_S = 30;
   const STEP_S = 5;
   const root = document.getElementById("mf-chat");
   const store = (() => { try { return window.sessionStorage; } catch { return null; } })();
