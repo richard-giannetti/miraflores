@@ -1355,6 +1355,34 @@ const dict = {
   chatSavedLive: { es: "Guardado · en el chat en ~10 min", fr: "Enregistré · dans le chat sous ~10 min", en: "Saved · live in the chat within ~10 min" },
   moveUp: { es: "Subir", fr: "Monter", en: "Move up" },
   moveDown: { es: "Bajar", fr: "Descendre", en: "Move down" },
+  // Two-step login
+  set_security: { es: "Acceso en dos pasos", fr: "Connexion en deux étapes", en: "Two-step login" },
+  set_security_sub: { es: "Un código del móvil además de la contraseña", fr: "Un code du téléphone en plus du mot de passe", en: "A code from your phone as well as the password" },
+  twoStepSub: {
+    es: "Con esto, la contraseña sola no basta para entrar: también hace falta un código de 6 cifras de una app de autenticación (Contraseñas de Apple, Google Authenticator…). Vale para todos los que usan este usuario.",
+    fr: "Le mot de passe seul ne suffit plus : il faut aussi un code à 6 chiffres d'une app d'authentification (Mots de passe d'Apple, Google Authenticator…). Cela concerne tous ceux qui utilisent ce compte.",
+    en: "With this on, the password alone isn't enough: signing in also needs a 6-digit code from an authenticator app (Apple Passwords, Google Authenticator…). It applies to everyone who uses this login.",
+  },
+  twoStepOn: { es: "Activado", fr: "Activée", en: "On" },
+  twoStepOff: { es: "Desactivado", fr: "Désactivée", en: "Off" },
+  twoStepSecond: {
+    es: "Añade un segundo móvil: si pierdes el único que hay, no podrás entrar.",
+    fr: "Ajoutez un deuxième téléphone : si vous perdez le seul configuré, vous ne pourrez plus entrer.",
+    en: "Add a second phone: if you lose the only one set up, you won't be able to sign in.",
+  },
+  twoStepTurnOn: { es: "Confirmar", fr: "Confirmer", en: "Confirm" },
+  phoneName: { es: "Nombre del móvil", fr: "Nom du téléphone", en: "Phone name" },
+  phoneNameExample: { es: "p. ej. iPhone de casa", fr: "p. ex. iPhone de la maison", en: "e.g. Home iPhone" },
+  phoneNameTaken: { es: "Ya hay un móvil con ese nombre.", fr: "Un téléphone porte déjà ce nom.", en: "There's already a phone with that name." },
+  phoneAdd: { es: "Añadir móvil", fr: "Ajouter un téléphone", en: "Add phone" },
+  phoneRemove: { es: "Quitar", fr: "Retirer", en: "Remove" },
+  phoneRemoveSure: { es: "¿Quitar? Pulsa otra vez", fr: "Retirer ? Appuyez encore", en: "Remove? Press again" },
+  scanQr: { es: "Escanea este código con la app de autenticación y escribe las 6 cifras que muestra.", fr: "Scannez ce code avec l'app d'authentification, puis saisissez les 6 chiffres affichés.", en: "Scan this code with the authenticator app, then type the 6 digits it shows." },
+  qrByHand: { es: "¿No puedes escanearlo? Escribe esta clave en la app:", fr: "Impossible de scanner ? Saisissez cette clé dans l'app :", en: "Can't scan it? Type this key into the app:" },
+  codeTitle: { es: "Código de acceso", fr: "Code de connexion", en: "Sign-in code" },
+  codeSub: { es: "Escribe el código de 6 cifras de tu app de autenticación.", fr: "Saisissez le code à 6 chiffres de votre app d'authentification.", en: "Type the 6-digit code from your authenticator app." },
+  codeLabel: { es: "Código", fr: "Code", en: "Code" },
+  codeWrong: { es: "Código incorrecto. Prueba con el siguiente que salga.", fr: "Code incorrect. Essayez avec le suivant.", en: "Wrong code. Try the next one the app shows." },
 } satisfies Record<string, Record<Lang, string>>;
 
 export type Key = keyof typeof dict;

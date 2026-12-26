@@ -3,13 +3,13 @@ import { supabase } from "../lib/supabase";
 import { addDays, daysBetween, format, today, type Day } from "../lib/dates";
 import { locale, t, type Lang } from "../lib/i18n";
 import { load, save } from "../lib/cache";
-import { RESERVATION_FIELDS, type Villas } from "../lib/villas";
+import { staysQuery, type Villas } from "../lib/villas";
 import type { ChecklistItem, Profile, Reservation, Task, TaskStatus } from "../lib/types";
 
 const TASK_FIELDS = "id, unit_id, reservation_id, kind, title, due_date, status, assigned_to, checked, notes, completed_at";
 
 // Tasks due in a date range, with what's needed to show them: checklists, and the stays around each task.
-export function useTasks({ from, to }: { from: Day; to: Day }) {
+export function useTasks({ from, to, isManager }: { from: Day; to: Day; isManager: boolean }) {
   const key = `tasks:${from}:${to}`;
   const [list, setList] = useState<Task[]>(() => load(key) ?? []);
   const [checklist, setChecklist] = useState<ChecklistItem[]>(() => load("checklist") ?? []);
@@ -22,11 +22,7 @@ export function useTasks({ from, to }: { from: Day; to: Day }) {
     const [tk, ck, rs] = await Promise.all([
       supabase.from("tasks").select(TASK_FIELDS).is("deleted_at", null).gte("due_date", from).lte("due_date", to).neq("status", "skipped").order("due_date"),
       supabase.from("checklist_items").select("id, property_id, label, sort").is("deleted_at", null).order("sort"),
-      supabase
-        .from("reservations")
-        .select(RESERVATION_FIELDS)
-        .is("deleted_at", null)
-        .neq("status", "cancelled")
+      staysQuery(isManager)
         .eq("kind", "booking")
         .lte("check_in", addDays(to, 90))
         .gte("check_out", from),
@@ -44,7 +40,7 @@ export function useTasks({ from, to }: { from: Day; to: Day }) {
       setStays(rs.data as unknown as Reservation[]);
       save(`stays:${key}`, rs.data);
     }
-  }, [from, to, key]);
+  }, [from, to, key, isManager]);
 
   useEffect(() => {
     refresh();
@@ -199,7 +195,7 @@ interface Props {
 // All cleaning from two weeks back (to catch anything left undone) to three weeks ahead.
 export function Tasks({ lang, profile, villas }: Props) {
   const day = today();
-  const ctx = useTasks({ from: addDays(day, -14), to: addDays(day, 21) });
+  const ctx = useTasks({ from: addDays(day, -14), to: addDays(day, 21), isManager: profile.role === "owner" || profile.role === "manager" });
   const isManager = profile.role === "owner" || profile.role === "manager";
   const [onlyOpen, setOnlyOpen] = useState(true);
   const [onlyMine, setOnlyMine] = useState(!isManager);

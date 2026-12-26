@@ -9,3 +9,4 @@ dist/
 migration/export/media/
 .claude/
 .lighthouseci/
+.wrangler/

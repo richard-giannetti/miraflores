@@ -126,6 +126,11 @@ async function syncUnit(admin: Admin, unit: { id: string; name: string; airbnb_i
   return result;
 }
 
+// Two-step login: a login that has it on must have passed it in this session (getUser has just checked the token).
+const secondStepOk = (token: string, user: { factors?: { status: string }[] }) =>
+  !user.factors?.some((f) => f.status === "verified") ||
+  JSON.parse(atob(token.split(".")[1].replace(/-/g, "+").replace(/_/g, "/"))).aal === "aal2";
+
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
   if (req.method !== "POST") return json({ error: "method" }, 405);
@@ -138,7 +143,7 @@ Deno.serve(async (req) => {
   else {
     const token = req.headers.get("Authorization")?.replace(/^Bearer /, "") ?? "";
     const { data } = await admin.auth.getUser(token);
-    if (data.user) {
+    if (data.user && secondStepOk(token, data.user)) {
       const { data: p } = await admin.from("profiles").select("role").eq("id", data.user.id).maybeSingle();
       allowed = p?.role === "owner" || p?.role === "manager";
     }

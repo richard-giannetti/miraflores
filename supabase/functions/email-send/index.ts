@@ -85,6 +85,10 @@ const T = {
   },
 };
 
+// The acknowledgement goes to whatever address was typed on the website, so nothing typed there may become a link in
+// it: only the letters of the first name.
+const firstName = (s: string) => (s.trim().split(/\s+/)[0] ?? "").replace(/[^\p{L}\p{M}'’-]/gu, "").slice(0, 30);
+
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const linkify = (s: string) => s.replace(/https?:\/\/[^\s<]+/g, (u) => `<a href="${u}" style="color:#7a5a2a">${u}</a>`);
 function html(text: string) {
@@ -162,7 +166,7 @@ async function build(admin: SupabaseClient, e: Email, s: Settings & { replyDefau
     const { data: q } = await admin.from("booking_requests").select("*, property:properties(name)").eq("id", e.request_id).maybeSingle();
     if (!q) return { skip: "request not found" };
     const v = {
-      name: e.kind === "request_ack" ? q.name.split(" ")[0] : q.name,
+      name: e.kind === "request_ack" ? firstName(q.name) : q.name,
       email: q.email,
       phone: q.phone || "—",
       villa: (q.property as { name: string }).name,
@@ -288,6 +292,11 @@ async function sendOne(admin: SupabaseClient, key: string, e: Email, s: Settings
   return { ok: true };
 }
 
+// Two-step login: a login that has it on must have passed it in this session (getUser has just checked the token).
+const secondStepOk = (token: string, user: { factors?: { status: string }[] }) =>
+  !user.factors?.some((f) => f.status === "verified") ||
+  JSON.parse(atob(token.split(".")[1].replace(/-/g, "+").replace(/_/g, "/"))).aal === "aal2";
+
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
   if (req.method !== "POST") return json({ error: "method" }, 405);
@@ -301,7 +310,7 @@ Deno.serve(async (req) => {
   else {
     const token = req.headers.get("Authorization")?.replace(/^Bearer /, "") ?? "";
     const { data } = await admin.auth.getUser(token);
-    if (data.user) {
+    if (data.user && secondStepOk(token, data.user)) {
       const { data: p } = await admin.from("profiles").select("role").eq("id", data.user.id).maybeSingle();
       manager = allowed = p?.role === "owner" || p?.role === "manager";
     }

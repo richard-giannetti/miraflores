@@ -70,7 +70,7 @@ export function AirbnbSync({ lang, profile }: { lang: Lang; profile: Profile }) 
   const loc = locale[lang];
 
   const load = useCallback(async () => {
-    const { data } = await supabase.from("units").select("id, name, property_id, airbnb_ical_url, ical_token").is("deleted_at", null).order("sort");
+    const { data } = await supabase.rpc("calendar_links");
     const list = (data ?? []) as UnitLink[];
     setUnits(list);
     setUrls(Object.fromEntries(list.map((u) => [u.id, u.airbnb_ical_url ?? ""])));

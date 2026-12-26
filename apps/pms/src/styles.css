@@ -1157,3 +1157,7 @@ table.text-table tr.muted td { color: var(--label-tertiary); }
 .row-btns-inline { display: inline-flex; gap: var(--space-4); }
 .row-btns-inline .small-btn { display: inline-grid; place-items: center; padding: 0 var(--space-6); }
 .form-end .ok-text, .form-end .error { align-self: center; margin: 0; }
+
+/* Two-step login: the QR stays on white paper in both themes, so phones can read it. */
+.two-step .qr { background: #fff; padding: var(--space-12); border-radius: var(--radius-control); justify-self: start; }
+.two-step code { overflow-wrap: anywhere; user-select: all; }
