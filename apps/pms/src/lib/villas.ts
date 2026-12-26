@@ -41,3 +41,11 @@ export type Villas = ReturnType<typeof useVillas>;
 
 export const RESERVATION_FIELDS =
   "id, unit_id, guest_id, kind, status, source, check_in, check_out, adults, children, total_amount, payment_method, board, title, notes, updated_at, guest:guests(id, first_name, last_name, email, phone, notes)";
+
+// Stays, to filter further by date. Owners and managers read the bookings; a staff login gets the same rows without
+// amounts, notes or guest details (public.staff_stays), because the database doesn't give it the table.
+const STAFF_STAY_FIELDS = "id, unit_id, guest_id, kind, status, source, check_in, check_out, adults, children, board, title, updated_at";
+export function staysQuery(isManager: boolean) {
+  const bookings = () => supabase.from("reservations").select(RESERVATION_FIELDS).is("deleted_at", null).neq("status", "cancelled");
+  return isManager ? bookings() : (supabase.rpc("staff_stays").select(STAFF_STAY_FIELDS) as unknown as ReturnType<typeof bookings>);
+}

@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
 import { supabase } from "../lib/supabase";
 import { format, today } from "../lib/dates";
+import { printWhenReady } from "../lib/print";
 import { locale, t, type Key, type Lang } from "../lib/i18n";
 import { ENTRY_FIELDS, LONG_OPEN_MIN, dayStartIso, entryMinutes, hm, localDay, localTime } from "../lib/staff";
 import { departments, type StaffMember, type TimeEntry } from "../lib/types";
@@ -110,8 +111,9 @@ export function Hours({ lang, villas, staff }: { lang: Lang; villas: Villas; sta
       .join("");
     w.document.write(`<!doctype html><meta charset="utf-8"><title>Registro de jornada ${month}</title>
 <style>body{font:12px/1.4 system-ui,sans-serif;color:#111;margin:28px}h1{font-size:16px;margin:0 0 6px}table{border-collapse:collapse;width:100%;margin-top:10px}th,td{border-bottom:1px solid #ddd;padding:4px 6px;text-align:left}th{color:#555}.total{margin-top:10px}.sign{display:flex;gap:40px;margin-top:48px}.sign div{flex:1;border-top:1px solid #999;padding-top:6px;color:#555}section{page-break-after:always}section:last-child{page-break-after:auto}</style>
-${pages}<script>print()</script>`);
+${pages}`);
     w.document.close();
+    printWhenReady(w);
   }
 
   return (

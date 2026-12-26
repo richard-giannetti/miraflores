@@ -15,12 +15,17 @@ const json = (body: unknown, status = 200) => new Response(JSON.stringify(body),
 // deno-lint-ignore no-explicit-any
 export const sesClient = () => (Deno as any).createHttpClient({ caCerts: [FNMT_ACCOMP] });
 
+// Two-step login: a login that has it on must have passed it in this session (getUser has just checked the token).
+const secondStepOk = (token: string, user: { factors?: { status: string }[] }) =>
+  !user.factors?.some((f) => f.status === "verified") ||
+  JSON.parse(atob(token.split(".")[1].replace(/-/g, "+").replace(/_/g, "/"))).aal === "aal2";
+
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
   const admin = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, { auth: { persistSession: false } });
   const token = req.headers.get("Authorization")?.replace(/^Bearer /, "") ?? "";
   const { data } = await admin.auth.getUser(token);
-  const { data: p } = data.user ? await admin.from("profiles").select("role").eq("id", data.user.id).maybeSingle() : { data: null };
+  const { data: p } = data.user && secondStepOk(token, data.user) ? await admin.from("profiles").select("role").eq("id", data.user.id).maybeSingle() : { data: null };
   if (p?.role !== "owner" && p?.role !== "manager") return json({ error: "forbidden" }, 403);
 
   const out: Record<string, unknown> = {};

@@ -4,7 +4,7 @@ import { addDays, addMonths, daysBetween, daysInMonth, format, range, startOfMon
 import { locale, t, type Lang } from "../lib/i18n";
 import { load, save } from "../lib/cache";
 import { eur } from "../lib/money";
-import { RESERVATION_FIELDS, type Villas } from "../lib/villas";
+import { staysQuery, type Villas } from "../lib/villas";
 import type { Property, Reservation, Role, Unit } from "../lib/types";
 import { ReservationDialog, type Draft } from "./ReservationDialog";
 import { Icon } from "./Icon";
@@ -101,11 +101,7 @@ export function Calendar({ lang, role, villas, view }: Props) {
   const from = addDays(start, -31);
   const to = addDays(end, 62);
   const refresh = useCallback(async () => {
-    const { data, error } = await supabase
-      .from("reservations")
-      .select(RESERVATION_FIELDS)
-      .is("deleted_at", null)
-      .neq("status", "cancelled")
+    const { data, error } = await staysQuery(canEdit)
       .lt("check_in", to)
       .gt("check_out", from);
     if (error) {
@@ -118,7 +114,7 @@ export function Calendar({ lang, role, villas, view }: Props) {
     setReservations(data as unknown as Reservation[]);
     // Keep a wide window for offline reading.
     save("reservations", data);
-  }, [from, to]);
+  }, [from, to, canEdit]);
 
   useEffect(() => {
     refresh();

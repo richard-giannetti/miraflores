@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { supabase } from "../lib/supabase";
 import { format } from "../lib/dates";
+import { printWhenReady } from "../lib/print";
 import { locale, t, type Key, type Lang } from "../lib/i18n";
 import { checkinUrl, countryName, type Checkin, type Traveller } from "../lib/checkin";
 
@@ -158,9 +159,9 @@ function Registration({ lang, checkin, villa, onClose, onChanged }: { lang: Lang
 <h1>Parte de viajeros · ${esc(villa)}</h1>
 <p>Check-in online completado el ${checkin.completed_at ? new Date(checkin.completed_at).toLocaleString("es-ES") : ""}</p>
 ${travellers.map((p, i) => `<h2>Viajero ${i + 1}</h2><table>${fields(p).map(([k, v]) => `<tr><th>${esc(k)}</th><td>${esc(v)}</td></tr>`).join("")}</table>`).join("")}
-${checkin.signature ? `<h2>Firma</h2><img src="${checkin.signature}">` : ""}
-<script>print()</script>`);
+${checkin.signature ? `<h2>Firma</h2><img src="${esc(checkin.signature)}">` : ""}`);
     w.document.close();
+    printWhenReady(w);
   }
 
   return (

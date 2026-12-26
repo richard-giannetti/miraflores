@@ -25,7 +25,7 @@ Status: `todo` → `writing` → `published (PR link)` · `skipped (reason)`
 
 ## Promised to partners
 
-- **Guest post for Malcamino's blog (promised 18 Dec 2026, "in the coming weeks")**: in Spanish, a day trip to the Tabernas Desert from the Costa Tropical, with a link to miraflorescostatropical.com. It goes on *their* blog (malcaminos.com), not ours; the owner reviews it before it is sent to cristinamalcaminos@gmail.com. Malcamino's pays us 10% commission on routes our guests book.
+- **Guest post for Malcamino's blog (promised 18 Dec 2026, "in the coming weeks")**: in Spanish, a day trip to the Tabernas Desert from the Costa Tropical, with a link to miraflorescostatropical.com. It goes on *their* blog (malcaminos.com), not ours; the owner reviews it before it is sent.
 - **Cabo de Gata posts for Toyo Aventura**: only if Merche says yes to the proposal (sent 16 Dec 2026). Ecoágata (snorkelling) also fits there.
 
 ## Later

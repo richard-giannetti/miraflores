@@ -1,13 +1,14 @@
 import { useEffect, useState, type ReactNode } from "react";
 import type { Session } from "@supabase/supabase-js";
-import { signOut, supabase } from "./lib/supabase";
+import { needsCode, signOut, supabase } from "./lib/supabase";
 import { initialLang, langs, t, type Lang } from "./lib/i18n";
-import { load, save } from "./lib/cache";
+import { load, reopen, save, wipe } from "./lib/cache";
 import type { Profile, StaffMember } from "./lib/types";
 import { STAFF_FIELDS } from "./lib/staff";
 import { canOpen, menuGroups, tabs, useDeptRules, type Group, type Tab } from "./lib/access";
 import { useUpdateAvailable } from "./lib/update";
 import { Login } from "./components/Login";
+import { CodeStep } from "./components/TwoStep";
 import { Calendar } from "./components/Calendar";
 import { Today } from "./components/Today";
 import { Tasks } from "./components/Tasks";
@@ -45,6 +46,9 @@ export function App() {
   const [profile, setProfile] = useState<Profile | null | undefined>(undefined);
   // The team record linked to this login, if any: its department picks the screens, and it can clock in.
   const [me, setMe] = useState<StaffMember | null>(() => load("me"));
+  // Two-step login was switched on from another device: this session doesn't know yet, but the server does.
+  const [codeAsked, setCodeAsked] = useState(false);
+  const askCode = !!session && (codeAsked || needsCode(session));
 
   useEffect(() => {
     document.documentElement.lang = lang;
@@ -55,7 +59,14 @@ export function App() {
 
   useEffect(() => {
     supabase.auth.getSession().then(({ data }) => setSession(data.session));
-    const { data } = supabase.auth.onAuthStateChange((_event, s) => setSession(s));
+    const { data } = supabase.auth.onAuthStateChange((event, s) => {
+      if (event === "SIGNED_OUT") {
+        wipe();
+        setMe(null);
+        setCodeAsked(false);
+      } else if (s) reopen();
+      setSession(s);
+    });
     return () => data.subscription.unsubscribe();
   }, []);
 
@@ -64,11 +75,16 @@ export function App() {
       setProfile(session === null ? null : undefined);
       return;
     }
+    if (askCode) return setProfile(undefined);
     Promise.all([
       supabase.from("profiles").select("id, full_name, role, language, must_change_password").eq("id", session.user.id).maybeSingle(),
       supabase.from("staff_members").select(STAFF_FIELDS).eq("user_id", session.user.id).is("deleted_at", null).maybeSingle(),
-    ]).then(([{ data, error }, s]) => {
+    ]).then(async ([{ data, error }, s]) => {
       if (error) return setProfile(load<Profile>("profile")); // offline: last known profile
+      if (!data) {
+        const { data: fresh } = await supabase.auth.getUser();
+        if (fresh.user && needsCode({ ...session, user: fresh.user })) return setCodeAsked(true);
+      }
       save("profile", data);
       setProfile(data as Profile | null);
       if (!s.error) {
@@ -76,7 +92,7 @@ export function App() {
         setMe(s.data as StaffMember | null);
       }
     });
-  }, [session]);
+  }, [session, askCode]);
 
   const langPicker = (
     <div className="langs" role="group" aria-label="Language">
@@ -88,6 +104,7 @@ export function App() {
     </div>
   );
 
+  if (session && askCode) return <CodeStep lang={lang} onDone={() => setCodeAsked(false)} />;
   if (session === undefined || (session && profile === undefined)) return <div className="splash"><img src="/logo.png" alt="Miraflores" /></div>;
   if (!session) return <Login lang={lang} langPicker={langPicker} />;
   if (!profile)

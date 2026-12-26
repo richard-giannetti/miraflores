@@ -3,7 +3,7 @@ import { supabase } from "../lib/supabase";
 import { addDays, format, range, today, type Day } from "../lib/dates";
 import { locale, t, type Lang } from "../lib/i18n";
 import { load, save } from "../lib/cache";
-import { RESERVATION_FIELDS, type Villas } from "../lib/villas";
+import { staysQuery, type Villas } from "../lib/villas";
 import type { Profile, Reservation, ReservationStatus, StaffMember } from "../lib/types";
 import { ReservationDialog, type Draft } from "./ReservationDialog";
 import { toDraft } from "./Calendar";
@@ -46,22 +46,14 @@ export function Today({ lang, profile, villas, me, view }: Props) {
   const loc = locale[lang];
 
   const refresh = useCallback(async () => {
-    const { data, error } = await supabase
-      .from("reservations")
-      .select(RESERVATION_FIELDS)
-      .is("deleted_at", null)
-      .neq("status", "cancelled")
+    const { data, error } = await staysQuery(isManager)
       .lte("check_in", day)
       .gte("check_out", day)
       .order("check_in");
     if (error) return;
     setReservations(data as unknown as Reservation[]);
     const [from, to] = [addDays(day, 1), addDays(day, 3)];
-    const next = await supabase
-      .from("reservations")
-      .select(RESERVATION_FIELDS)
-      .is("deleted_at", null)
-      .neq("status", "cancelled")
+    const next = await staysQuery(isManager)
       .eq("kind", "booking")
       .or(`and(check_in.gte.${from},check_in.lte.${to}),and(check_out.gte.${from},check_out.lte.${to})`)
       .order("check_in");
@@ -89,8 +81,8 @@ export function Today({ lang, profile, villas, me, view }: Props) {
     };
   }, [refresh]);
 
-  const tasks = useTasks({ from: addDays(day, -30), to: day });
-  const aheadTasks = useTasks({ from: addDays(day, 1), to: addDays(day, 3) });
+  const tasks = useTasks({ from: addDays(day, -30), to: day, isManager });
+  const aheadTasks = useTasks({ from: addDays(day, 1), to: addDays(day, 3), isManager });
   const nextDays = range(addDays(day, 1), 3).map((d) => ({
     day: d,
     arrivals: upcoming.filter((r) => r.check_in === d),

@@ -16,6 +16,11 @@ type Body =
   | { action: "set_password"; staff_id: string; password: string }
   | { action: "set_access"; staff_id: string; enabled: boolean };
 
+// Two-step login: a login that has it on must have passed it in this session (getUser has just checked the token).
+const secondStepOk = (token: string, user: { factors?: { status: string }[] }) =>
+  !user.factors?.some((f) => f.status === "verified") ||
+  JSON.parse(atob(token.split(".")[1].replace(/-/g, "+").replace(/_/g, "/"))).aal === "aal2";
+
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
   if (req.method !== "POST") return json({ error: "method" }, 405);
@@ -24,6 +29,7 @@ Deno.serve(async (req) => {
   const token = req.headers.get("Authorization")?.replace(/^Bearer /, "") ?? "";
   const { data: caller } = await admin.auth.getUser(token);
   if (!caller.user) return json({ error: "unauthorized" }, 401);
+  if (!secondStepOk(token, caller.user)) return json({ error: "forbidden" }, 403);
   const { data: me } = await admin.from("profiles").select("role").eq("id", caller.user.id).maybeSingle();
   if (me?.role !== "owner") return json({ error: "forbidden" }, 403);
 

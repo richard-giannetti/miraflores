@@ -104,6 +104,17 @@ The back-office for both villas: [features](../../docs/pms/features.md),
   is never uploaded). The country list covers every ISO country. Bookings record **Paid by** (SES's payment codes).
   Automatic sending to SES waits for the villas' registration and web-service access.
 
+## Security
+
+- **Two-step login** (Settings → Two-step login): optional per login, with any authenticator app; several phones can be
+  added. Once on, the database gives a password-only session nothing (`private.second_step_ok`, used by every role
+  helper) and the Edge Functions refuse it. Lost every phone: remove the login's factors in the Supabase dashboard.
+- **Staff logins** see stays without amounts, notes or guest details (`public.staff_stays`), and never the private
+  calendar links (`public.calendar_links`, owners and managers). A new column on `units` needs adding to its grant.
+- **Headers** in `public/_headers`: no scripts but the app's own and the pinned ID-scan engine; no embedding in other
+  sites. Nothing may rely on an inline script (printed sheets use `src/lib/print.ts`).
+- **Signing out** wipes the offline copies of bookings, guests and team from the device (`src/lib/cache.ts`).
+
 ## Settings (the admin's menu)
 
 The gear opens **Settings**, one menu of sections (requested by the father, 2026-11-27):
